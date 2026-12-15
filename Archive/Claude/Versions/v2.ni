@@ -1,0 +1,224 @@
+"The Lost Island" by Your Name
+
+[ =====================================================
+  PART A - GENERIC RULES (work for ANY person)
+  PART B - CONTENT (per-character texts)
+  Adding a new character means writing new content in
+  part B only. Part A stays untouched.
+  ===================================================== ]
+
+Part A - Generic rules
+
+Section 1 - Relationship data
+
+A person can be romanced or unromanced. A person is usually unromanced.
+A person has a number called affection.
+A person has a number called talk stage.
+A person has a number called chat count.
+A person has a thing called favorite gift.
+
+The talk partner is a person that varies. The talk partner is Mira.
+
+Section 2 - Talking (numbered choices)
+
+Chatting is an action applying to one thing.
+Understand "talk to [someone]" as chatting.
+Understand "chat with [someone]" as chatting.
+Understand "speak to [someone]" as chatting.
+
+Picking is an action applying to one number.
+Understand "[number]" as picking.
+
+Check chatting when the noun is yourself:
+	say "You mutter something to yourself. It does not help." instead.
+
+Check chatting when the talk stage of the talk partner is not 0:
+	say "[The talk partner] is waiting for your answer. Type the number of your choice." instead.
+
+[ A small hint that the island notices what you do. ]
+Before chatting when the number of romanced people is at least 1 and the noun is unromanced:
+	say "[The noun] gives you a wary look. 'People talk on this island, you know.'[paragraph break]"
+
+Carry out chatting:
+	now the talk partner is the noun;
+	increase the chat count of the noun by 1;
+	if the chat count of the noun is less than 3:
+		now the talk stage of the noun is the chat count of the noun;
+	otherwise:
+		now the talk stage of the noun is 0.
+
+Before going when the talk stage of the talk partner is not 0:
+	say "You can't just walk away mid-conversation. Type the number of your choice." instead.
+
+Check picking when the talk stage of the talk partner is 0:
+	say "There is nothing to choose right now." instead.
+
+Check picking when the number understood is less than 1 or the number understood is greater than 3:
+	say "Choose 1, 2 or 3." instead.
+
+[ Runs after the content rules in part B, closing the menu. ]
+Last carry out picking rule:
+	now the talk stage of the talk partner is 0.
+
+Section 3 - Gifts
+
+Instead of giving something to someone when the player carries the noun and the favorite gift of the second noun is the noun:
+	move the noun to the second noun;
+	increase the affection of the second noun by 2;
+	say "[The second noun] takes [the noun], turning it over in careful hands. 'Where did you find this?'"
+
+Section 4 - Confession (the point of no return)
+
+Confessing is an action applying to one thing.
+Understand "confess to [someone]" as confessing.
+Understand "confess my love to [someone]" as confessing.
+
+Check confessing when the noun is yourself:
+	say "That would be a very short conversation." instead.
+
+Check confessing when the noun is romanced:
+	say "You have already told [the noun] how you feel." instead.
+
+Check confessing when the affection of the noun is less than 5:
+	say "It is too soon. [The noun] would not understand." instead.
+
+Carry out confessing:
+	now the noun is romanced.
+
+To warn of rivals:
+	if the number of romanced people is at least 2:
+		say "[paragraph break]Somewhere on the island, a door slams. You have a bad feeling about this."
+
+Section 5 - Endings
+
+Every turn when the player is in the Cliff:
+	conclude the story.
+
+To conclude the story:
+	if the number of romanced people is at least 2:
+		end the story saying "Word travels fast on a small island. Mira and Kael learn the truth, and neither will look at you. The boat leaves without you.";
+	otherwise if Mira is romanced:
+		end the story finally saying "You and Mira sail away together. Behind you, the curse fades.";
+	otherwise if Kael is romanced:
+		end the story finally saying "You and Kael sail away at dawn, his music carrying across the water.";
+	otherwise:
+		end the story saying "You leave the island alone, and forget it by morning."
+
+Part B - Content
+
+Section 6 - World
+
+The Beach is a room. "You stand on a cold, pebbly beach. A dark cave opens to the north, a path climbs to the east, and rocky tidepools lie to the south."
+The Cave is north of the Beach. "The cave smells of damp stone. Strange symbols cover the walls."
+The Cliff is east of the Beach. "Wind howls at the edge of the cliff. Far below, a small boat rocks in a hidden cove. This is your way off the island."
+The Tidepools are south of the Beach. "Shallow pools glitter between black rocks."
+
+The silver amulet is on the Beach. "A silver amulet glints between the pebbles."
+The description of the silver amulet is "A tarnished amulet engraved with the same symbols you saw in the cave."
+
+The sea-glass shard is in the Tidepools. "A shard of green sea-glass catches the light."
+The description of the sea-glass shard is "Smooth and green, worn round by the waves."
+
+Mira is a woman in the Cave.
+The description of Mira is "A dark-haired woman with ink-stained fingers. She studies the cave wall as if it might answer back."
+The favorite gift of Mira is the silver amulet.
+
+Kael is a man in the Beach.
+The description of Kael is "A black-haired man with golden eyes and tanned skin. He wears a shell necklace and carries a staff in one hand and an instrument in the other."
+The favorite gift of Kael is the sea-glass shard.
+
+When play begins:
+	say "You wake up on a beach with no memory of how you got here.[paragraph break]";
+	say "A man approaches you. 'I have never seen you before. Are you a castaway? What is your name?'[paragraph break]"
+
+Section 7 - Mira's dialogue
+
+Report chatting when the noun is Mira:
+	if the talk stage of Mira is 1:
+		say "Mira looks up. 'You're finally awake.'[paragraph break]1. Ask about the island.[line break]2. Compliment her work.[line break]3. Stay silent.";
+	otherwise if the talk stage of Mira is 2:
+		say "'Back again?' Mira says, not unkindly.[paragraph break]1. Offer to help her decipher the wall.[line break]2. Ask about her past.[line break]3. Tease her about the curse.";
+	otherwise:
+		say "Mira smiles. 'I think we've said everything for now.'";
+		if the affection of Mira is at least 5:
+			say " Maybe it is time to tell her how you feel. (Try CONFESS TO MIRA.)"
+
+Carry out picking when the talk partner is Mira and the talk stage of Mira is 1:
+	if the number understood is 1:
+		say "'This island is cursed,' she says quietly. 'Everyone who stays forgets who they were.'";
+		increase the affection of Mira by 1;
+	otherwise if the number understood is 2:
+		say "She smiles, caught off guard. 'Nobody ever notices.'";
+		increase the affection of Mira by 2;
+	otherwise:
+		say "She shrugs and turns back to the wall.";
+		decrease the affection of Mira by 1.
+
+Carry out picking when the talk partner is Mira and the talk stage of Mira is 2:
+	if the number understood is 1:
+		say "'Really?' She hands you a piece of charcoal. 'Start with the left column.'";
+		increase the affection of Mira by 2;
+	otherwise if the number understood is 2:
+		say "'I was a cartographer,' she says. 'I think. It is hard to remember.'";
+		increase the affection of Mira by 1;
+	otherwise:
+		say "'Funny,' she says flatly.";
+		decrease the affection of Mira by 1.
+
+Report confessing when the noun is Mira:
+	say "Mira takes your hand. 'I feel the same,' she says.";
+	warn of rivals.
+
+Section 8 - Kael's dialogue
+
+Report chatting when the noun is Kael:
+	if the talk stage of Kael is 1:
+		say "Kael plucks a string on his instrument. 'So, castaway. What brings you to my beach?'[paragraph break]1. Admit you remember nothing.[line break]2. Praise his music.[line break]3. Ask him to leave you alone.";
+	otherwise if the talk stage of Kael is 2:
+		say "Kael sits on a rock, tuning his instrument. 'You look like someone with questions.'[paragraph break]1. Ask him to teach you a song.[line break]2. Ask about his staff.[line break]3. Accuse him of knowing about the curse.";
+	otherwise:
+		say "Kael grins. 'Come find me when you have a new story.'";
+		if the affection of Kael is at least 5:
+			say " Maybe it is time to tell him how you feel. (Try CONFESS TO KAEL.)"
+
+Carry out picking when the talk partner is Kael and the talk stage of Kael is 1:
+	if the number understood is 1:
+		say "'Then we have something in common,' he says, and the grin softens.";
+		increase the affection of Kael by 1;
+	otherwise if the number understood is 2:
+		say "He laughs, surprised and pleased. 'Most people just ask me to stop.'";
+		increase the affection of Kael by 2;
+	otherwise:
+		say "He shrugs and strums something low and mournful.";
+		decrease the affection of Kael by 1.
+
+Carry out picking when the talk partner is Kael and the talk stage of Kael is 2:
+	if the number understood is 1:
+		say "He places your fingers on the strings. 'Slowly. Let the sound find you.'";
+		increase the affection of Kael by 2;
+	otherwise if the number understood is 2:
+		say "'It was my father's,' he says. 'It points to the sea when I am lost.'";
+		increase the affection of Kael by 1;
+	otherwise:
+		say "His golden eyes narrow. 'Careful what you say on my beach.'";
+		decrease the affection of Kael by 1.
+
+Report confessing when the noun is Kael:
+	say "Kael sets down his instrument and takes your hand. 'I hoped you would say that,' he says.";
+	warn of rivals.
+
+Part C - Debug and tests (remove before release)
+
+Checking mood is an action out of world.
+Understand "mood" as checking mood.
+
+Carry out checking mood:
+	say "Mira: affection [affection of Mira], chats [chat count of Mira], romanced: [if Mira is romanced]yes[otherwise]no[end if].[line break]";
+	say "Kael: affection [affection of Kael], chats [chat count of Kael], romanced: [if Kael is romanced]yes[otherwise]no[end if]."
+
+Test mira-route with "take amulet / north / talk to mira / 2 / talk to mira / 1 / give amulet to mira / mood / confess to mira / south / east".
+Test kael-route with "south / take glass / north / talk to kael / 2 / talk to kael / 1 / give glass to kael / mood / confess to kael / east".
+Test both-bad with "take amulet / north / talk to mira / 2 / talk to mira / 1 / give amulet to mira / confess to mira / south / south / take glass / north / talk to kael / 2 / talk to kael / 1 / give glass to kael / confess to kael / east".
+Test alone with "east".
+Test too-soon with "north / talk to mira / 2 / confess to mira / mood".
+Test bad-choices with "north / talk to mira / 3 / talk to mira / 3 / mood".
