@@ -1,0 +1,510 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Skein rootNode="node-3">
+  <generator>Windows Inform 7 6M62</generator>
+  <activeNode nodeId="node-60"/>
+  <item nodeId="node-3">
+    <command xml:space="preserve">The lost Island</command>
+    <result xml:space="preserve">You wake up on a beach with no memory of how you got here.&#x000A;&#x000A;The Lost Island&#x000A;An Interactive Fiction by Adri&#x000A;Release 1 / Serial number 261215 / Inform 7 build 6M62 (I6/v6.33 lib 6/12N) SD&#x000A;&#x000A;Beach&#x000A;You stand on a cold, pebbly beach. A dark cave opens to the north, a path climbs to the east, rocky tidepools lie to the south, and the broken ribs of a shipwreck jut from the sand to the west.&#x000A;&#x000A;You can see the man with the instrument here.&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-4"/>
+      <child nodeId="node-36"/>
+      <child nodeId="node-44"/>
+      <child nodeId="node-54"/>
+      <child nodeId="node-57"/>
+      <child nodeId="node-58"/>
+    </children>
+  </item>
+  <item nodeId="node-4">
+    <command xml:space="preserve">approach Kael</command>
+    <result xml:space="preserve">I didn't understand that number.&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-5"/>
+    </children>
+  </item>
+  <item nodeId="node-5">
+    <command xml:space="preserve">Talk to Kael</command>
+    <result xml:space="preserve">Kael plucks a string on his instrument. "So, castaway. What brings you to my beach?"&#x000A;&#x000A;1. Admit you remember nothing.&#x000A;2. Praise his music.&#x000A;3. Ask him to leave you alone.&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-6"/>
+    </children>
+  </item>
+  <item nodeId="node-6">
+    <command xml:space="preserve">1</command>
+    <result xml:space="preserve">"Then we have something in common," he says, and the grin softens.&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-7"/>
+    </children>
+  </item>
+  <item nodeId="node-7">
+    <command xml:space="preserve">What is the instrument you are playing_</command>
+    <result xml:space="preserve">I didn't understand that number.&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-8"/>
+    </children>
+  </item>
+  <item nodeId="node-8">
+    <command xml:space="preserve">What is the instrument you are playing?</command>
+    <result xml:space="preserve">I didn't understand that number.&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-9"/>
+    </children>
+  </item>
+  <item nodeId="node-9">
+    <command xml:space="preserve">2</command>
+    <result xml:space="preserve">There is nothing to choose right now.&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-10"/>
+    </children>
+  </item>
+  <item nodeId="node-10">
+    <command xml:space="preserve">What is your name?</command>
+    <result xml:space="preserve">I didn't understand that number.&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-11"/>
+    </children>
+  </item>
+  <item nodeId="node-11">
+    <command xml:space="preserve">go to the cave</command>
+    <result xml:space="preserve">You can't see any such thing.&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-12"/>
+    </children>
+  </item>
+  <item nodeId="node-12">
+    <command xml:space="preserve">take silver amulet</command>
+    <result xml:space="preserve">Taken.&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-13"/>
+    </children>
+  </item>
+  <item nodeId="node-13">
+    <command xml:space="preserve">go north</command>
+    <result xml:space="preserve">Cave&#x000A;The cave smells of damp stone. Strange symbols cover the walls.&#x000A;&#x000A;You can see Mira here.&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-14"/>
+    </children>
+  </item>
+  <item nodeId="node-14">
+    <command xml:space="preserve">talk to mira</command>
+    <result xml:space="preserve">Mira looks up. "You're finally awake."&#x000A;&#x000A;1. Ask about the island.&#x000A;2. Compliment her work.&#x000A;3. Stay silent.&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-15"/>
+    </children>
+  </item>
+  <item nodeId="node-15">
+    <command xml:space="preserve">1</command>
+    <result xml:space="preserve">"This island is cursed," she says quietly. "Everyone who stays forgets who they were."&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-16"/>
+    </children>
+  </item>
+  <item nodeId="node-16">
+    <command xml:space="preserve">2</command>
+    <result xml:space="preserve">There is nothing to choose right now.&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-17"/>
+    </children>
+  </item>
+  <item nodeId="node-17">
+    <command xml:space="preserve">talk to mira</command>
+    <result xml:space="preserve">"Back again?" Mira says, not unkindly.&#x000A;&#x000A;1. Offer to help her decipher the wall.&#x000A;2. Ask about her past.&#x000A;3. Tease her about the curse.&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-18"/>
+    </children>
+  </item>
+  <item nodeId="node-18">
+    <command xml:space="preserve">3</command>
+    <result xml:space="preserve">"Funny," she says flatly.&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-19"/>
+    </children>
+  </item>
+  <item nodeId="node-19">
+    <command xml:space="preserve">talk to mira</command>
+    <result xml:space="preserve">Mira smiles. "I think we've said everything for now."&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-20"/>
+    </children>
+  </item>
+  <item nodeId="node-20">
+    <command xml:space="preserve">give her an amulet</command>
+    <result xml:space="preserve">(to Mira)&#x000A;Mira takes the silver amulet, turning it over in careful hands. "Where did you find this?"&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-21"/>
+    </children>
+  </item>
+  <item nodeId="node-21">
+    <command xml:space="preserve">beach</command>
+    <result xml:space="preserve">I didn't understand that number.&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-22"/>
+    </children>
+  </item>
+  <item nodeId="node-22">
+    <command xml:space="preserve">talk to mira</command>
+    <result xml:space="preserve">Mira smiles. "I think we've said everything for now."&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-23"/>
+    </children>
+  </item>
+  <item nodeId="node-23">
+    <command xml:space="preserve">go south</command>
+    <result xml:space="preserve">Beach&#x000A;You stand on a cold, pebbly beach. A dark cave opens to the north, a path climbs to the east, and rocky tidepools lie to the south.&#x000A;&#x000A;You can see Kael here.&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-24"/>
+    </children>
+  </item>
+  <item nodeId="node-24">
+    <command xml:space="preserve">talk to Kael</command>
+    <result xml:space="preserve">Kael sits on a rock, tuning his instrument. "You look like someone with questions."&#x000A;&#x000A;1. Ask him to teach you a song.&#x000A;2. Ask about his staff.&#x000A;3. Accuse him of knowing about the curse.&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-25"/>
+    </children>
+  </item>
+  <item nodeId="node-25">
+    <command xml:space="preserve">2</command>
+    <result xml:space="preserve">"It was my father's," he says. "It points to the sea when I am lost."&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-26"/>
+    </children>
+  </item>
+  <item nodeId="node-26">
+    <command xml:space="preserve">talk to Kael</command>
+    <result xml:space="preserve">Kael grins. "Come find me when you have a new story."&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-27"/>
+    </children>
+  </item>
+  <item nodeId="node-27">
+    <command xml:space="preserve">go south</command>
+    <result xml:space="preserve">Tidepools&#x000A;Shallow pools glitter between black rocks.&#x000A;&#x000A;A shard of green sea-glass catches the light.&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-28"/>
+    </children>
+  </item>
+  <item nodeId="node-28">
+    <command xml:space="preserve">take the glass</command>
+    <result xml:space="preserve">You can't see any such thing.&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-29"/>
+    </children>
+  </item>
+  <item nodeId="node-29">
+    <command xml:space="preserve">take the shard of glass</command>
+    <result xml:space="preserve">I only understood you as far as wanting to take the sea-glass shard.&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-30"/>
+    </children>
+  </item>
+  <item nodeId="node-30">
+    <command xml:space="preserve">yes</command>
+    <result xml:space="preserve">That was a rhetorical question.&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-31"/>
+    </children>
+  </item>
+  <item nodeId="node-31">
+    <command xml:space="preserve">take the sea-glass shard</command>
+    <result xml:space="preserve">Taken.&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-32"/>
+    </children>
+  </item>
+  <item nodeId="node-32">
+    <command xml:space="preserve">go to the pool</command>
+    <result xml:space="preserve">You can't see any such thing.&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-33"/>
+    </children>
+  </item>
+  <item nodeId="node-33">
+    <command xml:space="preserve">go swim</command>
+    <result xml:space="preserve">You can't see any such thing.&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-34"/>
+    </children>
+  </item>
+  <item nodeId="node-34">
+    <command xml:space="preserve">go north</command>
+    <result xml:space="preserve">Beach&#x000A;You stand on a cold, pebbly beach. A dark cave opens to the north, a path climbs to the east, and rocky tidepools lie to the south.&#x000A;&#x000A;You can see Kael here.&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-35"/>
+    </children>
+  </item>
+  <item nodeId="node-35">
+    <command xml:space="preserve">go east</command>
+    <result xml:space="preserve">Cliff&#x000A;Wind howls at the edge of the cliff. Far below, a small boat rocks in a hidden cove. This is your way off the island.&#x000A;&#x000A;&#x000A;&#x000A;    *** You leave the island alone, and forget it by morning. ***&#x000A;&#x000A;&#x000A;&#x000A;Would you like to RESTART, RESTORE a saved game, QUIT or UNDO the last command?&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+  </item>
+  <item nodeId="node-36">
+    <command xml:space="preserve">take the silver amulet</command>
+    <result xml:space="preserve">Taken.&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-37"/>
+    </children>
+  </item>
+  <item nodeId="node-37">
+    <command xml:space="preserve">talk to Kael</command>
+    <result xml:space="preserve">Kael plucks a string on his instrument. "So, castaway. What brings you to my beach?"&#x000A;&#x000A;1. Admit you remember nothing.&#x000A;2. Praise his music.&#x000A;3. Ask him to leave you alone.&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-38"/>
+    </children>
+  </item>
+  <item nodeId="node-38">
+    <command xml:space="preserve">2</command>
+    <result xml:space="preserve">He laughs, surprised and pleased. "Most people just ask me to stop."&#x000A;&#x000A;&#x000A;&#x000A;Kael sits on a rock, tuning his instrument. "You look like someone with questions."&#x000A;&#x000A;1. Ask him to teach you a song.&#x000A;2. Ask about his staff.&#x000A;3. Accuse him of knowing about the curse.&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-39"/>
+    </children>
+  </item>
+  <item nodeId="node-39">
+    <command xml:space="preserve">1</command>
+    <result xml:space="preserve">He places your fingers on the strings. "Slowly. Let the sound find you."&#x000A;&#x000A;&#x000A;&#x000A;Kael looks out at the sea. "The boat in the cove is the only way off. Have you thought about leaving?"&#x000A;&#x000A;1. Say you would sail with him.&#x000A;2. Say you are not ready to decide.&#x000A;3. Say you will go alone.&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-40"/>
+    </children>
+  </item>
+  <item nodeId="node-40">
+    <command xml:space="preserve">2</command>
+    <result xml:space="preserve">"Fair enough," he says. "The tide will wait."&#x000A;&#x000A;&#x000A;&#x000A;The conversation winds down.&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-41"/>
+    </children>
+  </item>
+  <item nodeId="node-41">
+    <command xml:space="preserve">go north</command>
+    <result xml:space="preserve">Cave&#x000A;The cave smells of damp stone. Strange symbols cover the walls. A narrow passage leads further north.&#x000A;&#x000A;You can see Mira here.&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-42"/>
+    </children>
+  </item>
+  <item nodeId="node-42">
+    <command xml:space="preserve">talk to Mira</command>
+    <result xml:space="preserve">Mira looks up. "You're finally awake."&#x000A;&#x000A;1. Ask about the island.&#x000A;2. Compliment her work.&#x000A;3. Stay silent.&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-43"/>
+    </children>
+  </item>
+  <item nodeId="node-43">
+    <command xml:space="preserve">2</command>
+    <result xml:space="preserve">She smiles, caught off guard. "Nobody ever notices."&#x000A;&#x000A;&#x000A;&#x000A;"Back again?" Mira says, not unkindly.&#x000A;&#x000A;1. Offer to help her decipher the wall.&#x000A;2. Ask about her past.&#x000A;3. Tease her about the curse.&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+  </item>
+  <item nodeId="node-44">
+    <command xml:space="preserve">take the amulet</command>
+    <result xml:space="preserve">Taken.&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-45"/>
+    </children>
+  </item>
+  <item nodeId="node-45">
+    <command xml:space="preserve">go north</command>
+    <result xml:space="preserve">Cave&#x000A;The cave smells of damp stone. Strange symbols cover the walls. A narrow passage leads further north.&#x000A;&#x000A;You can see Mira here.&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-46"/>
+      <child nodeId="node-50"/>
+    </children>
+  </item>
+  <item nodeId="node-46">
+    <command xml:space="preserve">talk to Mira</command>
+    <result xml:space="preserve">Mira looks up. "You're finally awake."&#x000A;&#x000A;1. Ask about the island.&#x000A;2. Compliment her work.&#x000A;3. Stay silent.&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-47"/>
+    </children>
+  </item>
+  <item nodeId="node-47">
+    <command xml:space="preserve">2</command>
+    <result xml:space="preserve">She smiles, caught off guard. "Nobody ever notices."&#x000A;&#x000A;&#x000A;&#x000A;Mira turns back to the wall and traces a symbol with one finger. "Strange. I have not talked to anyone in a long while."&#x000A;&#x000A;1. Offer to help her decipher the wall.&#x000A;2. Ask about her past.&#x000A;3. Tease her about the curse.&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-48"/>
+    </children>
+  </item>
+  <item nodeId="node-48">
+    <command xml:space="preserve">give her the amulet</command>
+    <result xml:space="preserve">(to Mira)&#x000A;Mira takes the silver amulet, turning it over in careful hands. "Where did you find this?"&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-49"/>
+    </children>
+  </item>
+  <item nodeId="node-49">
+    <command xml:space="preserve">beach</command>
+    <result xml:space="preserve">I didn't understand that number.&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+  </item>
+  <item nodeId="node-50">
+    <command xml:space="preserve">talk to mira</command>
+    <result xml:space="preserve">Mira looks up. "You're finally awake."&#x000A;&#x000A;1. Ask about the island.&#x000A;2. Compliment her work.&#x000A;3. Stay silent.&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-51"/>
+    </children>
+  </item>
+  <item nodeId="node-51">
+    <command xml:space="preserve">1</command>
+    <result xml:space="preserve">"This island is cursed," she says quietly. "Everyone who stays forgets who they were."&#x000A;&#x000A;&#x000A;&#x000A;Mira turns back to the wall and traces a symbol with one finger. "Strange. I have not talked to anyone in a long while."&#x000A;&#x000A;1. Offer to help her decipher the wall.&#x000A;2. Ask about her past.&#x000A;3. Tease her about the curse.&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-52"/>
+    </children>
+  </item>
+  <item nodeId="node-52">
+    <command xml:space="preserve">1</command>
+    <result xml:space="preserve">"Really?" She hands you a piece of charcoal. "Start with the left column."&#x000A;&#x000A;&#x000A;&#x000A;Mira studies you for a long moment. "I think the symbols form a map. Do you want to see?"&#x000A;&#x000A;1. Say you would follow her anywhere.&#x000A;2. Ask her to explain it first.&#x000A;3. Say it is a waste of time.&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-53"/>
+    </children>
+  </item>
+  <item nodeId="node-53">
+    <command xml:space="preserve">2</command>
+    <result xml:space="preserve">"Good," she says. "Someone who asks before leaping."&#x000A;&#x000A;&#x000A;&#x000A;The conversation winds down.&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+  </item>
+  <item nodeId="node-54">
+    <command xml:space="preserve">test second-cycle</command>
+    <result xml:space="preserve">(Testing.)&#x000A;&#x000A;&gt;[1] north&#x000A;&#x000A;Cave&#x000A;The cave smells of damp stone. Strange symbols cover the walls. A narrow passage leads further north.&#x000A;&#x000A;You can see Mira here.&#x000A;&#x000A;&gt;[2] north&#x000A;&#x000A;Shrine&#x000A;Moss covers a ring of standing stones. A stone tablet leans against the largest one. Paths lead west into a grove and east toward broken walls.&#x000A;&#x000A;A silver amulet glints in the moss at the foot of the largest stone.&#x000A;&#x000A;A clay ocarina rests on a flat stone.&#x000A;&#x000A;You can also see a stone tablet here.&#x000A;&#x000A;&gt;[3] examine tablet&#x000A;You brush off the moss. The symbols spell out a warning: those who stay on the island forget themselves, and those who leave carry its secret.&#x000A;&#x000A;&gt;[4] south&#x000A;&#x000A;Cave&#x000A;The cave smells of damp stone. Strange symbols cover the walls. A narrow passage leads further north.&#x000A;&#x000A;You can see Mira here.&#x000A;&#x000A;&gt;[5] examine wall&#x000A;With the tablet's warning fresh in your mind, the spirals finally make sense. They wind inward toward the east, where a line of wave marks ends at the cliff. There must be a hidden path down to the sea.&#x000A;&#x000A;&gt;[6] south&#x000A;&#x000A;Beach&#x000A;You stand on a cold, pebbly beach. A dark cave opens to the north, a path climbs to the east, rocky tidepools lie to the south, and the broken ribs of a shipwreck jut from the sand to the west.&#x000A;&#x000A;You can see Kael here.&#x000A;&#x000A;&gt;[7] east&#x000A;&#x000A;Cliff&#x000A;Wind howls at the edge of the cliff. A steep path leads down to a hidden cove. A crumbling lighthouse stands to the north, its iron door shut.&#x000A;&#x000A;You can see an iron door here.&#x000A;&#x000A;&gt;[8] down&#x000A;&#x000A;Cove&#x000A;A small wooden boat rests on the sand, its oars neatly stowed. Whenever you are ready, you could SAIL AWAY.&#x000A;&#x000A;&gt;[9] sail away&#x000A;This is it. Once you sail, you will not come back. Leave the island for good? [10] yes&#x000A;&#x000A;Beach&#x000A;You stand on a cold, pebbly beach. A dark cave opens to the north, a path climbs to the east, rocky tidepools lie to the south, and the broken ribs of a shipwreck jut from the sand to the west.&#x000A;&#x000A;You can see Kael here.&#x000A;&#x000A;&#x000A;&#x000A;The boat should have carried you home. Instead, the water folds back on itself, the horizon slips sideways, and the oars turn heavy in your hands. When the dizziness passes, you are lying on cold pebbles, with gulls wheeling overhead and the same grey tide at your feet.&#x000A;&#x000A;You remember everything. Every conversation, every gift, every lesson. But when you sit up and look along the beach, the man with the instrument glances at you the way one looks at a stranger, and from the cave comes the faint scratch of charcoal on stone. Neither of them knows your name. You will have to earn it again.&#x000A;&#x000A;Beach&#x000A;You stand on a cold, pebbly beach. A dark cave opens to the north, a path climbs to the east, rocky tidepools lie to the south, and the broken ribs of a shipwreck jut from the sand to the west.&#x000A;&#x000A;You can see Kael here.&#x000A;&#x000A;&gt;[11] cycle&#x000A;First playthrough complete: yes. Second playthrough: yes.&#x000A;&#x000A;&gt;[12] mood&#x000A;Mira: affection 0, friendly, progress 0, romanced: no.&#x000A;Kael: affection 0, friendly, progress 0, romanced: no.&#x000A;Tablet yes, logbook no, cove yes, compass no, page no, collapse no.&#x000A;&#x000A;&gt;[13] memories&#x000A;Amulet memory: locked. Sea-glass memory: locked. Dividers memory: locked. Songbook memory: locked.&#x000A;&#x000A;&gt;[14] skills&#x000A;Cartography 0 of 3, glyph reading 0 of 3, ancient language 0 of 3, music 0 of 3.&#x000A;Charted 0, read 0, translated 0.&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-55"/>
+    </children>
+  </item>
+  <item nodeId="node-55">
+    <command xml:space="preserve">test second-cycle-ends</command>
+    <result xml:space="preserve">(Testing.)&#x000A;&#x000A;&gt;[1] north&#x000A;&#x000A;Cave&#x000A;The cave smells of damp stone. Strange symbols cover the walls. A narrow passage leads further north.&#x000A;&#x000A;You can see Mira here.&#x000A;&#x000A;&gt;[2] north&#x000A;&#x000A;Shrine&#x000A;Moss covers a ring of standing stones. A stone tablet leans against the largest one. Paths lead west into a grove and east toward broken walls.&#x000A;&#x000A;A silver amulet glints in the moss at the foot of the largest stone.&#x000A;&#x000A;A clay ocarina rests on a flat stone.&#x000A;&#x000A;You can also see a stone tablet here.&#x000A;&#x000A;&gt;[3] examine tablet&#x000A;You brush off the moss. The symbols spell out a warning: those who stay on the island forget themselves, and those who leave carry its secret.&#x000A;&#x000A;&gt;[4] south&#x000A;&#x000A;Cave&#x000A;The cave smells of damp stone. Strange symbols cover the walls. A narrow passage leads further north.&#x000A;&#x000A;You can see Mira here.&#x000A;&#x000A;&gt;[5] examine wall&#x000A;The spiral still points east, toward the cliff and the hidden path below it.&#x000A;&#x000A;&gt;[6] south&#x000A;&#x000A;Beach&#x000A;You stand on a cold, pebbly beach. A dark cave opens to the north, a path climbs to the east, rocky tidepools lie to the south, and the broken ribs of a shipwreck jut from the sand to the west.&#x000A;&#x000A;You can see Kael here.&#x000A;&#x000A;&gt;[7] east&#x000A;&#x000A;Cliff&#x000A;Wind howls at the edge of the cliff. A steep path leads down to a hidden cove. A crumbling lighthouse stands to the north, its iron door shut.&#x000A;&#x000A;You can see an iron door here.&#x000A;&#x000A;&gt;[8] down&#x000A;&#x000A;Cove&#x000A;A small wooden boat rests on the sand, its oars neatly stowed. Whenever you are ready, you could SAIL AWAY.&#x000A;&#x000A;&gt;[9] sail away&#x000A;This is it. Once you sail, you will not come back. Leave the island for good? [10] yes&#x000A;You leave the island alone, carrying its warning.&#x000A;&#x000A;&gt;[11] cycle&#x000A;First playthrough complete: yes. Second playthrough: yes.&#x000A;&#x000A;&gt;[12] mood&#x000A;Mira: affection 0, friendly, progress 0, romanced: no.&#x000A;Kael: affection 0, friendly, progress 0, romanced: no.&#x000A;Tablet yes, logbook no, cove yes, compass no, page no, collapse no.&#x000A;&#x000A;&gt;[13] memories&#x000A;Amulet memory: locked. Sea-glass memory: locked. Dividers memory: locked. Songbook memory: locked.&#x000A;&#x000A;&gt;[14] skills&#x000A;Cartography 0 of 3, glyph reading 0 of 3, ancient language 0 of 3, music 0 of 3.&#x000A;Charted 0, read 0, translated 0.&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-56"/>
+    </children>
+  </item>
+  <item nodeId="node-56">
+    <command xml:space="preserve">test second-cycle-items</command>
+    <result xml:space="preserve">(Testing.)&#x000A;&#x000A;&gt;[1] north&#x000A;You can't go that way.&#x000A;&#x000A;&gt;[2] north&#x000A;You can't go that way.&#x000A;&#x000A;&gt;[3] examine tablet&#x000A;You can't see any such thing.&#x000A;&#x000A;&gt;[4] south&#x000A;You can't go that way.&#x000A;&#x000A;&gt;[5] examine wall&#x000A;You can't see any such thing.&#x000A;&#x000A;&gt;[6] south&#x000A;You can't go that way.&#x000A;&#x000A;&gt;[7] east&#x000A;You can't go that way.&#x000A;&#x000A;&gt;[8] down&#x000A;You can't go that way.&#x000A;&#x000A;&gt;[9] sail away&#x000A;This is it. Once you sail, you will not come back. Leave the island for good? [10] yes&#x000A;You leave the island alone, carrying its warning.&#x000A;&#x000A;&gt;[11] cycle&#x000A;First playthrough complete: yes. Second playthrough: yes.&#x000A;&#x000A;&gt;[12] mood&#x000A;Mira: affection 0, friendly, progress 0, romanced: no.&#x000A;Kael: affection 0, friendly, progress 0, romanced: no.&#x000A;Tablet yes, logbook no, cove yes, compass no, page no, collapse no.&#x000A;&#x000A;&gt;[13] memories&#x000A;Amulet memory: locked. Sea-glass memory: locked. Dividers memory: locked. Songbook memory: locked.&#x000A;&#x000A;&gt;[14] skills&#x000A;Cartography 0 of 3, glyph reading 0 of 3, ancient language 0 of 3, music 0 of 3.&#x000A;Charted 0, read 0, translated 0.&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+  </item>
+  <item nodeId="node-57">
+    <command xml:space="preserve">go north</command>
+    <result xml:space="preserve">Cave&#x000A;The cave smells of damp stone. Strange symbols cover the walls. A narrow passage leads further north.&#x000A;&#x000A;You can see Mira here.&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+  </item>
+  <item nodeId="node-58">
+    <command xml:space="preserve">talk to the man</command>
+    <result xml:space="preserve">The man plucks a string on his instrument. "So, stranger. What brings you to my beach?"&#x000A;&#x000A;1. Admit you remember nothing.&#x000A;2. Praise his music.&#x000A;3. Who are you?&#x000A;4. Ask him to leave you alone.&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+    <children>
+      <child nodeId="node-59"/>
+      <child nodeId="node-60"/>
+    </children>
+  </item>
+  <item nodeId="node-59">
+    <command xml:space="preserve">3</command>
+    <result xml:space="preserve">"Kael," he replies with a friendly grin. "Just Kael."&#x000A;&#x000A;&#x000A;&#x000A;Kael sits on a rock, tuning his instrument. "You look like someone with questions."&#x000A;&#x000A;1. Ask him to teach you a song.&#x000A;2. Ask about his staff.&#x000A;3. Accuse him of knowing about the curse.&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+  </item>
+  <item nodeId="node-60">
+    <command xml:space="preserve">1</command>
+    <result xml:space="preserve">"Then we have something in common," he says, and the grin softens.&#x000A;&#x000A;&#x000A;&#x000A;Kael sits on a rock, tuning his instrument. "You look like someone with questions."&#x000A;&#x000A;1. Ask him to teach you a song.&#x000A;2. Ask about his staff.&#x000A;3. Accuse him of knowing about the curse.&#x000A;&#x000A;&gt;</result>
+    <commentary xml:space="preserve"></commentary>
+    <changed>NO</changed>
+  </item>
+</Skein>
