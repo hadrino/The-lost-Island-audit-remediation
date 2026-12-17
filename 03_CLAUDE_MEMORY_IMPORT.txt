@@ -1,0 +1,54 @@
+Instructions
+[unknown] - The Lost Island is an Inform 7 interactive-fiction project. GitHub is the source of truth: repository `hadrino/The-lost-Island---Git`, branch `main`, active source `The lost Island - Git.inform/Source/story.ni`.
+[unknown] - Claude, Codex and ChatGPT work independently and share work through GitHub. Do not assume one assistant can see another assistant's chat history or local files.
+[unknown] - The original project `The lost Island.inform` must never be modified. `Archive/Claude/` is a read-only historical archive; preserve v1–v9 and Stage 2 files verbatim.
+[unknown] - Unless the user explicitly authorizes implementation, work read-only: do not edit, patch, move, delete, commit or push files.
+[unknown] - Analysis, review, proposals and documentation requests do not authorize changes to game code.
+[unknown] - Preserve existing functionality, dialogue and narrative. Prefer minimal changes; do not introduce unrequested mechanics or plot.
+[unknown] - Follow: INSPECT → ANALYSE → EXPLAIN → PROPOSE → WAIT FOR APPROVAL → IMPLEMENT → REVIEW → TEST.
+[unknown] - After an authorized change, inspect the diff and changed-file scope, compile in Inform 7, and test gameplay scenarios. Never claim a change or test succeeded without evidence.
+[unknown] - Treat GitHub `main` as authoritative. Historical snapshots, Claude versions and local copies are references, not substitutes for current `main`.
+[unknown] - Distinguish user-approved decisions from assistant proposals, code observations and unresolved questions. Never silently turn a proposal into canon.
+[unknown] - Do not resolve open narrative or design questions without asking the user.
+
+Identity
+
+Career
+
+Projects
+[unknown] - Project title: The Lost Island. It is an interactive-fiction game written in Inform 7.
+[unknown] - Main characters: Mira (her forgotten full name is Mirabel) and Kael. They share a father. The fisherman described by Kael and the lighthouse keeper described by Mira are the same person; this is a late plot twist revealed through a grave and connected fragments of a photograph. Do not reveal this identity early; preserve the existing fisherman/lighthouse-keeper dialogue.
+[unknown] - It is not decided whether Mira and Kael share the same mother. Do not assume they have different mothers.
+[unknown] - The protagonist initially does not know Kael's name until he introduces himself and does not know about the curse until it is revealed. In NG+, the protagonist remembers names and prior knowledge even though the NPCs do not recognize the protagonist.
+[unknown] - The curse predates the protagonist's arrival and causes the island's inhabitants to gradually lose their memories. The father's death may have caused or catalysed it, but this is unresolved. It is not established whether the curse affects the physical world; do not invent extra magical forces.
+[unknown] - Intended hidden ending: the protagonist, Mira and Kael leave the island together after the truth is uncovered and the curse is broken. Specific relationship conditions were proposals, not a finalized specification.
+[unknown] - The island is in the Pacific but has a non-tropical climate. It is an eroded granite-and-limestone island, not volcanic. Its outline is inspired by Rakiura / Stewart Island: larger northern portion, asymmetric south, rocky headlands and coves.
+[unknown] - The highest point is in the east, with the lighthouse there; the lighthouse must not be visible from the Beach. The Beach is on the south coast at the largest bay, not in the centre. From the Beach, the player can see the southern island, Tidepools, the direction of the Spring and part of the Cliff, but not the Lighthouse. From the Cliff, the Beach and Lighthouse are visible.
+[unknown] - The Cove may be visible from the sea but hidden from land. Hidden locations and bays are not visible from main routes. The Wreck is west; Tidepools are south. The Tidepools may be geographically closer to the Wreck than the movement graph suggests. Beach-to-Tidepools geography runs first west, then south along the bay.
+[unknown] - Hydrology is a strict design constraint: Spring is a separate location beyond Tidepools. Do not automatically merge watercourses or create a Spring → Tidepools → Beach connection. The watercourse visible from the Beach is distinct from the stream/lake concept near the Ruins. A well is required near the former family home of Mira and Kael's father.
+[unknown] - The map is hand-drawn by the protagonist during exploration. It is amateurish at first and may have inaccurate outlines/proportions; NG+ gradually improves it. Do not mark unexplored areas with question marks. Do not generate a definitive map before geography is settled.
+[unknown] - Known locations include Beach, Cave, Shrine, Grove, Ruins, Vault, Cliff, Lighthouse, Cove, Tidepools, Spring and Wreck. The current source also defines connecting rooms and the iron door to the Lighthouse.
+[unknown] - Current relationship system: Mira and Kael have independent affection, attitude, familiarity, romance and rivalry. Current `main` uses affection 0–10, but the user has said the range may change if gameplay improves.
+[unknown] - The design has six dialogue tiers per character. Tier 1 has four choices for both characters; later tiers usually have three. Tiers 1–5 require all currently available choices to be selected; Tier 6 is the exception and needs only one choice. Extra dialogue may unlock after speaking with the other NPC.
+[unknown] - Dialogue should chain menus automatically after a choice; the player should not need to restart `talk to` after each answer. Past code reviews found syntax errors, incorrect tier progression and incomplete reaction handling, so test all choices and tiers.
+[unknown] - Familiarity unlocks at affection 4 or higher while the NPC is friendly and changes the form of address. Confession requires affection 8 in current `main`. Rivalry drains the other character at affection thresholds 6 and 8. Triangle collapse occurs if both unromanced characters reach affection 10; both become hostile and the lonely ending remains. Whether triangle collapse should instead lead into NG+ remains unresolved as a design question.
+[unknown] - Four skill tracks exist, each 0–3: Cartography, Glyph Reading, Ancient Language and Music. Mira teaches the first three; Kael teaches Music. Mastering all three of Mira's skills reveals the stone door in the Ruins. Music progression uses clay ocarina, reed pipe and silver flute.
+[unknown] - Four one-time memories are unlocked by returning gifts: Silver Amulet → Mira; Green Sea Glass → Kael; Brass Dividers → Mira; Worn Songbook → Kael. Each memory is independent of order, unlocked only once, and must not reveal the father's identity or directly connect the fisherman with the lighthouse keeper. Preserve the existing affection reward for each gift.
+[unknown] - NG+ resets relationship state and NPC memory of the protagonist: affection, attitude, romance, familiarity, warning/fulfilment state, dialogue progress and selected dialogue-choice state. NPCs initially treat the protagonist as a stranger.
+[unknown] - NG+ preserves the protagonist's knowledge, names, inventory, learned skills, practice counters, translated texts and memory flags. NPCs keep items previously given to them. Rivalry is not disabled in NG+.
+[unknown] - Earlier assistant suggestions to reset skills/discoveries or disable rivalry were explicitly rejected by the user. Do not reintroduce those changes.
+[unknown] - NG+ begins after the first lonely departure when neither NPC is romanced, subject to the triangle-collapse branch. Current `main` checks triangle collapse first, so that route stays a lonely ending rather than entering NG+. The user has not confirmed whether this is the intended final design.
+[unknown] - The current code's Stage 2 test commands are not proof that tests passed. Earlier tests shared state in one session; restart between scenarios. No confirmed end-to-end retest after `stage2_fix.ni` is recorded.
+[unknown] - Earlier open questions: exact Vault contents/reward; reward for the silver flute; Kael Tier 4 behaviour in NG+; behaviour of `learn ancient language` once mastered; exact cause/effect of the curse; the family grave/photo-fragment sequence; hidden group ending conditions; final island topography/hydrology; whether extra dialogue choices should be configured and where.
+[unknown] - Historical Claude development: v1 Mira-only; v2 adds Kael, gifts and Tidepools; v3 manual `sail away`, Shrine/Cove/tablet; v4 chained conversation menus; v5 additional Mira menu and hidden boat discovery; v6 familiarity/nicknames; v7 six tiers, rivalry and triangle collapse; v8 skills, instruments, songbird, Grove, Ruins/Vault and ancient language; v9 four gift memories and relocated items; Stage 2 adds NG+.
+[unknown] - Current repository documentation draft is on branch `docs/project-documentation-draft`, folder `Documentation/`, with seven files: PROJECT_OVERVIEW.md, GAME_MECHANICS.md, CHARACTER_SYSTEMS.md, NEW_GAME_PLUS.md, DEVELOPMENT_HISTORY.md, KNOWN_ISSUES.md and DEVELOPMENT_WORKFLOW.md. It is a draft and has not been merged into `main`.
+[unknown] - Asset workflow: source artwork is on the user's Google Drive, but ChatGPT's Drive connector was unavailable. Local project folders are `Assets/Portraits/` and `Assets/Backgrounds/`. The official portrait scope is 32 assets in sections 5A–5C: 6 base portraits, 8 outfit variants and 18 emotions. Do not assume every image is a portrait or final.
+[unknown] - Classify artwork only with evidence from accepted transcript decisions or user confirmation, not appearance alone. Inventory metadata and SHA-256 exact duplicates separately from visual near-duplicates; prepare contact sheets and a manifest. Do not rename or delete without approval. Target categories: FINAL / KEEP / DUPLICATE / REJECTED / UNRESOLVED.
+[unknown] - Mira's intended portrait has light hair. From an earlier dark-haired reference image, the user wanted to preserve mainly the style and facial expression, not the dark hair colour.
+
+Preferences
+[unknown] - Communicate in Polish unless the user asks otherwise; keep technical terms and code identifiers exact.
+[unknown] - Be precise and explicit about evidence, uncertainty, test status and the difference between design decisions and implementation.
+[unknown] - For code review, cite exact current file/section or line context when possible. Do not make speculative fixes.
+[unknown] - Keep archive files immutable and keep project documentation separate from active game source.
+[unknown] - Do not upload the complete ChatGPT export or unrelated personal memories to Claude. Export only The Lost Island project context.
