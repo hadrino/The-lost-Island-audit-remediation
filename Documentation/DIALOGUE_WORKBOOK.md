@@ -1,6 +1,6 @@
 # Dialogue Workbook and External Editor Choice
 
-Status: implemented on branch feature/dialogue-authoring, 18 December 2026, on top of the table refactor in commit f848d05.
+Status: merged into `main` through pull request #1 on 18 December 2026. The workbook/tooling verification described below was performed before merge, on the dialogue-authoring branch.
 
 ## Decision: use LibreOffice Calc now
 
@@ -94,7 +94,7 @@ Dialogue/dialogue_overview.md is the plain-text file to attach or paste for revi
 
 The guide's existing hand-off prompt still applies. For binary workbook edits, the chat can propose table rows; the user or this repo's tool does the deterministic import.
 
-## Verification performed
+## Verification performed before merge
 
 - The exporter generated a workbook with three sheets and 12 opening rows plus 38 choice rows; check passed against the production story.ni without changing it.
 - openpyxl read back the expected sheet names, headers, row counts, data validations, freeze panes and AutoFilter. LibreOffice Calc was confirmed installed by the Windows app lookup, and its executable reports LibreOffice 26.8.3.1. The workbook was not opened interactively in Calc during this run; opening it once in Calc is a sensible first-use sanity check.
