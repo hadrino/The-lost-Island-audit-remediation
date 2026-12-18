@@ -379,9 +379,13 @@ To finish the dialogue step:
 		say "[paragraph break]";
 		show the farewell for the talk partner.
 
-Check picking:
-	if tune-menu-open is true:
-		rule succeeds;
+[ Audit remediation v1.1.0 (MUS-01): this dialogue check used to start with
+	"if tune-menu-open is true: rule succeeds;". In a check rulebook a
+	successful rule ends the action before its carry out rules run, so every
+	valid tune number was swallowed. Restricting the whole check to dialogue
+	lets tune picks reach their carry out rule, print feedback and reset the
+	menu flag in the last carry out picking rule. ]
+Check picking when tune-menu-open is false:
 	if the talk stage of the talk partner is 0:
 		say "You are not currently in a conversation." instead;
 	let current person be the talk partner;
