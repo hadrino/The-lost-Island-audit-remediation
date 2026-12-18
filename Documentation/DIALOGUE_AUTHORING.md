@@ -1,0 +1,145 @@
+# Dialogue Authoring Guide
+
+Status: implemented on the `feature/dialogue-authoring` branch, based on `main` at commit `bb95adf` (18 December 2026).  
+Scope: numbered dialogue choices for Mira and Kael in *The Lost Island*. The refactor moves existing dialogue text and outcomes only; it does not change the story, characters, affection values, gates, skills, or endings.
+
+## In one minute
+
+All 38 dialogue options (19 per speaker) now live in two tables in `The lost Island - Git.inform/Source/story.ni`, Section 3A:
+
+1. `Table of Dialogue Openings` — the paragraph that opens each character's tier, and whether one answer ends the tier.
+2. `Table of Dialogue Choices` — the label on the menu, the reply, and the outcome of every numbered option.
+
+A single, generic `Carry out picking` rule in Section 4 reads those rows and prints the reply and applies the outcome. There are no longer any separate `Carry out picking when the talk partner is Mira/Kael ...` rules in Sections 11–12.
+
+To change dialogue wording, edit the relevant table row. To add an option, add a row. To remove an option, delete its row. No matching menu text or reaction rule needs to be edited.
+
+## Where the dialogue data lives
+
+```text
+Table of Dialogue Openings   (speaker + tier)
+    opening text
+    single choice tier?
+             |
+             v
+Table of Dialogue Choices   (speaker + tier + choice number)
+    choice text -> reply text -> affection change / reveals cove / fulfils speaker / special effect
+```
+
+### `Table of Dialogue Openings`
+
+| Column | Meaning |
+|---|---|
+| `opening speaker` | A person: `Mira` or `Kael`. |
+| `opening tier` | Number of the dialogue tier (currently 1–6). |
+| `opening text` | The paragraph printed before the numbered options. Keep it in double quotes; I7 substitutions such as `[address of Mira]` still work. |
+| `single choice tier` | `true` means one selected option ends the tier (currently tier 6 for both characters). `false` means every available option must be chosen before the tier finishes (currently tiers 1–5). |
+
+### `Table of Dialogue Choices`
+
+| Column | Meaning |
+|---|---|
+| `dialogue person` | The speaker: `Mira` or `Kael`. |
+| `tier number` | The tier this option belongs to. |
+| `choice number` | The number the player types. Keep it unique for this speaker and tier, and keep numbering contiguous from 1. |
+| `choice text` | The menu label. It is printed as `[choice number]. [choice text]`; the current rows include their final full stop. |
+| `reply text` | The complete reply printed when the option is selected. It is a quoted I7 text, so `[address of Mira]` and other substitutions still work. |
+| `affection change` | Signed number. A positive value calls `raise affection of P by N` (normal cap and rivalry rules). A negative value calls `decrease the affection of P by abs(N)`. `0` does nothing. |
+| `reveals cove` | `true` calls `reveal the hidden path` after the reply/affection step. |
+| `fulfils speaker` | `true` sets the speaker (`P`) to `fulfilled` after the reply/affection step. |
+| `special effect` | `ordinary` for every normal option. The only special value is `compass-gift` on Kael's tier 4, choice 1. |
+| `special reply text` | Text used instead of `reply text` when a `compass-gift` option is selected while the player carries the weathered compass. `""` for every other row. |
+| `choice available` | `true` means the option is listed and counts towards finishing the tier. `false` hides it and leaves it out of the counts until `unlock dialogue choice ...` is called. Every current row is `true`. |
+| `choice chosen` | Starts `false`; the engine sets it to `true` after selection. `reset relationships of P` clears these on NG+. |
+
+Keep columns tab-separated. In particular, editing the table in a plain-text editor must use real tab characters, not spaces. Do not put a blank line inside a table.
+
+## Recipes
+
+### Change existing wording
+
+- Opening paragraph: edit `opening text` in `Table of Dialogue Openings`.
+- Menu label: edit `choice text` in `Table of Dialogue Choices`.
+- Reply: edit `reply text` (and, for Kael's compass option only, also `special reply text`).
+- Outcome: edit `affection change`, `reveals cove`, or `fulfils speaker` in the same row.
+
+For example, the existing Mira tier 1, choice 2 row is:
+
+```text
+Mira	1	2	"Compliment her work."	"She smiles, caught off guard. 'Nobody ever notices.'"	2	false	false	ordinary	""	true	false
+```
+
+### Add an option to an existing tier
+
+1. Choose the next unused `choice number` for that speaker and tier. Five-option tiers are supported; there is no longer a hard-coded maximum of four.
+2. Add one complete tab-separated row to `Table of Dialogue Choices`.
+3. Use `ordinary` and `""` when no special effect is needed.
+
+Example only (this row is not in the game):
+
+```text
+Kael	2	4	"Ask about the weather."	"Kael looks at the clouds and smiles."	1	false	false	ordinary	""	true	false
+```
+
+The menu, progress counter (`n/total`), selection checks and progression all read the table, so no other edit is needed. The option is required to finish the tier unless `single choice tier` is `true` for that tier.
+
+### Remove an option
+
+Delete its complete row. The menu and all counts recalculate from the remaining rows. Do not leave a tier with zero available choices, because it cannot finish. The removed option will then show the normal `That dialogue option is not available.` response if selected.
+
+### Hide an option until later
+
+Set its `choice available` to `false`, then call `unlock dialogue choice N for P at tier T` from the rule that should reveal it. The option is hidden and excluded from the `n/total` count until unlocked; once unlocked it is treated as a normal available option and must be chosen (in an all-options tier) before that tier finishes. No current row starts hidden. The old unused `extra choice` column and `show extra dialogue choices` phrase were removed.
+
+### Add or remove a whole tier
+
+1. Add or remove its row in `Table of Dialogue Openings` (speaker, tier, opening text, `single choice tier`).
+2. Add or remove that speaker's rows for the tier in `Table of Dialogue Choices`.
+3. For a new highest tier, raise `last stage of Mira` / `last stage of Kael` in `When play begins` (currently 6).
+4. Review `To decide whether tier (N - a number) is open for (P - a person)` in Section 3. Gate conditions are still deliberate game logic there, not table data. Add a condition for the new tier where needed.
+5. Tiers must remain contiguous starting at 1. Renumber later tiers consistently in both tables and any gate conditions if you insert a tier in the middle.
+
+A new highest tier with no extra gate needs only the two table rows and the higher `last stage`. `next dialogue tier` then offers it after the previous tier finishes.
+
+### The one special case: Kael's compass
+
+Kael tier 4, choice 1 (`Give him the compass.`) keeps its original conditional behaviour:
+
+- Carrying `the weathered compass`: `compass-gift` moves the compass to Kael, prints `special reply text`, and raises affection by the normal `affection change` (1) plus 2 = 3.
+- Not carrying it: the ordinary `reply text` is printed and `affection change` (1) applies.
+
+This logic is the `special effect` branch of the generic `Carry out picking` rule in Section 4. A new special effect therefore needs a new value in the `dialogue outcome` kind and a branch there; ordinary options never need code.
+
+## Engine summary (for reviewers)
+
+- `next dialogue tier for P` returns the earliest tier up to `progress of P` that still has an unchosen available option; otherwise it returns `progress + 1`.
+- `tier T is open for P` is unchanged: friendly attitude, not past `last stage`, plus the existing per-tier conditions.
+- Selecting an available, unchosen number calls the single `Carry out picking` rule, which reads its row, prints the reply and applies its outcome.
+- `Last carry out picking rule` marks the row `choice chosen`. A single-choice tier finishes immediately; otherwise it finishes when all available options in that tier are chosen. `finish the dialogue step` updates progress, familiarity and the next menu/farewell.
+- `reset relationships of P` still clears `choice chosen` for every row of that speaker. Because it is table-driven, new rows reset automatically.
+- The tune menu (`tune-menu-open`) is separate and unchanged. The old 1–4 boundary message for music is preserved; dialogue numbers above 4 are accepted only when the table contains a row with that number.
+
+## Verification on this branch
+
+- Inform 7 build 6M62 (`ni.exe`) and Inform 6.33N in Glulx mode (`inform6.exe -G`) compile the refactored source and produce `output.ulx`.
+- Baseline and refactored binaries produced identical transcripts (after removing the runner's `Running <file>` banner) for these cases:
+  - Mira tier 1 all four options.
+  - Full Mira route through tiers 1–6, including every option in tiers 1–5 and each of the three tier-6 options in separate runs.
+  - Full Kael route through tiers 1–6, including all options, the carried-compass reply, and each of the three tier-6 options in separate runs.
+  - Kael tier 4 without carrying the compass (ordinary reply path).
+  - Invalid numbered input (`0`, `5`, a repeated option) to confirm the old messages remain.
+  - Re-talking after tier 6 to confirm the fulfilled-specific idle line appears for choices 1 and 2 and the unfulfilled line for choice 3, for both characters.
+- A temporary copy of the project was compiled after adding a fifth option to Mira tier 1 and deleting Mira tier 2, choice 3. It compiled, showed five options and the fifth reply, counted 1/5, then showed the reduced two-option tier and reached tier 3 normally. The temporary copy was not committed.
+- The pre-existing `Test ... with` definitions in Part C were not rewritten. The legacy `mira-route` script fails against unmodified `main` as well as this refactor, so those definitions must not be treated as a passing regression suite.
+
+## Sharing this with ChatGPT, Claude, or Gemini
+
+Copy this prompt into the other AI conversation and attach or point it at the current branch/commit:
+
+```text
+You are working on The Lost Island, an Inform 7 (build 6M62) game in GitHub repository hadrino/The-lost-Island---Git. Read AGENTS.md and Documentation/DIALOGUE_AUTHORING.md first, then read Section 3A and Section 4 of The lost Island - Git.inform/Source/story.ni. Our scope is dialogue mechanics only: do not rewrite story text, other game systems, or plot.
+
+Dialogue openings, labels, replies and outcomes are in Table of Dialogue Openings and Table of Dialogue Choices. Do not reintroduce per-character Carry out picking reactions. For a dialogue content edit, name the exact table rows to add, change or remove and show the full rows. For a mechanics change, name the rule and explain its effect on progress, availability, outcome and NG+ reset. After any change, compile with Inform 7 6M62 and check that existing dialogue output still matches, unless the content change is intentional. Return the diff, compile result and checks you ran. Do not edit or push anything until I approve.
+```
+
+The useful hand-off is therefore: repository + branch/commit + this guide + a small, explicit question.

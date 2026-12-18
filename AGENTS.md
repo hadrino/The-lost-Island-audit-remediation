@@ -85,3 +85,7 @@ When analysing or modifying Inform 7 code:
 
 1. Preserve Inform 7 syntax and established project conventions.
 2. Inspect related rules, phrases, tables, variables, kinds, scenes, and activities before changing anything.
+
+## 7. Dialogue Authoring
+
+Dialogue openings are in `Table of Dialogue Openings`; choice labels, replies and outcomes are in `Table of Dialogue Choices` (Section 3A of `The lost Island - Git.inform/Source/story.ni`). Read `Documentation/DIALOGUE_AUTHORING.md` before changing dialogue. Do not restore per-character dialogue reaction rules: edit the tables and the generic rules in Section 4.

@@ -94,3 +94,6 @@ ChatGPT and Claude.ai may be used to:
 
 6\. Push commits to GitHub.
 
+## Dialogue Authoring
+
+See [Documentation/DIALOGUE_AUTHORING.md](Documentation/DIALOGUE_AUTHORING.md) for the dialogue tables, editing recipes, verification notes, and a hand-off prompt for ChatGPT, Claude, and Gemini.
