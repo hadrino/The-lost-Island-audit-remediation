@@ -4,6 +4,43 @@
   "inventory": "TheLostIsland_Assets_Inventory/assets_inventory.csv",
   "inventory_report": "TheLostIsland_Assets_Inventory/INVENTORY_REPORT.md",
   "markdown_roots": ["Documentation"],
+  "asset_usage_csv": "TheLostIsland_Assets_Inventory/TheLostIsland_Assets_Usage_Audit.csv",
+  "table_pairs": [
+    {
+      "csv": "TheLostIsland_Assets_Inventory/assets_inventory.csv",
+      "json": "TheLostIsland_Assets_Inventory/assets_inventory.json",
+      "keys": ["source_directory", "file_name", "sha256"]
+    },
+    {
+      "csv": "TheLostIsland_Recovery/02_CONVERSATION_INDEX.csv",
+      "json": "TheLostIsland_Recovery/02_CONVERSATION_INDEX.json",
+      "keys": ["conversation_id", "category"]
+    },
+    {
+      "csv": "TheLostIsland_Recovery/03_ATTACHMENT_INDEX.csv",
+      "json": "TheLostIsland_Recovery/03_ATTACHMENT_INDEX.json",
+      "keys": ["conversation_id", "asset_reference"]
+    }
+  ],
+  "recovery": {
+    "index": "TheLostIsland_Recovery/02_CONVERSATION_INDEX.json",
+    "attachments": "TheLostIsland_Recovery/03_ATTACHMENT_INDEX.json",
+    "confirmed": "TheLostIsland_Recovery/03_CONFIRMED_CONVERSATIONS.json",
+    "report": "TheLostIsland_Recovery/05_RECOVERY_REPORT.md"
+  },
+  "audio": {
+    "registry": "The_Lost_Island_Audio_Stage0/Documentation/Audio_Registry.csv",
+    "project_settings": "The lost Island - Git.inform/Settings.plist",
+    "test_settings": "The_Lost_Island_Audio_Stage0/Audio Smoke Test.inform/Settings.plist"
+  },
+  "historical_reports": [
+    "01_AUDYT_HISTORII_CHATGPT.md",
+    "02_POROWNANIE_MAIN_story-ni.md",
+    "Documentation/TECHNICAL_AUDIT_B6D0DC7.md",
+    "TheLostIsland_Assets_Inventory/TheLostIsland_Assets_Usage_Audit.md",
+    "TheLostIsland_Recovery/05_RECOVERY_REPORT.md",
+    "The_Lost_Island_Audio_Stage0/Documentation/Stage_0_Test_Plan.md"
+  ],
   "room_edges": [
     ["Cave", "north", "Beach"],
     ["Shrine", "north", "Cave"],

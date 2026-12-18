@@ -8,10 +8,23 @@ import zipfile
 from pathlib import Path
 from unittest.mock import patch
 
-from validate_documentation import direct_room_edges, document_text, validate, without_comments
+from validate_documentation import check_collections, direct_room_edges, document_text, validate, without_comments
 
 
 class ValidatorTests(unittest.TestCase):
+    def test_supporting_tables_detect_mismatch(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "rows.csv").write_text("id\na\n", encoding="utf-8")
+            (root / "rows.json").write_text('[{"id": "b"}]', encoding="utf-8")
+            findings = []
+            def report(level, code, message):
+                findings.append((level, code, message))
+            check_collections(root, {"table_pairs": [
+                {"csv": "rows.csv", "json": "rows.json", "keys": ["id"]}
+            ]}, {}, {}, report)
+            self.assertEqual(findings[0][1], "TABLE_MISMATCH")
+
     def test_room_edges_include_plural_and_below(self):
         source = ("The Cove is below the Cliff.\nThe Tidepools are south of the Beach.\n"
                   "The Ruins are east of the Shrine.")
