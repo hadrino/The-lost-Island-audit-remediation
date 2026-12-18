@@ -3,6 +3,8 @@
 Status: implemented on the `feature/dialogue-authoring` branch, based on `main` at commit `bb95adf` (18 December 2026).  
 Scope: numbered dialogue choices for Mira and Kael in *The Lost Island*. The refactor moves existing dialogue text and outcomes only; it does not change the story, characters, affection values, gates, skills, or endings.
 
+For the spreadsheet editor and round-trip workflow, see [DIALOGUE_WORKBOOK.md](DIALOGUE_WORKBOOK.md).
+
 ## In one minute
 
 All 38 dialogue options (19 per speaker) now live in two tables in `The lost Island - Git.inform/Source/story.ni`, Section 3A:
@@ -41,9 +43,9 @@ Table of Dialogue Choices   (speaker + tier + choice number)
 |---|---|
 | `dialogue person` | The speaker: `Mira` or `Kael`. |
 | `tier number` | The tier this option belongs to. |
-| `choice number` | The number the player types. Keep it unique for this speaker and tier, and keep numbering contiguous from 1. |
+| `choice number` | The number the player types. Keep it unique and positive for this speaker and tier. Numbering from 1 without gaps is recommended; gaps are accepted with a warning. |
 | `choice text` | The menu label. It is printed as `[choice number]. [choice text]`; the current rows include their final full stop. |
-| `reply text` | The complete reply printed when the option is selected. It is a quoted I7 text, so `[address of Mira]` and other substitutions still work. |
+| `reply text` | The complete reply printed when the option is selected. It is a quoted I7 text, so `[address of Mira]` and other substitutions still work. A literal double quotation mark in visible text is written `[quotation mark]`; the workbook tool converts ordinary double quotes to that substitution. |
 | `affection change` | Signed number. A positive value calls `raise affection of P by N` (normal cap and rivalry rules). A negative value calls `decrease the affection of P by abs(N)`. `0` does nothing. |
 | `reveals cove` | `true` calls `reveal the hidden path` after the reply/affection step. |
 | `fulfils speaker` | `true` sets the speaker (`P`) to `fulfilled` after the reply/affection step. |
@@ -85,7 +87,7 @@ The menu, progress counter (`n/total`), selection checks and progression all rea
 
 ### Remove an option
 
-Delete its complete row. The menu and all counts recalculate from the remaining rows. Do not leave a tier with zero available choices, because it cannot finish. The removed option will then show the normal `That dialogue option is not available.` response if selected.
+Delete its complete row. The menu and all counts recalculate from the remaining rows. Do not leave a tier with zero available choices, because it cannot finish. The removed option will then show the normal `That dialogue option is not available.` response if selected. If you remove a middle option, renumber the remaining options from 1 for a tidy menu; a gap still runs but is reported as a warning by the workbook check.
 
 ### Hide an option until later
 
@@ -131,6 +133,7 @@ This logic is the `special effect` branch of the generic `Carry out picking` rul
   - Re-talking after tier 6 to confirm the fulfilled-specific idle line appears for choices 1 and 2 and the unfulfilled line for choice 3, for both characters.
 - A temporary copy of the project was compiled after adding a fifth option to Mira tier 1 and deleting Mira tier 2, choice 3. It compiled, showed five options and the fifth reply, counted 1/5, then showed the reduced two-option tier and reached tier 3 normally. The temporary copy was not committed.
 - The pre-existing `Test ... with` definitions in Part C were not rewritten. The legacy `mira-route` script fails against unmodified `main` as well as this refactor, so those definitions must not be treated as a passing regression suite.
+- The spreadsheet round trip (export, validation, dry run, import --write, compile and play) was additionally exercised with edited text, quotes, a fifth option, an option removal and a rejected duplicate. See [DIALOGUE_WORKBOOK.md](DIALOGUE_WORKBOOK.md).
 
 ## Sharing this with ChatGPT, Claude, or Gemini
 
@@ -142,4 +145,4 @@ You are working on The Lost Island, an Inform 7 (build 6M62) game in GitHub repo
 Dialogue openings, labels, replies and outcomes are in Table of Dialogue Openings and Table of Dialogue Choices. Do not reintroduce per-character Carry out picking reactions. For a dialogue content edit, name the exact table rows to add, change or remove and show the full rows. For a mechanics change, name the rule and explain its effect on progress, availability, outcome and NG+ reset. After any change, compile with Inform 7 6M62 and check that existing dialogue output still matches, unless the content change is intentional. Return the diff, compile result and checks you ran. Do not edit or push anything until I approve.
 ```
 
-The useful hand-off is therefore: repository + branch/commit + this guide + a small, explicit question.
+The useful hand-off is therefore: repository + branch/commit + this guide + a small, explicit question. For a plain-text dialogue overview to attach to a chat, use Dialogue/dialogue_overview.md as described in [DIALOGUE_WORKBOOK.md](DIALOGUE_WORKBOOK.md).
