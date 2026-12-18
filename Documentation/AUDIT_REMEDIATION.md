@@ -60,6 +60,7 @@ decision. No dialogue text, option, outcome or gate was edited.
 | `v1.6.0` | regression and report | this commit | Added the acceptance suite, its runner, transcripts, results and this report. No gameplay change. |
 | `v1.6.1` | publication record | this commit | Records the branch/tag push and the public fork snapshot (`fork: false`) after the tests passed. No game change. |
 | `v1.6.2` | integration/documentation | this commit | Merges the concurrent `origin/main` validator commit `89fa144` into the branch; `story.ni` is byte-identical to `v1.5.0`, validator exits 0, and the publication record above is corrected. No gameplay change. |
+| `v1.6.3` | discoverability | this commit | Adds the top-level README pointer to this report and sets the public snapshot's default branch to the remediation branch. No gameplay change. |
 
 Each version is an annotated Git tag on the working branch. Every version's
 commit message also contains its version string. Up to `v1.6.1` the branch
@@ -145,6 +146,9 @@ the acceptance evidence for the fixes.
   `main` (now at `89fa144`), the remediation branch, every version tag and a
   GitHub Release for each version. GitHub reports its `fork` field as `false`:
   it is a public derivative copy, not a fork in GitHub's fork network.
+- The public snapshot's default branch is `fix/audit-remediation-b6d0dc7`, so the
+  published remediation state opens first; its `main` is the same `89fa144` as
+  the private upstream's main.
 - Each fixed problem has its own version tag and release (the pair
   `v1.3.0`/`v1.4.0` are the two DLG decisions with code changes; DLG-02 is a
   documented no-change decision). Multiple separate GitHub fork networks were
