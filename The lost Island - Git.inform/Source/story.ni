@@ -365,19 +365,29 @@ Check picking when tune-menu-open is false and the talk stage of the talk partne
 [ Runs after the reply and outcome have been read from Table of Dialogue Choices.
   It records the finished tier and moves on to the next one if its condition is
   met, otherwise it ends the conversation. ]
+[ Audit remediation v1.3.0 (DLG-01): choosing the tier-6 "need more time" reply
+  fulfils nothing. Do not consume that final tier: show the farewell, keep the
+  tier open and let a later TALK TO reopen it. Once option 1 or 2 fulfils the
+  speaker, the tier completes and the progress advances as before. ]
 To finish the dialogue step:
 	if the talk stage of the talk partner is greater than the progress of the talk partner:
 		now the progress of the talk partner is the talk stage of the talk partner;
 	update familiarity of the talk partner;
-	let T be the next dialogue tier for the talk partner;
-	if tier T is open for the talk partner:
-		now the talk stage of the talk partner is T;
-		say "[paragraph break]";
-		show the menu for the talk partner;
-	otherwise:
+	if the talk partner is unfulfilled and tier (talk stage of the talk partner) is a single-choice tier for the talk partner:
+		now the progress of the talk partner is the talk stage of the talk partner minus 1;
 		now the talk stage of the talk partner is 0;
 		say "[paragraph break]";
-		show the farewell for the talk partner.
+		show the farewell for the talk partner;
+	otherwise:
+		let T be the next dialogue tier for the talk partner;
+		if tier T is open for the talk partner:
+			now the talk stage of the talk partner is T;
+			say "[paragraph break]";
+			show the menu for the talk partner;
+		otherwise:
+			now the talk stage of the talk partner is 0;
+			say "[paragraph break]";
+			show the farewell for the talk partner.
 
 [ Audit remediation v1.1.0 (MUS-01): this dialogue check used to start with
 	"if tune-menu-open is true: rule succeeds;". In a check rulebook a
