@@ -47,7 +47,7 @@ Notable current placements and interactions include:
 
 - The silver amulet is found in the Shrine.
 - The clay ocarina is found in the Shrine.
-- The weathered compass is found at the Tidepools/tide-channel area.
+- The weathered compass is found in the Spring. The sea-glass shard is the item found in the Tidepools.
 - The torn journal page is found in the Lighthouse.
 - The brass dividers are found in the Lighthouse.
 - The worn songbook is found in the Ruins.
