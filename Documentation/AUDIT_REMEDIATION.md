@@ -53,6 +53,7 @@ decision. No dialogue text, option, outcome or gate was edited.
 | `v1.4.0` | DLG-03 | `7e6c714` | `settle the love triangle` now clears both talk stages and the tune-menu flag when collapse triggers. `Last carry out picking rule` checks `triangle-collapse` before its normal menu/progress path and shows the cold shoulder instead of the menu. The choosing reply's text and effects still happen; the tier is not advanced. |
 | `v1.5.0` | REL-01 | `29c3cff` | Added `To lower affection of (P - a person) by (N - a number)` which decreases and then sets 0 if negative. The negative dialogue outcome uses it. `raise affection` still caps at 10 and `drain` still requires the rival to be above 0. |
 | `v1.6.0` | regression and report | this commit | Added the acceptance suite, its runner, transcripts, results and this report. No gameplay change. |
+| `v1.6.1` | publication record | this commit | Records the branch/tag push and the public fork snapshot (`fork: false`) after the tests passed. No game change. |
 
 Each version is an annotated Git tag on the working branch. Every version's
 commit message also contains its version string. The branch history is linear:
@@ -121,6 +122,26 @@ it now reaches a terminal ending (also asserted by
 `end-second-cycle-ends-legacy-script`). The suite in `Tests/audit_remediation/` is
 the acceptance evidence for the fixes.
 
+## Publication
+
+- The private source repository now has branch `fix/audit-remediation-b6d0dc7`
+  and tags `v1.0.0` through `v1.6.1`. `main` was not changed (still
+  `6b56dbc`).
+- GitHub does not allow a public fork of a private upstream: a fork would
+  inherit private visibility, and a personal account cannot create a second
+  fork of its own repository without an organization. No organization is
+  available here, and making the upstream repository public was not requested
+  and was not done.
+- Therefore the public publication is a standalone **public fork snapshot**:
+  <https://github.com/hadrino/The-lost-Island-audit-remediation>. It contains the
+  unchanged `main` baseline, the remediation branch, every version tag and a
+  GitHub Release for each version. GitHub reports its `fork` field as `false`:
+  it is a public derivative copy, not a fork in GitHub's fork network.
+- Each fixed problem has its own version tag and release (the pair
+  `v1.3.0`/`v1.4.0` are the two DLG decisions with code changes; DLG-02 is a
+  documented no-change decision). Multiple separate GitHub fork networks were
+  not available for this private, personally owned upstream; the versions are
+  the requested per-problem forks of the code.
 ## Consequences and limits
 
 - Collapse remains a dead end by design: because both characters are hostile,
