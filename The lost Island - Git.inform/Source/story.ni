@@ -15,6 +15,11 @@
   - If BOTH characters reach 10 before any confession, the love triangle
 	collapses: both turn hostile, no romance and no final tier are possible,
 	and the only ending left is the lonely one.
+
+  DIALOGUE AUTHORING
+  - Edit openings in Table of Dialogue Openings, and choice labels, replies
+    and outcomes in Table of Dialogue Choices (Section 3A). The generic
+    rules in Section 4 read those tables. See Documentation/DIALOGUE_AUTHORING.md.
   ===================================================== ]
 
 Part A - Generic rules
@@ -170,50 +175,80 @@ To decide whether tier (N - a number) is open for (P - a person):
 			decide no;
 	decide yes.
 
-Section 3A - Dialogue choice tracking
+Section 3A - Dialogue data, choices and tracking
+
+[ DIALOGUE DATA IS EDITED HERE
+  - Table of Dialogue Openings: the paragraph which opens each tier, plus
+    whether one reply ends that tier.
+  - Table of Dialogue Choices: option label, reply, affection change, and
+    any cove reveal, fulfilment, or special effect for every numbered reply.
+  A positive affection change raises affection through the normal capped
+  rule; a negative one lowers it. The generic picking rule in Section 4
+  reads these rows, so there are no separate per-choice reaction rules. ]
+
+A dialogue outcome is a kind of value. The dialogue outcomes are ordinary and compass-gift.
+
+Table of Dialogue Openings
+opening speaker (a person)	opening tier (a number)	opening text (text)	single choice tier (a truth state)
+Mira	1	"Mira looks up. 'You're finally awake, [address of Mira].'"	false
+Mira	2	"Mira turns back to the wall and traces a symbol with one finger. 'Strange. I have not talked to anyone in a long while.'"	false
+Mira	3	"Mira looks up from the wall as you approach. 'You have been to the shrine, [address of Mira]. What did the tablet say?'"	false
+Mira	4	"Mira kneels and spreads a scrap of sailcloth across the floor. 'You found something in the lighthouse,' she says, studying you. 'I have been copying these symbols for weeks. Tell me about it.'"	false
+Mira	5	"Mira keeps her eyes on the sailcloth. 'You have been spending time with the musician on the beach.'"	false
+Mira	6	"Mira takes your hands in front of the wall. 'I remembered something this morning,' she says, breathless. 'My name. It is Mirabel.'"	true
+Kael	1	"The man plucks a string on his instrument. 'So, stranger. What brings you to my beach?'"	false
+Kael	2	"The man sits on a rock, tuning his instrument. 'You look like someone with questions.'"	false
+Kael	3	"Kael looks out at the sea. 'Sooner or later everyone wants off this island. Have you thought about leaving?'"	false
+Kael	4	"Kael stops playing. 'You have been to the tide channel,' he says slowly. 'Did you find a compass there? My father's?'"	false
+Kael	5	"Kael watches the cave entrance. 'You have been to see the woman in the cave,' he says, lightly. Too lightly."	false
+Kael	6	"Kael sits with you on the sand at dusk, his instrument across his knees. 'My father wrote me a song before he left,' he says. 'I never learned the ending. I want you to hear what I remember.'"	true
 
 Table of Dialogue Choices
-dialogue person (a person)	tier number (a number)	choice number (a number)	choice text (text)	extra choice (a truth state)	choice available (a truth state)	choice chosen (a truth state)
-Mira	1	1	--	false	true	false
-Mira	1	2	--	false	true	false
-Mira	1	3	--	false	true	false
-Mira	1	4	--	false	true	false
-Mira	2	1	--	false	true	false
-Mira	2	2	--	false	true	false
-Mira	2	3	--	false	true	false
-Mira	3	1	--	false	true	false
-Mira	3	2	--	false	true	false
-Mira	3	3	--	false	true	false
-Mira	4	1	--	false	true	false
-Mira	4	2	--	false	true	false
-Mira	4	3	--	false	true	false
-Mira	5	1	--	false	true	false
-Mira	5	2	--	false	true	false
-Mira	5	3	--	false	true	false
-Mira	6	1	--	false	true	false
-Mira	6	2	--	false	true	false
-Mira	6	3	--	false	true	false
-Kael	1	1	--	false	true	false
-Kael	1	2	--	false	true	false
-Kael	1	3	--	false	true	false
-Kael	1	4	--	false	true	false
-Kael	2	1	--	false	true	false
-Kael	2	2	--	false	true	false
-Kael	2	3	--	false	true	false
-Kael	3	1	--	false	true	false
-Kael	3	2	--	false	true	false
-Kael	3	3	--	false	true	false
-Kael	4	1	--	false	true	false
-Kael	4	2	--	false	true	false
-Kael	4	3	--	false	true	false
-Kael	5	1	--	false	true	false
-Kael	5	2	--	false	true	false
-Kael	5	3	--	false	true	false
-Kael	6	1	--	false	true	false
-Kael	6	2	--	false	true	false
-Kael	6	3	--	false	true	false
+dialogue person (a person)	tier number (a number)	choice number (a number)	choice text (text)	reply text (text)	affection change (a number)	reveals cove (a truth state)	fulfils speaker (a truth state)	special effect (a dialogue outcome)	special reply text (text)	choice available (a truth state)	choice chosen (a truth state)
+Mira	1	1	"Ask about the island."	"'This island is cursed,' she says quietly. 'Everyone who stays forgets who they were.'"	1	false	false	ordinary	""	true	false
+Mira	1	2	"Compliment her work."	"She smiles, caught off guard. 'Nobody ever notices.'"	2	false	false	ordinary	""	true	false
+Mira	1	3	"Who are you?"	"'Mira,' she replies. 'At least, that's what people call me. I cannot remember whether it was ever longer than that.'"	0	false	false	ordinary	""	true	false
+Mira	1	4	"Stay silent."	"She shrugs and turns back to the wall."	-1	false	false	ordinary	""	true	false
+Mira	2	1	"Offer to help her decipher the wall."	"'Really?' She hands you a piece of charcoal. 'Start with the left column.'"	2	false	false	ordinary	""	true	false
+Mira	2	2	"Ask about her past."	"'I was a cartographer,' she says. 'I think. It is hard to remember.'"	1	false	false	ordinary	""	true	false
+Mira	2	3	"Tease her about the curse."	"'Funny,' she says flatly."	-1	false	false	ordinary	""	true	false
+Mira	3	1	"Tell her the whole warning."	"She listens without interrupting, then lets out a slow breath. 'Those who stay forget themselves. So I am running out of time.' She looks at you differently now."	2	false	false	ordinary	""	true	false
+Mira	3	2	"Say it was only moss and cracks."	"She raises an eyebrow. 'Cracks do not make a person go pale.' You have lost a little of her trust."	-1	false	false	ordinary	""	true	false
+Mira	3	3	"Suggest she read it herself."	"'I would rather hear it from you,' she says, a little shyly. 'I trust your eyes more than mine.'"	1	false	false	ordinary	""	true	false
+Mira	4	1	"Tell her about the lighthouse."	"'A lighthouse,' she breathes. She presses the page against her sailcloth, and the missing line of the map snaps into place. 'The spiral ends in a cove below the Cliff. A hidden path starts at the edge, where the wind goes quiet.'"	3	true	false	ordinary	""	true	false
+Mira	4	2	"Ask her to read the page with you."	"'Read it with me,' she says, and together you piece it out: the keeper hid a boat in a cove below the Cliff, reached by a path that starts where the wind goes quiet."	2	true	false	ordinary	""	true	false
+Mira	4	3	"Keep the page to yourself."	"Her face closes like a door. 'Then keep your secrets.'"	-2	false	false	ordinary	""	true	false
+Mira	5	1	"Say he is only a friend."	"'Only a friend,' she repeats, and something in her shoulders eases. 'Good. I did not like how that felt.'"	2	false	false	ordinary	""	true	false
+Mira	5	2	"Ask what she remembers of her past."	"She hesitates. 'I was a cartographer. I mapped these coasts. I remember the ink, but not my own face.' She smiles faintly. 'It helps to say it out loud.'"	3	false	false	ordinary	""	true	false
+Mira	5	3	"Say it is none of her business."	"'Of course,' she says coldly. 'It is none of my business.'"	-2	false	false	ordinary	""	true	false
+Mira	6	1	"Say her name back to her."	"'Mirabel,' you say. She laughs, shakily, and tears spill over. 'Nobody has said it in so long.'"	0	false	true	ordinary	""	true	false
+Mira	6	2	"Tell her you will go wherever the boat goes."	"'Then we go together,' she whispers, resting her forehead against yours. 'Wherever the boat goes.'"	0	false	true	ordinary	""	true	false
+Mira	6	3	"Say you need a little more time."	"She nods, though something dims behind her eyes. 'I understand. I will wait.'"	0	false	false	ordinary	""	true	false
+Kael	1	1	"Admit you remember nothing."	"'Then we have something in common,' he says, and the grin softens."	1	false	false	ordinary	""	true	false
+Kael	1	2	"Praise his music."	"He laughs, surprised and pleased. 'Most people just ask me to stop.'"	2	false	false	ordinary	""	true	false
+Kael	1	3	"Who are you?"	"'Kael,' he replies with a friendly grin. 'Just Kael.'"	0	false	false	ordinary	""	true	false
+Kael	1	4	"Ask him to leave you alone."	"He shrugs and strums something low and mournful."	-1	false	false	ordinary	""	true	false
+Kael	2	1	"Ask him to teach you a song."	"He places your fingers on the strings. 'Slowly. Let the sound find you.'"	2	false	false	ordinary	""	true	false
+Kael	2	2	"Ask about his staff."	"'It was my father's,' he says. 'It points to the sea when I am lost.'"	1	false	false	ordinary	""	true	false
+Kael	2	3	"Ask why he lives on the island."	"He shrugs. 'The island is home. That's reason enough.'"	-1	false	false	ordinary	""	true	false
+Kael	3	1	"Say you would leave with him."	"He stops playing. 'Then listen,' he says in a low voice. 'There is a boat hidden in a cove below the Cliff. The path starts behind the rocks at the edge. Not many people know.'"	2	true	false	ordinary	""	true	false
+Kael	3	2	"Say you are not ready to decide."	"'Fair enough,' he says. 'The tide will wait.'"	1	false	false	ordinary	""	true	false
+Kael	3	3	"Say you will go alone."	"He nods slowly, hiding something behind the smile. 'Of course.'"	-2	false	false	ordinary	""	true	false
+Kael	4	1	"Give him the compass."	"'Under the sand of the tide channel,' you tell him. He closes his eyes. 'Then it is still there. Thank you.'"	1	false	false	compass-gift	"Kael takes the compass as if it might break. His thumb finds the scratched initials on its back. 'The sea gives and takes,' he whispers. 'Thank you.'"	true	false
+Kael	4	2	"Ask what it meant to his father."	"'He said a compass does not tell you where to go,' Kael says. 'Only where you are. He never knew the difference.'"	2	false	false	ordinary	""	true	false
+Kael	4	3	"Say you want to keep it for now."	"His smile goes thin. 'Keep it, then,' he says, and plays a sharp, bitter chord."	-2	false	false	ordinary	""	true	false
+Kael	5	1	"Say she is only a friend."	"'A friend,' he says. The tension leaves his shoulders. 'Good. Then I have no reason to be foolish.'"	2	false	false	ordinary	""	true	false
+Kael	5	2	"Ask him to tell you about his father."	"He sets the instrument down. 'He was a fisherman. He sang while he mended nets, and he stopped when he started forgetting my name.' His voice cracks on the last word."	3	false	false	ordinary	""	true	false
+Kael	5	3	"Tell him he sounds jealous."	"His smile slips. 'Jealous? Of a woman who talks to walls?' But his playing falters, and you know you struck true."	-1	false	false	ordinary	""	true	false
+Kael	6	1	"Ask him to play it."	"He plays the melody slowly, stopping where his memory fails. You listen until the last note fades, and he does not look away."	0	false	true	ordinary	""	true	false
+Kael	6	2	"Offer to hum along."	"You hum what you heard, and Kael's eyes widen. He finds the missing phrase beneath your voice. 'There it is,' he breathes."	0	false	true	ordinary	""	true	false
+Kael	6	3	"Say you need a little more time."	"He nods slowly. 'Of course. The tide will wait.' But the song stays unfinished."	0	false	false	ordinary	""	true	false
 
-
+To decide whether tier (T - a number) is a single-choice tier for (P - a person):
+	repeat through the Table of Dialogue Openings:
+		if opening speaker entry is P and opening tier entry is T and single choice tier entry is true:
+			decide yes;
+	decide no.
 
 
 To mark dialogue choice (N - a number) as chosen for (P - a person) at tier (T - a number):
@@ -246,7 +281,7 @@ To decide whether all available dialogue choices are complete for (P - a person)
 	decide no.
 
 To decide whether (P - a person) has unfinished dialogue choices at tier (T - a number):
-	if T is 6:
+	if tier T is a single-choice tier for P:
 		decide no;
 	repeat through the Table of Dialogue Choices:
 		if dialogue person entry is P and tier number entry is T and choice available entry is true and choice chosen entry is false:
@@ -264,16 +299,18 @@ To decide what number is the next dialogue tier for (P - a person):
 		decide on earlier tier;
 	decide on the progress of P plus 1.
 
+To decide what number is the highest current dialogue choice number:
+	let T be the talk stage of the talk partner;
+	let highest be 0;
+	repeat through the Table of Dialogue Choices:
+		if dialogue person entry is the talk partner and tier number entry is T and choice number entry is greater than highest:
+			now highest is choice number entry;
+	decide on highest.
+
 To unlock dialogue choice (N - a number) for (P - a person) at tier (T - a number):
 	repeat through the Table of Dialogue Choices:
-		if dialogue person entry is P and tier number entry is T and choice number entry is N and extra choice entry is true:
+		if dialogue person entry is P and tier number entry is T and choice number entry is N:
 			now choice available entry is true.
-
-
-To show extra dialogue choices for (P - a person) at tier (T - a number):
-	repeat through the Table of Dialogue Choices:
-		if dialogue person entry is P and tier number entry is T and extra choice entry is true and choice available entry is true:
-			say "[line break][choice number entry]. [choice text entry]".
 
 Section 4 - Talking (numbered choices, chained menus)
 
@@ -312,11 +349,22 @@ Before going when the talk stage of the talk partner is not 0:
 Check picking when the talk stage of the talk partner is 0 and tune-menu-open is false:
 	say "There is nothing to choose right now." instead.
 
-Check picking when the number understood is less than 1 or the number understood is greater than 4:
+Check picking when the number understood is less than 1:
 	say "Choose a valid dialogue option." instead.
 
-[ Runs after the reaction text from part B. It records the finished tier and moves on
-  to the next one if its condition is met, otherwise it ends the conversation. ]
+[ Dialogue has no fixed four-option limit: every positive number is checked
+  against the Table of Dialogue Choices. The tune menu keeps its old bounds. ]
+Check picking when tune-menu-open is true and the number understood is greater than 4:
+	say "Choose a valid dialogue option." instead.
+
+[ With 1-4 the old bounds still apply. Above 4, accept a number only when a
+  dialogue row with that number exists; otherwise report the old invalid-range text. ]
+Check picking when tune-menu-open is false and the talk stage of the talk partner is not 0 and the number understood is greater than 4 and the number understood is greater than the highest current dialogue choice number:
+	say "Choose a valid dialogue option." instead.
+
+[ Runs after the reply and outcome have been read from Table of Dialogue Choices.
+  It records the finished tier and moves on to the next one if its condition is
+  met, otherwise it ends the conversation. ]
 To finish the dialogue step:
 	if the talk stage of the talk partner is greater than the progress of the talk partner:
 		now the progress of the talk partner is the talk stage of the talk partner;
@@ -351,6 +399,26 @@ Check picking:
 		say "That dialogue option is not available." instead;
 	if choice was chosen is true:
 		say "You have already discussed that. Choose another option." instead.
+Carry out picking when the talk stage of the talk partner is not 0 and tune-menu-open is false:
+	let P be the talk partner;
+	let T be the talk stage of P;
+	repeat through the Table of Dialogue Choices:
+		if dialogue person entry is P and tier number entry is T and choice number entry is the number understood:
+			if special effect entry is compass-gift and the player carries the weathered compass:
+				move the weathered compass to P;
+				say "[special reply text entry][line break]";
+				raise affection of P by (affection change entry plus 2);
+			otherwise:
+				say "[reply text entry][line break]";
+				if affection change entry is greater than 0:
+					raise affection of P by affection change entry;
+				otherwise if affection change entry is less than 0:
+					decrease the affection of P by (0 minus affection change entry);
+			if reveals cove entry is true:
+				reveal the hidden path;
+			if fulfils speaker entry is true:
+				now P is fulfilled.
+
 Last carry out picking rule:
 	if tune-menu-open is true:
 		now tune-menu-open is false;
@@ -358,7 +426,7 @@ Last carry out picking rule:
 		let P be the talk partner;
 		let T be the talk stage of P;
 		mark dialogue choice number understood as chosen for P at tier T;
-		if T is 6:
+		if tier T is a single-choice tier for P:
 			finish the dialogue step;
 		otherwise if all available dialogue choices are complete for P at tier T:
 			finish the dialogue step;
@@ -540,40 +608,27 @@ When play begins:
 	The printed name of Mira is "the woman".
 	The printed name of Kael is "the man with the instrument".
 
-Section 9 - Menus (one phrase for all characters)
+Section 9 - Menus (rendered from the dialogue tables)
 
 To show the menu for (P - a person):
-	if P is Mira:
-		if the talk stage of Mira is 1:
-			say "Mira looks up. 'You're finally awake, [address of Mira].'[paragraph break]1. Ask about the island.[line break]2. Compliment her work.[line break]3. Who are you?[line break]4. Stay silent.";
-		otherwise if the talk stage of Mira is 2:
-			say "Mira turns back to the wall and traces a symbol with one finger. 'Strange. I have not talked to anyone in a long while.'[paragraph break]1. Offer to help her decipher the wall.[line break]2. Ask about her past.[line break]3. Tease her about the curse.";
-		otherwise if the talk stage of Mira is 3:
-			say "Mira looks up from the wall as you approach. 'You have been to the shrine, [address of Mira]. What did the tablet say?'[paragraph break]1. Tell her the whole warning.[line break]2. Say it was only moss and cracks.[line break]3. Suggest she read it herself.";
-		otherwise if the talk stage of Mira is 4:
-			say "Mira kneels and spreads a scrap of sailcloth across the floor. 'You found something in the lighthouse,' she says, studying you. 'I have been copying these symbols for weeks. Tell me about it.'[paragraph break]1. Tell her about the lighthouse.[line break]2. Ask her to read the page with you.[line break]3. Keep the page to yourself.";
-		otherwise if the talk stage of Mira is 5:
-			say "Mira keeps her eyes on the sailcloth. 'You have been spending time with the musician on the beach.'[paragraph break]1. Say he is only a friend.[line break]2. Ask what she remembers of her past.[line break]3. Say it is none of her business.";
-		otherwise if the talk stage of Mira is 6:
-			say "Mira takes your hands in front of the wall. 'I remembered something this morning,' she says, breathless. 'My name. It is Mirabel.'[paragraph break]1. Say her name back to her.[line break]2. Tell her you will go wherever the boat goes.[line break]3. Say you need a little more time.";		
-	otherwise if P is Kael:
-		if the talk stage of Kael is 1:
-			say "The man plucks a string on his instrument. 'So, stranger. What brings you to my beach?'[paragraph break]1. Admit you remember nothing.[line break]2. Praise his music.[line break]3. Who are you?[line break]4. Ask him to leave you alone.";
-		otherwise if the talk stage of Kael is 2:
-			say "The man sits on a rock, tuning his instrument. 'You look like someone with questions.'[paragraph break]1. Ask him to teach you a song.[line break]2. Ask about his staff.[line break]3. Ask why he lives on the island.";
-		otherwise if the talk stage of Kael is 3:
-			say "Kael looks out at the sea. 'Sooner or later everyone wants off this island. Have you thought about leaving?'[paragraph break]1. Say you would leave with him.[line break]2. Say you are not ready to decide.[line break]3. Say you will go alone.";
-		otherwise if the talk stage of Kael is 4:
-			say "Kael stops playing. 'You have been to the tide channel,' he says slowly. 'Did you find a compass there? My father's?'[paragraph break]1. Give him the compass.[line break]2. Ask what it meant to his father.[line break]3. Say you want to keep it for now.";
-		otherwise if the talk stage of Kael is 5:
-			say "Kael watches the cave entrance. 'You have been to see the woman in the cave,' he says, lightly. Too lightly.[paragraph break]1. Say she is only a friend.[line break]2. Ask him to tell you about his father.[line break]3. Tell him he sounds jealous.";
-		otherwise if the talk stage of Kael is 6:
-			say "Kael sits with you on the sand at dusk, his instrument across his knees. 'My father wrote me a song before he left,' he says. 'I never learned the ending. I want you to hear what I remember.'[paragraph break]1. Ask him to play it.[line break]2. Offer to hum along.[line break]3. Say you need a little more time.";
-	show extra dialogue choices for P at tier the talk stage of P;
-	show dialogue progress for P at tier the talk stage of P.
-	
+	let T be the talk stage of P;
+	repeat through the Table of Dialogue Openings:
+		if opening speaker entry is P and opening tier entry is T:
+			say "[opening text entry][paragraph break]";
+	let option list started be false;
+	repeat through the Table of Dialogue Choices:
+		if dialogue person entry is P and tier number entry is T and choice available entry is true:
+			if option list started is true:
+				say "[line break]";
+			otherwise:
+				now option list started is true;
+			say "[choice number entry]. [choice text entry]";
+	if option list started is true:
+		say "[line break]";
+	show dialogue progress for P at tier T.
+
 To show dialogue progress for (P - a person) at tier (T - a number):
-	if T is 6:
+	if tier T is a single-choice tier for P:
 		say "[paragraph break]Choose one option to conclude this conversation.";
 	otherwise:
 		let total be the number of available dialogue choices for P at tier T;
@@ -696,155 +751,17 @@ To show the rival reaction for (P - a person):
 	otherwise:
 		say "[paragraph break][R] hears of it before the day is out, and only nods, distant, as if you had become a stranger again."
 
-Section 11 - Mira's reactions
+Section 11 - Mira's confession reply
 
-Carry out picking when the talk partner is Mira and the talk stage of Mira is 1:
-	if the number understood is 1:
-		say "'This island is cursed,' she says quietly. 'Everyone who stays forgets who they were.'";
-		raise affection of Mira by 1;
-	otherwise if the number understood is 2:
-		say "She smiles, caught off guard. 'Nobody ever notices.'";
-		raise affection of Mira by 2;
-	otherwise if the number understood is 3:
-		say "'Mira,' she replies. 'At least, that's what people call me. I cannot remember whether it was ever longer than that.'";
-	otherwise if number understood is 4:
-		say "She shrugs and turns back to the wall.";
-		decrease the affection of Mira by 1.
-
-Carry out picking when the talk partner is Mira and the talk stage of Mira is 2:
-	if the number understood is 1:
-		say "'Really?' She hands you a piece of charcoal. 'Start with the left column.'";
-		raise affection of Mira by 2;
-	otherwise if the number understood is 2:
-		say "'I was a cartographer,' she says. 'I think. It is hard to remember.'";
-		raise affection of Mira by 1;
-	otherwise if number understood is 3:
-		say "'Funny,' she says flatly.";
-		decrease the affection of Mira by 1.
-
-Carry out picking when the talk partner is Mira and the talk stage of Mira is 3:
-	if the number understood is 1:
-		say "She listens without interrupting, then lets out a slow breath. 'Those who stay forget themselves. So I am running out of time.' She looks at you differently now.";
-		raise affection of Mira by 2;
-	otherwise if the number understood is 2:
-		say "She raises an eyebrow. 'Cracks do not make a person go pale.' You have lost a little of her trust.";
-		decrease the affection of Mira by 1;
-	otherwise if number understood is 3:
-		say "'I would rather hear it from you,' she says, a little shyly. 'I trust your eyes more than mine.'";
-		raise affection of Mira by 1.
-
-Carry out picking when the talk partner is Mira and the talk stage of Mira is 4:
-	if the number understood is 1:
-		say "'A lighthouse,' she breathes. She presses the page against her sailcloth, and the missing line of the map snaps into place. 'The spiral ends in a cove below the Cliff. A hidden path starts at the edge, where the wind goes quiet.'";
-		raise affection of Mira by 3;
-		reveal the hidden path;
-	otherwise if the number understood is 2:
-		say "'Read it with me,' she says, and together you piece it out: the keeper hid a boat in a cove below the Cliff, reached by a path that starts where the wind goes quiet.";
-		raise affection of Mira by 2;
-		reveal the hidden path;
-	otherwise if number understood is 3:
-		say "Her face closes like a door. 'Then keep your secrets.'";
-		decrease the affection of Mira by 2.
-
-Carry out picking when the talk partner is Mira and the talk stage of Mira is 5:
-	if the number understood is 1:
-		say "'Only a friend,' she repeats, and something in her shoulders eases. 'Good. I did not like how that felt.'";
-		raise affection of Mira by 2;
-	otherwise if the number understood is 2:
-		say "She hesitates. 'I was a cartographer. I mapped these coasts. I remember the ink, but not my own face.' She smiles faintly. 'It helps to say it out loud.'";
-		raise affection of Mira by 3;
-	otherwise if number understood is 3:
-		say "'Of course,' she says coldly. 'It is none of my business.'";
-		decrease the affection of Mira by 2.
-
-Carry out picking when the talk partner is Mira and the talk stage of Mira is 6:
-	if the number understood is 1:
-		say "'Mirabel,' you say. She laughs, shakily, and tears spill over. 'Nobody has said it in so long.'";
-		now Mira is fulfilled;
-	otherwise if the number understood is 2:
-		say "'Then we go together,' she whispers, resting her forehead against yours. 'Wherever the boat goes.'";
-		now Mira is fulfilled;
-	otherwise:
-		say "She nods, though something dims behind her eyes. 'I understand. I will wait.'"
+[ Choice replies and outcomes for Mira now live in the Table of Dialogue Choices. ]
 
 Report confessing when the noun is Mira:
 	say "Mira takes your hand. 'I feel the same, [address of Mira],' she says.";
 	show the rival reaction for Mira.
 
-Section 12 - Kael's reactions
+Section 12 - Kael's confession reply
 
-Carry out picking when the talk partner is Kael and the talk stage of Kael is 1:
-	if the number understood is 1:
-		say "'Then we have something in common,' he says, and the grin softens.";
-		raise affection of Kael by 1;
-	otherwise if the number understood is 2:
-		say "He laughs, surprised and pleased. 'Most people just ask me to stop.'";
-		raise affection of Kael by 2;
-	otherwise if the number understood is 3:
-		say "'Kael,' he replies with a friendly grin. 'Just Kael.'";
-	otherwise if number understood is 4:
-		say "He shrugs and strums something low and mournful.";
-		decrease the affection of Kael by 1.
-
-Carry out picking when the talk partner is Kael and the talk stage of Kael is 2:
-	if the number understood is 1:
-		say "He places your fingers on the strings. 'Slowly. Let the sound find you.'";
-		raise affection of Kael by 2;
-	otherwise if the number understood is 2:
-		say "'It was my father's,' he says. 'It points to the sea when I am lost.'";
-		raise affection of Kael by 1;
-	otherwise if number understood is 3:
-		say "He shrugs. 'The island is home. That's reason enough.'";
-		decrease the affection of Kael by 1.
-
-Carry out picking when the talk partner is Kael and the talk stage of Kael is 3:
-	if the number understood is 1:
-		say "He stops playing. 'Then listen,' he says in a low voice. 'There is a boat hidden in a cove below the Cliff. The path starts behind the rocks at the edge. Not many people know.'";
-		raise affection of Kael by 2;
-		reveal the hidden path;
-	otherwise if the number understood is 2:
-		say "'Fair enough,' he says. 'The tide will wait.'";
-		raise affection of Kael by 1;
-	otherwise if number understood is 3:
-		say "He nods slowly, hiding something behind the smile. 'Of course.'";
-		decrease the affection of Kael by 2.
-
-Carry out picking when the talk partner is Kael and the talk stage of Kael is 4:
-	if the number understood is 1:
-		if the player carries the weathered compass:
-			move the weathered compass to Kael;
-			say "Kael takes the compass as if it might break. His thumb finds the scratched initials on its back. 'The sea gives and takes,' he whispers. 'Thank you.'";
-			raise affection of Kael by 3;
-		otherwise:
-			say "'Under the sand of the tide channel,' you tell him. He closes his eyes. 'Then it is still there. Thank you.'";
-			raise affection of Kael by 1;
-	otherwise if the number understood is 2:
-		say "'He said a compass does not tell you where to go,' Kael says. 'Only where you are. He never knew the difference.'";
-		raise affection of Kael by 2;
-	otherwise if number understood is 3:
-		say "His smile goes thin. 'Keep it, then,' he says, and plays a sharp, bitter chord.";
-		decrease the affection of Kael by 2.
-
-Carry out picking when the talk partner is Kael and the talk stage of Kael is 5:
-	if the number understood is 1:
-		say "'A friend,' he says. The tension leaves his shoulders. 'Good. Then I have no reason to be foolish.'";
-		raise affection of Kael by 2;
-	otherwise if the number understood is 2:
-		say "He sets the instrument down. 'He was a fisherman. He sang while he mended nets, and he stopped when he started forgetting my name.' His voice cracks on the last word.";
-		raise affection of Kael by 3;
-	otherwise if number understood is 3:
-		say "His smile slips. 'Jealous? Of a woman who talks to walls?' But his playing falters, and you know you struck true.";
-		decrease the affection of Kael by 1.
-
-Carry out picking when the talk partner is Kael and the talk stage of Kael is 6:
-	if the number understood is 1:
-		say "He plays the melody slowly, stopping where his memory fails. You listen until the last note fades, and he does not look away.";
-		now Kael is fulfilled;
-	otherwise if the number understood is 2:
-		say "You hum what you heard, and Kael's eyes widen. He finds the missing phrase beneath your voice. 'There it is,' he breathes.";
-		now Kael is fulfilled;
-	otherwise:
-		say "He nods slowly. 'Of course. The tide will wait.' But the song stays unfinished."
+[ Choice replies and outcomes for Kael now live in the Table of Dialogue Choices. ]
 
 Report confessing when the noun is Kael:
 	say "Kael sets down his instrument and takes your hand. 'I hoped you would say that, [address of Kael],' he says.";

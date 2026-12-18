@@ -94,3 +94,8 @@ ChatGPT and Claude.ai may be used to:
 
 6\. Push commits to GitHub.
 
+## Dialogue Authoring
+
+See [Documentation/DIALOGUE_AUTHORING.md](Documentation/DIALOGUE_AUTHORING.md) for the dialogue tables, editing recipes, verification notes, and a hand-off prompt for ChatGPT, Claude, and Gemini.
+
+For spreadsheet editing, open [Dialogue/dialogue_workbook.xlsx](Dialogue/dialogue_workbook.xlsx) in LibreOffice Calc and follow [Documentation/DIALOGUE_WORKBOOK.md](Documentation/DIALOGUE_WORKBOOK.md). The readable one-file overview is [Dialogue/dialogue_overview.md](Dialogue/dialogue_overview.md).
