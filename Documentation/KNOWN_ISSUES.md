@@ -2,7 +2,7 @@
 
 This register separates confirmed defects, historical test failures, items needing verification, design decisions, and future development. An item listed here is not automatically a confirmed code defect.
 
-## Evidence baseline
+## Historical evidence baseline
 
 - Repository: `hadrino/The-lost-Island---Git`
 - Branch: `main`
@@ -11,7 +11,20 @@ This register separates confirmed defects, historical test failures, items needi
 - Dialogue authoring reference: [DIALOGUE_AUTHORING.md](DIALOGUE_AUTHORING.md)
 - NG+ reference: [NEW_GAME_PLUS.md](NEW_GAME_PLUS.md)
 
-The findings below are based on source inspection and the historical scenario audit described below. No fresh compilation or playthrough of the current `main` was performed during this documentation update.
+The historical findings below describe the earlier source inspection and scenario comparison. See the latest audit for runtime evidence at b6d0dc7.
+
+## Latest audit
+
+[Technical audit at b6d0dc7](TECHNICAL_AUDIT_B6D0DC7.md) records the current runtime observations. [Issue work list and chat prompts](ISSUE_WORK_PROMPTS.md) provides the follow-up order.
+
+| Status | IDs | Summary |
+|---|---|---|
+| Confirmed, critical/high | END-01–03 | Final departures leave the game running. Romantic departures print solo text. Two conclusion definitions exist. |
+| Confirmed, medium | MUS-01, PAR-01 | Tune selection gives no feedback. The unaddressed Vault phrase is parsed as a reply. |
+| Confirmed, low | REL-01 | Affection can fall below zero. |
+| Design decision | DLG-01–03 | Tier-6 waiting cannot be revisited. Ordinary tiers require every option. An active conversation can continue after collapse. |
+
+The audit used the existing compiled binary in Quixe. Reproduce against a fresh build before implementation. The priority of triangle collapse over NG+ remains an author decision.
 
 ## Historical test audit — 43 scenarios
 
@@ -41,91 +54,15 @@ Recorded failing scenario names/groups:
 
 The available audit summary names these failing scenarios/groups but does not preserve the complete 43-case manifest, the full PASS list, or detailed transcripts for every case. Some FAIL assessments were reconstructed from scenario names and intended progression where the expected result was not stated unambiguously. Do not invent the missing cases or mark all 13 failures as confirmed defects.
 
-The historical PASS/FAIL counts are not a current-main certification. The audit predates merge commit `34a115d58c4a73e505b7b64a4367f3768a756fdc`; rerun the scenarios that remain relevant against the current source.
+These historical PASS/FAIL counts do not certify the current commit. A fresh audit of b6d0dc7 is recorded above.
 
-## NEEDS VERIFICATION
 
-### Current source: duplicate conclusion phrase definitions
+## Open design decisions
 
-The inspected `story.ni` contains an earlier `To conclude the story` definition in Section 7 and another definition in the later Section 16 NG+ block.
+- **Triangle collapse and NG+.** Current behaviour gives collapse priority. Keeping it makes the failed relationship outcome distinct and can deny access to the second cycle. Giving NG+ priority lets the player rebuild after collapse. A separate collapse outcome could explicitly end the story or offer a recovery path. The author should choose the intended experience before implementation.
+- **Tier 6 waiting.** Decide whether waiting consumes the final choice or permits a later return. If a return is allowed, decide which choices remain available.
+- **Ordinary dialogue and collapse.** Decide whether every answer must be discussed and whether an active conversation should close immediately when collapse occurs.
 
-Verify:
-- whether Inform 7 6M62 accepts the source as written;
-- which definition is effective at runtime, if both are accepted;
-- whether the ending/NG+ transition priority matches the intended design.
+## Future development
 
-Do not remove or reorder either definition without first establishing the actual compiler/runtime behaviour and obtaining a design decision where needed.
-
-### NG+ persistence and reset
-
-The source contains an explicit reset routine and comments describing retained state. The historical audit includes NG+ failures, and current-main behaviour has not been freshly validated.
-
-Use [NEW_GAME_PLUS.md](NEW_GAME_PLUS.md) as the test checklist. In particular, verify:
-- relationship and dialogue-choice reset;
-- player inventory and NPC-held items;
-- four memory flags;
-- all four skill levels and their counters;
-- translated texts and learned phrases;
-- world flags, discovered areas, doors, and object locations;
-- NPC starting locations;
-- the second departure and repeatability.
-
-### Dialogue tier 6 “need more time” revisit
-
-Both characters have a tier 6 with a “need more time” option that does not fulfil the speaker. The historical revisit scenarios failed to match the expected behaviour.
-
-Determine the intended design:
-- Is tier 6 a one-time decision point even when the player chooses to wait?
-- Should the player be able to revisit the tier later?
-- If revisit is allowed, should the previous “need more time” option remain marked as chosen, or should the player receive a different follow-up?
-
-Do not change the dialogue table or progression rules until this behaviour is decided.
-
-### Route scripts and test assumptions
-
-The historical failures for `mira-route`, `kael-route`, `triangle`, `alone`, `nickname`, and `ruins-route` need to be separated into:
-- a genuine implementation failure;
-- a test script that no longer matches the current route;
-- an unmet prerequisite;
-- an unclear or outdated expected result.
-
-Update or replace a test only after recording the intended gameplay outcome.
-
-## TEST FAILURE — historical, not yet reproduced on current main
-
-The nine named cases above are historical failure records. They have not all been rerun against the current merged `main`. Keep their status as historical test failures until reproduced or explicitly reclassified.
-
-The dialogue-authoring documentation reports its own branch-level checks: compilation, transcript comparisons, table edits, workbook round trips, and validation checks. Those are evidence for the dialogue refactor, not proof that every full-game route and NG+ case passes on current `main`.
-
-## DESIGN DECISION
-
-### Triangle-collapse versus NG+ priority
-
-The current source's later NG+ conclusion phrase checks `triangle-collapse` before the first-playthrough NG+ condition. The user has not approved the desired priority.
-
-Prepare a focused comparison of:
-1. Current priority: triangle collapse takes precedence over NG+.
-2. Alternative priority: first-playthrough NG+ check takes precedence.
-3. A separately designed outcome in which triangle collapse has its own explicit terminal or non-terminal consequence.
-
-Explain narrative meaning, replay incentives, whether the player can recover from a collapsed triangle, and how each option interacts with the second-playthrough premise. Do not implement an alternative without approval.
-
-### Tier 6 revisit behaviour
-
-See the NEEDS VERIFICATION section. The expected player experience must be decided before code changes.
-
-## CONFIRMED BUGS
-
-No new defect was independently reproduced during this documentation update. Do not promote historical FAIL labels to this category without a reproducible current-main case and a clear expected result.
-
-## FUTURE DEVELOPMENT — not current defects
-
-The following are design directions, not implemented general systems:
-
-- Expand dialogue beyond the current six tiers and consider non-linear branches.
-- Reconsider the affection range and thresholds if playtesting suggests a better model.
-- Expand item interactions, including potentially exclusive, consumable, or destructible items.
-- Add skills and/or progression levels.
-- Revisit dialogue authoring architecture if a true branching graph outgrows the current table model.
-
-These ideas should remain separate from the current bug and validation register.
+Possible future work includes more dialogue branches, expanded item interactions and additional skills or levels. These are design directions outside the confirmed issue list.

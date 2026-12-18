@@ -66,9 +66,9 @@ These are future design directions, not features that should be described as alr
 
 ## Project status and confidence
 
-A historical audit compared 43 scenarios on copies of `main` and `feature/dialogue-authoring` before the latter was merged. Both versions recorded 30 PASS and 13 FAIL, with no dialogue behaviour or text differences reported between the two versions. The audit is historical and does not certify the current merged `main`; the failures also require review of their test assumptions and intended outcomes.
+The [technical audit at b6d0dc7](TECHNICAL_AUDIT_B6D0DC7.md) replayed 22 source scenarios and exercised additional routes in Quixe. It found ending, music, parser and affection issues, along with dialogue design decisions. The existing binary was used without a fresh compilation.
 
-The current commit was inspected for this documentation update, but it was not freshly compiled or play-tested as part of this documentation task. Do not treat the presence of Inform 7 test definitions as evidence that they pass. See [KNOWN_ISSUES.md](KNOWN_ISSUES.md).
+The earlier 43-scenario comparison recorded 30 PASS and 13 FAIL per version before the dialogue branch merge. Those counts are historical. See [KNOWN_ISSUES.md](KNOWN_ISSUES.md) and [ISSUE_WORK_PROMPTS.md](ISSUE_WORK_PROMPTS.md) for current findings and follow-up work.
 
 ## Related documents
 
@@ -77,6 +77,8 @@ The current commit was inspected for this documentation update, but it was not f
 - [NEW_GAME_PLUS.md](NEW_GAME_PLUS.md)
 - [DEVELOPMENT_HISTORY.md](DEVELOPMENT_HISTORY.md)
 - [KNOWN_ISSUES.md](KNOWN_ISSUES.md)
+- [TECHNICAL_AUDIT_B6D0DC7.md](TECHNICAL_AUDIT_B6D0DC7.md)
+- [ISSUE_WORK_PROMPTS.md](ISSUE_WORK_PROMPTS.md)
 - [DEVELOPMENT_WORKFLOW.md](DEVELOPMENT_WORKFLOW.md)
 - [DIALOGUE_AUTHORING.md](DIALOGUE_AUTHORING.md)
 - [DIALOGUE_WORKBOOK.md](DIALOGUE_WORKBOOK.md)

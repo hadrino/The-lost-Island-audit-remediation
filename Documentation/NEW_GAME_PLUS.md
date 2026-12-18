@@ -2,13 +2,11 @@
 
 ## Status and evidence
 
-**Implemented in source; full current-main validation still required.**
+The [audit of b6d0dc7](TECHNICAL_AUDIT_B6D0DC7.md) exercised the existing Glulx build in Quixe. The first eligible solo departure entered NG+. Observed relationship progress reset, while skills, counters, memory flags, carried items and discovered world state persisted. An opened Vault remained open.
 
-This document describes `The lost Island - Git.inform/Source/story.ni` on `main` at commit `34a115d58c4a73e505b7b64a4367f3768a756fdc`.
+The second departure printed solo text and returned to the prompt. Romantic departures also printed solo text. See END-01–03 in [the issue register](KNOWN_ISSUES.md). A fresh compile and independent interpreter check remain useful before code changes.
 
-The source contains a second-playthrough transition and a relationship reset routine. Their intended reset/persistence behaviour is described in source comments and code. That is not equivalent to proving every state survives correctly in a complete playthrough.
-
-A historical 43-scenario audit was performed on copies of `main` and `feature/dialogue-authoring` before the dialogue branch was merged. Each version had 30 PASS and 13 FAIL; the audit reported no dialogue text or behaviour differences between the two versions. This audit is useful historical evidence, but it predates the current merged `main` commit and is not a fresh test pass of the current HEAD. See [KNOWN_ISSUES.md](KNOWN_ISSUES.md).
+The historical 43-scenario audit recorded 30 PASS and 13 FAIL per version before the dialogue branch merge. Its counts remain historical and are separate from the new runtime observations.
 
 ## Intended high-level behaviour
 
@@ -50,9 +48,9 @@ The NG+ transition routine also:
 - Moves Mira to the Cave, Kael to the Beach, and the player to the Beach.
 - Prints the second-playthrough introduction and performs a room look.
 
-The reset routine does not explicitly reset the player's inventory, items held by NPCs, skill levels, practice counters, translation flags, learned phrases, or the four memory-unlock flags. Their persistence is intended by the source comment and must be checked in play.
+The reset routine does not explicitly reset the player's inventory, items held by NPCs, skill levels, practice counters, translation flags, learned phrases, or the four memory-unlock flags. Persistence of the four memory flags, skill levels, practice counters and carried items was observed in the audit. Individual internal flags and NPC inventories still merit targeted checks.
 
-## Transition and ending logic — verification required
+## Transition and ending logic
 
 The source contains an earlier `To conclude the story` phrase in Section 7 and another definition in the later Section 16 NG+ block. The later definition checks, in this order:
 
@@ -61,7 +59,7 @@ The source contains an earlier `To conclude the story` phrase in Section 7 and a
 3. Otherwise, use the lore-alone text if the tablet or logbook was read.
 4. Otherwise, use the ordinary alone text.
 
-Because the source contains two definitions of the same phrase, compilation and runtime behaviour must be confirmed before treating this later ordering as the effective behaviour. Do not silently remove or reorder either definition as part of documentation maintenance.
+Observed departures followed the later definition. The romantic ending text and terminal calls in the earlier definition were not observed. Preserve both definitions until an ending design and implementation are approved.
 
 The priority between triangle collapse and the NG+ transition remains an explicit design decision. The user wants an analysis of the alternatives and their gameplay consequences before choosing. See [KNOWN_ISSUES.md](KNOWN_ISSUES.md).
 
@@ -91,9 +89,9 @@ The available audit summary does not preserve the complete 43-case manifest, the
 - Do not assume that the historical 30 PASS cases remain passing on the current merged `main`.
 - Re-run the relevant scenarios against the current commit and retain exact transcripts/results.
 
-## Required current-main validation
+## Validation checklist for future changes
 
-A fresh test pass should establish, at minimum:
+Repeat these checks after changes. Some were exercised in the b6d0dc7 audit, while internal state and restart behaviour still need targeted verification.
 
 1. **Entry conditions:** which first-playthrough outcomes enter NG+ and which end the game.
 2. **Relationship reset:** affection, attitude, familiarity, romance, warning/fulfilment, talk stage, progress, and drain state for both NPCs.
