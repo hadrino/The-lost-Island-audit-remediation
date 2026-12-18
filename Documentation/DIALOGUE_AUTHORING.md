@@ -1,6 +1,6 @@
 # Dialogue Authoring Guide
 
-Status: implemented on the `feature/dialogue-authoring` branch, based on `main` at commit `bb95adf` (18 December 2026).  
+Status: merged into `main` through pull request #1 on 18 December 2026. The current repository baseline for the documentation refresh is commit `34a115d58c4a73e505b7b64a4367f3768a756fdc`.  
 Scope: numbered dialogue choices for Mira and Kael in *The Lost Island*. The refactor moves existing dialogue text and outcomes only; it does not change the story, characters, affection values, gates, skills, or endings.
 
 For the spreadsheet editor and round-trip workflow, see [DIALOGUE_WORKBOOK.md](DIALOGUE_WORKBOOK.md).
@@ -121,9 +121,9 @@ This logic is the `special effect` branch of the generic `Carry out picking` rul
 - `reset relationships of P` still clears `choice chosen` for every row of that speaker. Because it is table-driven, new rows reset automatically.
 - The tune menu (`tune-menu-open`) is separate and unchanged. The old 1–4 boundary message for music is preserved; dialogue numbers above 4 are accepted only when the table contains a row with that number.
 
-## Verification on this branch
+## Verification performed for the dialogue refactor
 
-- Inform 7 build 6M62 (`ni.exe`) and Inform 6.33N in Glulx mode (`inform6.exe -G`) compile the refactored source and produce `output.ulx`.
+- Before merge, Inform 7 build 6M62 (`ni.exe`) and Inform 6.33N in Glulx mode (`inform6.exe -G`) compiled the refactored source and produced `output.ulx`. These branch-level checks are historical verification of the refactor, not a fresh compile of every later change on current `main`.
 - Baseline and refactored binaries produced identical transcripts (after removing the runner's `Running <file>` banner) for these cases:
   - Mira tier 1 all four options.
   - Full Mira route through tiers 1–6, including every option in tiers 1–5 and each of the three tier-6 options in separate runs.
