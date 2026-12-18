@@ -1,0 +1,358 @@
+{
+  "ulx": "v150.ulx",
+  "scenarios": [
+    {
+      "id": "end-mira-fulfilled",
+      "issues": [
+        "END-01",
+        "END-02",
+        "END-03"
+      ],
+      "version": "v1.0.0",
+      "passed": true,
+      "failures": [],
+      "chars": 16505,
+      "seconds": 31.6,
+      "returncode": 0
+    },
+    {
+      "id": "end-mira-unfulfilled",
+      "issues": [
+        "END-02"
+      ],
+      "version": "v1.0.0",
+      "passed": true,
+      "failures": [],
+      "chars": 15515,
+      "seconds": 30.1,
+      "returncode": 0
+    },
+    {
+      "id": "end-kael-fulfilled",
+      "issues": [
+        "END-01",
+        "END-02",
+        "END-03"
+      ],
+      "version": "v1.0.0",
+      "passed": true,
+      "failures": [],
+      "chars": 12827,
+      "seconds": 24.1,
+      "returncode": 0
+    },
+    {
+      "id": "end-kael-unfulfilled",
+      "issues": [
+        "END-02"
+      ],
+      "version": "v1.0.0",
+      "passed": true,
+      "failures": [],
+      "chars": 11774,
+      "seconds": 22.6,
+      "returncode": 0
+    },
+    {
+      "id": "end-collapse-terminal-with-dlg03",
+      "issues": [
+        "END-01",
+        "END-03",
+        "DLG-03"
+      ],
+      "version": "v1.4.0",
+      "passed": true,
+      "failures": [],
+      "chars": 20161,
+      "seconds": 37.5,
+      "returncode": 0
+    },
+    {
+      "id": "end-solo-first-ngplus-once",
+      "issues": [
+        "END-01"
+      ],
+      "version": "v1.0.0",
+      "passed": true,
+      "failures": [],
+      "chars": 6821,
+      "seconds": 11.7,
+      "returncode": 0
+    },
+    {
+      "id": "end-second-cycle-ends-legacy-script",
+      "issues": [
+        "END-01"
+      ],
+      "version": "v1.0.0",
+      "passed": true,
+      "failures": [],
+      "chars": 4542,
+      "seconds": 8.1,
+      "returncode": 0
+    },
+    {
+      "id": "end-ngplus-preserves-knowledge",
+      "issues": [
+        "END-01",
+        "END-03"
+      ],
+      "version": "v1.0.0",
+      "passed": true,
+      "failures": [],
+      "chars": 33870,
+      "seconds": 60.2,
+      "returncode": 0
+    },
+    {
+      "id": "mus-all-instruments",
+      "issues": [
+        "MUS-01"
+      ],
+      "version": "v1.1.0",
+      "passed": true,
+      "failures": [],
+      "chars": 33094,
+      "seconds": 58.0,
+      "returncode": 0
+    },
+    {
+      "id": "mus-tune-menu-closes",
+      "issues": [
+        "MUS-01"
+      ],
+      "version": "v1.1.0",
+      "passed": true,
+      "failures": [],
+      "chars": 15033,
+      "seconds": 28.6,
+      "returncode": 0
+    },
+    {
+      "id": "par-unaddressed-say",
+      "issues": [
+        "PAR-01"
+      ],
+      "version": "v1.2.0",
+      "passed": true,
+      "failures": [],
+      "chars": 32143,
+      "seconds": 58.5,
+      "returncode": 0
+    },
+    {
+      "id": "par-addressed-say",
+      "issues": [
+        "PAR-01"
+      ],
+      "version": "v1.2.0",
+      "passed": true,
+      "failures": [],
+      "chars": 31789,
+      "seconds": 56.6,
+      "returncode": 0
+    },
+    {
+      "id": "par-speak",
+      "issues": [
+        "PAR-01"
+      ],
+      "version": "v1.2.0",
+      "passed": true,
+      "failures": [],
+      "chars": 31789,
+      "seconds": 55.9,
+      "returncode": 0
+    },
+    {
+      "id": "par-early-sealed",
+      "issues": [
+        "PAR-01"
+      ],
+      "version": "v1.2.0",
+      "passed": true,
+      "failures": [],
+      "chars": 2089,
+      "seconds": 4.6,
+      "returncode": 0
+    },
+    {
+      "id": "par-wrong-phrase",
+      "issues": [
+        "PAR-01"
+      ],
+      "version": "v1.2.0",
+      "passed": true,
+      "failures": [],
+      "chars": 31628,
+      "seconds": 56.6,
+      "returncode": 0
+    },
+    {
+      "id": "dlg01-mira-revisit",
+      "issues": [
+        "DLG-01"
+      ],
+      "version": "v1.3.0",
+      "passed": true,
+      "failures": [],
+      "chars": 17600,
+      "seconds": 33.1,
+      "returncode": 0
+    },
+    {
+      "id": "dlg01-kael-revisit",
+      "issues": [
+        "DLG-01"
+      ],
+      "version": "v1.3.0",
+      "passed": true,
+      "failures": [],
+      "chars": 13754,
+      "seconds": 25.4,
+      "returncode": 0
+    },
+    {
+      "id": "dlg02-partial-tier-blocks",
+      "issues": [
+        "DLG-02"
+      ],
+      "version": "v1.5.0",
+      "passed": true,
+      "failures": [],
+      "chars": 1833,
+      "seconds": 4.2,
+      "returncode": 0
+    },
+    {
+      "id": "dlg02-all-options-complete-tier",
+      "issues": [
+        "DLG-02"
+      ],
+      "version": "v1.5.0",
+      "passed": true,
+      "failures": [],
+      "chars": 2395,
+      "seconds": 5.5,
+      "returncode": 0
+    },
+    {
+      "id": "rel01-mira-negative-at-zero",
+      "issues": [
+        "REL-01"
+      ],
+      "version": "v1.5.0",
+      "passed": true,
+      "failures": [],
+      "chars": 2577,
+      "seconds": 5.6,
+      "returncode": 0
+    },
+    {
+      "id": "rel01-kael-negative-at-zero",
+      "issues": [
+        "REL-01"
+      ],
+      "version": "v1.5.0",
+      "passed": true,
+      "failures": [],
+      "chars": 2498,
+      "seconds": 4.7,
+      "returncode": 0
+    },
+    {
+      "id": "memory-amulet",
+      "issues": [
+        "regression"
+      ],
+      "version": "v1.5.0",
+      "passed": true,
+      "failures": [],
+      "chars": 2131,
+      "seconds": 4.1,
+      "returncode": 0
+    },
+    {
+      "id": "memory-shard",
+      "issues": [
+        "regression"
+      ],
+      "version": "v1.5.0",
+      "passed": true,
+      "failures": [],
+      "chars": 1906,
+      "seconds": 3.1,
+      "returncode": 0
+    },
+    {
+      "id": "memory-dividers",
+      "issues": [
+        "regression"
+      ],
+      "version": "v1.5.0",
+      "passed": true,
+      "failures": [],
+      "chars": 3479,
+      "seconds": 7.5,
+      "returncode": 0
+    },
+    {
+      "id": "memory-songbook",
+      "issues": [
+        "regression"
+      ],
+      "version": "v1.5.0",
+      "passed": true,
+      "failures": [],
+      "chars": 3197,
+      "seconds": 5.9,
+      "returncode": 0
+    },
+    {
+      "id": "ngplus-memory-persists",
+      "issues": [
+        "regression"
+      ],
+      "version": "v1.5.0",
+      "passed": true,
+      "failures": [],
+      "chars": 5464,
+      "seconds": 9.0,
+      "returncode": 0
+    }
+  ],
+  "source_checks": [
+    {
+      "label": "exactly one To conclude the story phrase",
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "label": "exactly one To lower affection phrase",
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "label": "no unguarded negative dialogue mutation remains",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "label": "SAY and SPEAK command synonyms are cleared once",
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "label": "22 legacy Test ... with definitions remain present",
+      "expected": 22,
+      "actual": 22,
+      "passed": true
+    }
+  ],
+  "passed": 26,
+  "total": 26
+}

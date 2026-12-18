@@ -1,0 +1,101 @@
+
+
+Voxam Interpreter for Z-Machine and Glulx Stories
+
+
+
+Running v150.ulx: Glulx 3.1.2, checksum verified
+
+
+
+ Beach
+
+------------------------------------------------------------
+
+
+
+
+
+
+
+You wake up on a beach with no memory of how you got here.
+
+
+
+The Lost Island
+
+An Interactive Fiction by Adri
+
+Release 1 / Serial number 261218 / Inform 7 build 6M62 (I6/v6.33 lib 6/12N) S
+
+
+
+Beach
+
+You stand on a cold, pebbly beach. A dark cave opens to the north, a path climbs to the east, rocky tidepools lie to the south, and the broken ribs of a shipwreck jut from the sand to the west.
+
+
+
+You can see the man with the instrument here.
+
+
+
+> Tidepools
+
+------------------------------------------------------------
+
+
+
+Tidepools
+
+Shallow pools glitter between black rocks. A narrow channel winds on to the south.
+
+
+
+A shard of green sea-glass catches the light.
+
+
+
+>Taken.
+
+
+
+> Beach
+
+------------------------------------------------------------
+
+
+
+Beach
+
+You stand on a cold, pebbly beach. A dark cave opens to the north, a path climbs to the east, rocky tidepools lie to the south, and the broken ribs of a shipwreck jut from the sand to the west.
+
+
+
+You can see the man with the instrument here.
+
+
+
+>Kael takes the sea-glass shard and holds it up to the light. "The sea gives and takes," he says, smiling. "Thank you for this."
+
+
+
+
+
+Kael rolls the green shard between his fingers. His gaze drifts towards the sea. "I used to collect pieces like this with someone," he says. "There was a little girl who always chose the green ones. I can almost hear her laughing." He shakes his head. "Strange. I cannot remember her face."
+
+
+
+>Amulet memory: locked. Sea-glass memory: unlocked. Dividers memory: locked. Songbook memory: locked.
+
+
+
+>Mira: affection 0, friendly, progress 0, romanced: no.
+
+Kael: affection 2, friendly, progress 0, romanced: no.
+
+Tablet no, logbook no, cove no, compass no, page no, collapse no.
+
+
+
+>
