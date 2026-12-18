@@ -491,6 +491,10 @@ Carry out departing:
 		say "You step back from the boat. There is still time."
 
 To conclude the story:
+[ Audit remediation v1.0.0 (END-01..03). There is one conclusion phrase only.
+  Collapse is terminal and takes priority over NG+. The two romantic outcomes
+  are terminal. A first solo departure begins NG+ once; every later departure,
+  solo or romantic, ends the story instead of returning to the prompt. ]
 	if triangle-collapse is true:
 		end the story saying "At the cove, you wait for someone to come, and no one does. Mira and Kael have each learned what the other meant to you, and neither forgives it. You row away alone, and the island's silence follows you across the water.";
 	otherwise if Mira is romanced:
@@ -503,6 +507,8 @@ To conclude the story:
 			end the story finally saying "Kael plays the finished song as the cove slips away behind you.[if songbook-returned is true] The songbook lies open on his knee, its last page finally complete.[end if] By the time the shore is a thin line, he has stopped trying to remember the missing verse, because you have given it a new ending.";
 		otherwise:
 			end the story finally saying "You and Kael sail away at dawn, his music carrying across the water.";
+	otherwise if second-playthrough is false:
+		begin the second playthrough;
 	otherwise:
 		if tablet-read is true or logbook-read is true:
 			end the story saying "You leave the island alone, carrying its warning. You will never forget it.";
@@ -1199,16 +1205,8 @@ To begin the second playthrough:
 	try looking.
 
 
-To conclude the story:
-	if triangle-collapse is true:
-		say "At the cove, you wait for someone to come, and no one does. Mira and Kael have each learned what the other meant to you, and neither forgives it. You row away alone, and the island's silence follows you across the water.";
-	otherwise if second-playthrough is false and Mira is unromanced and Kael is unromanced:
-		begin the second playthrough;
-	otherwise if tablet-read is true or logbook-read is true:
-		say "You leave the island alone, carrying its warning.";
-	otherwise:
-		say "You leave the island alone.".
-
+[ The conclusion is defined once, in Section 7. A first solo departure
+  calls the second-playthrough transition from there. ]
 
 
 
