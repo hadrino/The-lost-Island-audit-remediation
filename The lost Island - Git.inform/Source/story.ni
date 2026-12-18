@@ -117,6 +117,14 @@ To raise affection of (P - a person) by (N - a number):
 			drain R because of P;
 	settle the love triangle.
 
+[ Audit remediation v1.5.0 (REL-01): the rule below is the single lower-bound
+  path for affection. Positive changes still go through raise affection, which
+  caps at 10; negative ones now stop at 0. ]
+To lower affection of (P - a person) by (N - a number):
+	decrease the affection of P by N;
+	if the affection of P is less than 0:
+		now the affection of P is 0.
+
 To drain (R - a person) because of (P - a person):
 	if R is unromanced and the affection of R is greater than 0:
 		decrease the affection of R by 1;
@@ -433,7 +441,7 @@ Carry out picking when the talk stage of the talk partner is not 0 and tune-menu
 				if affection change entry is greater than 0:
 					raise affection of P by affection change entry;
 				otherwise if affection change entry is less than 0:
-					decrease the affection of P by (0 minus affection change entry);
+					lower affection of P by (0 minus affection change entry);
 			if reveals cove entry is true:
 				reveal the hidden path;
 			if fulfils speaker entry is true:
