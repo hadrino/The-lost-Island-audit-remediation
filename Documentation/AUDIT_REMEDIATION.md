@@ -11,6 +11,11 @@ branch of a separate working copy; `main` was not changed.
 - Remediation baseline: `6b56dbcbdd9afe44a7b05d3866317a8ef9c8883d` (`main`).
   The active source is identical to the audit baseline; the later commits only
   add documentation, validation material and audit files.
+- During the work `origin/main` advanced independently from `6b56dbc` to
+  `89fa144` ("validator"), touching only the documentation validator files. The
+  remediation branch merged that commit as `v1.6.2` after the gameplay tests;
+  `story.ni` is unchanged by it and the validator exits 0. Our work never
+  committed to `main`.
 - Working branch: `fix/audit-remediation-b6d0dc7`, created from `main` and never
   committed to `main`.
 - Active source changed: `The lost Island - Git.inform/Source/story.ni` only.
@@ -54,10 +59,12 @@ decision. No dialogue text, option, outcome or gate was edited.
 | `v1.5.0` | REL-01 | `29c3cff` | Added `To lower affection of (P - a person) by (N - a number)` which decreases and then sets 0 if negative. The negative dialogue outcome uses it. `raise affection` still caps at 10 and `drain` still requires the rival to be above 0. |
 | `v1.6.0` | regression and report | this commit | Added the acceptance suite, its runner, transcripts, results and this report. No gameplay change. |
 | `v1.6.1` | publication record | this commit | Records the branch/tag push and the public fork snapshot (`fork: false`) after the tests passed. No game change. |
+| `v1.6.2` | integration/documentation | this commit | Merges the concurrent `origin/main` validator commit `89fa144` into the branch; `story.ni` is byte-identical to `v1.5.0`, validator exits 0, and the publication record above is corrected. No gameplay change. |
 
 Each version is an annotated Git tag on the working branch. Every version's
-commit message also contains its version string. The branch history is linear:
-each later version contains the previous fixes.
+commit message also contains its version string. Up to `v1.6.1` the branch
+history is linear: each later version contains the previous fixes. `v1.6.2`
+is a merge of `origin/main` (`89fa144`) and only adds its validator files.
 
 ### Files that changed
 
@@ -125,16 +132,17 @@ the acceptance evidence for the fixes.
 ## Publication
 
 - The private source repository now has branch `fix/audit-remediation-b6d0dc7`
-  and tags `v1.0.0` through `v1.6.1`. `main` was not changed (still
-  `6b56dbc`).
+  and tags `v1.0.0` through `v1.6.2`. We did not commit to `main`; it advanced
+  independently to `89fa144` (validator) and our branch merged that commit as
+  `v1.6.2`.
 - GitHub does not allow a public fork of a private upstream: a fork would
   inherit private visibility, and a personal account cannot create a second
   fork of its own repository without an organization. No organization is
   available here, and making the upstream repository public was not requested
   and was not done.
 - Therefore the public publication is a standalone **public fork snapshot**:
-  <https://github.com/hadrino/The-lost-Island-audit-remediation>. It contains the
-  unchanged `main` baseline, the remediation branch, every version tag and a
+  <https://github.com/hadrino/The-lost-Island-audit-remediation>. It contains
+  `main` (now at `89fa144`), the remediation branch, every version tag and a
   GitHub Release for each version. GitHub reports its `fork` field as `false`:
   it is a public derivative copy, not a fork in GitHub's fork network.
 - Each fixed problem has its own version tag and release (the pair
