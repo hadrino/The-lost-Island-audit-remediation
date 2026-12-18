@@ -1014,6 +1014,11 @@ Carry out picking when tune-menu-open is true:
 Before going when tune-menu-open is true:
 	now tune-menu-open is false.
 
+[ Audit remediation v1.2.0 (PAR-01): Standard Rules map SAY, SHOUT and SPEAK
+  onto ANSWER. That synonym won the unaddressed phrase before this action.
+  Clear the SAY and SPEAK command words, then declare only the grammar this
+  game needs. SHOUT and ANSWER keep their Standard Rules behaviour. ]
+Understand the commands "say" and "speak" as something new.
 Speaking is an action applying to one topic.
 Understand "say [text]" as speaking.
 Understand "speak [text]" as speaking.
