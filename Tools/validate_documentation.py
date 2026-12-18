@@ -6,6 +6,7 @@ import collections
 import csv
 import hashlib
 import json
+import plistlib
 import re
 import subprocess
 import sys
@@ -78,6 +79,102 @@ def direct_room_edges(source):
     }
 
 
+def check_collections(root, config, assets, metrics, report):
+    """Check consistency within supporting audit datasets and their snapshots."""
+    def load(name, kind):
+        try:
+            path = root / name
+            if kind == "csv":
+                with path.open(encoding="utf-8-sig", newline="") as stream:
+                    return list(csv.DictReader(stream))
+            return json.loads(path.read_text(encoding="utf-8-sig"))
+        except (OSError, ValueError, csv.Error) as exc:
+            report("ERROR", "DATA_READ", f"{name}: {exc}")
+            return []
+
+    for pair in config.get("table_pairs", []):
+        keys = pair["keys"]
+        def identities(rows):
+            return [tuple(str(row[key]) for key in keys) for row in rows]
+        left = identities(load(pair["csv"], "csv"))
+        right = identities(load(pair["json"], "json"))
+        if len(set(left)) != len(left) or len(set(right)) != len(right):
+            report("ERROR", "TABLE_DUPLICATE", f"{pair['csv']} / {pair['json']}")
+        if set(left) != set(right):
+            report("ERROR", "TABLE_MISMATCH", f"{pair['csv']} / {pair['json']}")
+
+    if config.get("asset_usage_csv"):
+        name = config["asset_usage_csv"]
+        rows = load(name, "csv")
+        current = {path.relative_to(root).as_posix(): digest for path, digest in assets.values()}
+        seen = set()
+        for row in rows:
+            path = row["relative_path"]
+            if path in seen:
+                report("ERROR", "USAGE_DUPLICATE", path)
+            seen.add(path)
+            if path not in current:
+                report("ERROR", "USAGE_MISSING", path)
+            elif row["sha256"].lower() != current[path]:
+                report("ERROR", "USAGE_HASH_CHANGED", path)
+        if current.keys() - seen:
+            report("WARN", "USAGE_STALE", f"{name}: {len(current.keys() - seen)} images absent.")
+
+    if config.get("recovery"):
+        recovery = config["recovery"]
+        index = load(recovery["index"], "json")
+        attachments = load(recovery["attachments"], "json")
+        confirmed = load(recovery["confirmed"], "json")
+        ids = {row["conversation_id"] for row in index}
+        confirmed_ids = {row["conversation_id"] for row in confirmed}
+        marked = {row["conversation_id"] for row in index if row["category"] == "PEWNA"}
+        metrics["recovery.indexed"] = len(index)
+        metrics["recovery.confirmed"] = len(confirmed)
+        metrics["recovery.attachments"] = len(attachments)
+        if len(ids) != len(index) or len(confirmed_ids) != len(confirmed):
+            report("ERROR", "RECOVERY_DUPLICATE", "Repeated conversation IDs.")
+        if confirmed_ids != marked:
+            report("ERROR", "RECOVERY_CONFIRMED", "Confirmed JSON differs from PEWNA index entries.")
+        for row in attachments:
+            if row["conversation_id"] not in ids:
+                report("ERROR", "RECOVERY_ATTACHMENT", f"Unknown conversation {row['conversation_id']}.")
+        try:
+            text = document_text(root / recovery["report"])
+            for pattern, actual in [
+                (r"PEWNE:\s*(\d+)", len(confirmed)),
+                (r"Załączniki powiązane z potwierdzonymi rozmowami:\s*(\d+)", len(attachments))
+            ]:
+                match = re.search(pattern, text, re.IGNORECASE)
+                if not match:
+                    report("WARN", "RECOVERY_COUNT_MISSING", f"{recovery['report']}: {pattern}")
+                elif int(match[1]) != actual:
+                    report("ERROR", "RECOVERY_COUNT", f"{recovery['report']}: {match[1]} vs {actual}.")
+        except OSError as exc:
+            report("ERROR", "RECOVERY_REPORT", str(exc))
+
+    if config.get("audio"):
+        audio = config["audio"]
+        registry = load(audio["registry"], "csv")
+        ids = [row["ID"] for row in registry]
+        if len(set(ids)) != len(ids):
+            report("ERROR", "AUDIO_DUPLICATE", "Duplicate audio registry IDs.")
+        metrics["audio.registry_rows"] = len(registry)
+        for key in ("project_settings", "test_settings"):
+            try:
+                with (root / audio[key]).open("rb") as stream:
+                    settings = plistlib.load(stream)["IFOutputSettings"]
+                if settings.get("IFSettingZCodeVersion") != 256 or not settings.get("IFSettingCreateBlorb"):
+                    report("WARN", "AUDIO_SETTINGS", f"{audio[key]} differs from Stage 0 Glulx/Blorb plan.")
+            except (OSError, ValueError, KeyError, plistlib.InvalidFileException) as exc:
+                report("ERROR", "AUDIO_SETTINGS_READ", f"{audio[key]}: {exc}")
+
+    for name in config.get("historical_reports", []):
+        if not (root / name).is_file():
+            report("ERROR", "HISTORY_MISSING", name)
+        else:
+            report("INFO", "HISTORICAL_REPORT", f"{name}: snapshot or test plan; conclusions require separate review.")
+
+
 def validate(root, config):
     findings = []
 
@@ -144,6 +241,7 @@ def validate(root, config):
     groups = collections.Counter(digest for _, digest in assets.values())
     metrics["images.duplicate_groups"] = sum(n > 1 for n in groups.values())
     metrics["images.duplicate_files"] = sum(n for n in groups.values() if n > 1)
+    check_collections(root, config, assets, metrics, report)
 
     inventory = root / config["inventory"]
     rows = {}
@@ -237,7 +335,7 @@ def main():
     try:
         config = json.loads((root / "Documentation/documentation_validation.json").read_text(encoding="utf-8-sig"))
         metrics, findings = validate(root, config)
-    except (OSError, ValueError, KeyError, re.error, csv.Error) as exc:
+    except (OSError, ValueError, KeyError, TypeError, re.error, csv.Error) as exc:
         print(f"Validation could not complete: {exc}", file=sys.stderr)
         return 2
     if args.json:
