@@ -127,9 +127,15 @@ To drain (R - a person) because of (P - a person):
 To settle the love triangle:
 	if triangle-collapse is false and Mira is unromanced and Kael is unromanced:
 		if the affection of Mira is at least 10 and the affection of Kael is at least 10:
+[ Audit remediation v1.4.0 (DLG-03): collapse turns both away, so it also
+  closes any conversation that was in progress. No further numbered replies
+  are accepted; the next TALK TO gets the hostile idle line. ]
 			now triangle-collapse is true;
 			now the attitude of Mira is hostile;
 			now the attitude of Kael is hostile;
+			now the talk stage of Mira is 0;
+			now the talk stage of Kael is 0;
+			now tune-menu-open is false;
 			say "[paragraph break]Word travels fast on a small island. Mira and Kael have both come to understand how much the other means to you, and neither can forgive being only half of a choice. When you look for them again, both have turned away.";
 		otherwise:
 			let H be the affection of Mira;
@@ -436,6 +442,9 @@ Carry out picking when the talk stage of the talk partner is not 0 and tune-menu
 Last carry out picking rule:
 	if tune-menu-open is true:
 		now tune-menu-open is false;
+	otherwise if triangle-collapse is true:
+		say "[paragraph break]";
+		show the cold shoulder for the talk partner;
 	otherwise:
 		let P be the talk partner;
 		let T be the talk stage of P;
