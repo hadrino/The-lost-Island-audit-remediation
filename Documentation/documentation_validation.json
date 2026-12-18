@@ -1,0 +1,59 @@
+{
+  "source": "The lost Island - Git.inform/Source/story.ni",
+  "asset_roots": ["Assets/Portraits", "Assets/Backgrounds"],
+  "inventory": "TheLostIsland_Assets_Inventory/assets_inventory.csv",
+  "inventory_report": "TheLostIsland_Assets_Inventory/INVENTORY_REPORT.md",
+  "markdown_roots": ["Documentation"],
+  "room_edges": [
+    ["Cave", "north", "Beach"],
+    ["Shrine", "north", "Cave"],
+    ["Cliff", "east", "Beach"],
+    ["Cove", "below", "Cliff"],
+    ["Tidepools", "south", "Beach"],
+    ["Spring", "south", "Tidepools"],
+    ["Wreck", "west", "Beach"],
+    ["Grove", "west", "Shrine"],
+    ["Ruins", "east", "Shrine"],
+    ["Vault", "east", "Ruins"]
+  ],
+  "claims": [
+    {
+      "document": "The_Lost_Island_Audit_and_Art_Brief/The_Lost_Island_Assets_Audit_PL.docx",
+      "pattern": "Assets/Backgrounds\\s*\\n(\\d+) plików JPG",
+      "metric": "images.Backgrounds",
+      "severity": "ERROR"
+    },
+    {
+      "document": "The_Lost_Island_Audit_and_Art_Brief/The_Lost_Island_Assets_Audit_PL.docx",
+      "pattern": "Assets/Portraits\\s*\\n(\\d+) plików PNG",
+      "metric": "images.Portraits",
+      "severity": "ERROR"
+    },
+    {
+      "document": "The_Lost_Island_Audit_and_Art_Brief/The_Lost_Island_Assets_Audit_PL.docx",
+      "pattern": "czyli (\\d+) grafiki",
+      "metric": "images.total",
+      "severity": "ERROR"
+    },
+    {
+      "document": "The_Lost_Island_Audit_and_Art_Brief/The_Lost_Island_Assets_Audit_PL.docx",
+      "pattern": "Git blob SHA: ([0-9a-f]{40})",
+      "metric": "source.blob",
+      "severity": "WARN"
+    },
+    {
+      "document": "The_Lost_Island_Audit_and_Art_Brief/The_Lost_Island_Location_Art_Brief_PL.docx",
+      "pattern": "blob SHA ([0-9a-f]{40})",
+      "metric": "source.blob",
+      "severity": "WARN"
+    }
+  ],
+  "source_expectations": [
+    {
+      "label": "Brief describes the first step from Beach toward Tidepools as west",
+      "document": "The_Lost_Island_Audit_and_Art_Brief/The_Lost_Island_Location_Art_Brief_PL.docx",
+      "document_pattern": "Tidepools[^\\n]*najpierw na zachód",
+      "source_pattern": "(?im)^The Tidepools (?:is|are) west of the Beach\\."
+    }
+  ]
+}
