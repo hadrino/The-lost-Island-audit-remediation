@@ -91,7 +91,7 @@ One row per speaker and tier. Its columns are:
 - `opening text`
 - `single choice tier`
 
-The last column controls whether one selected option completes the tier immediately. In the current content, tiers 1–5 require all available choices to be selected; tier 6 is a single-choice tier for each character.
+The last column controls whether one selected option completes the tier immediately. Since v1.7.0 (DLG-02) all 12 opening rows are `true`: one valid option completes any tier and the remaining answers are optional. The source still contains the older all-answers path for a `false` row, but no row uses it.
 
 ### `Table of Dialogue Choices`
 
@@ -124,9 +124,9 @@ The current special effect is `compass-gift` on Kael's tier 4, choice 1:
 - `choice available` determines whether an option is displayed and counted toward tier completion.
 - `choice chosen` records whether the player has selected that option.
 - The source includes `unlock dialogue choice N for P at tier T`, which can make a previously unavailable row available.
-- For tiers marked as requiring all choices, the tier finishes when all currently available choices have been selected.
-- A single-choice tier finishes after one valid option is selected.
-- Progression checks the next unfinished tier and its gate conditions before showing the next menu.
+- Every current tier is single-choice: it finishes after one valid option is selected and immediately offers the next open tier or its farewell.
+- The all-answers completion path remains implemented only for a row marked `single choice tier` = `false`; no opening row uses it.
+- Progression checks the next tier (`progress + 1`) and its gate conditions before showing the next menu.
 
 The availability mechanism supports hiding and later unlocking individual options. It does not by itself constitute a fully implemented branching dialogue graph.
 

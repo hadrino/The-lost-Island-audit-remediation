@@ -1,205 +1,103 @@
 
-
 Voxam Interpreter for Z-Machine and Glulx Stories
 
-
-
-Running v150.ulx: Glulx 3.1.2, checksum verified
-
-
+Running v170.ulx: Glulx 3.1.2, checksum verified
 
  Beach
-
 ------------------------------------------------------------
-
-
-
-
 
 
 
 You wake up on a beach with no memory of how you got here.
 
-
-
 The Lost Island
-
 An Interactive Fiction by Adri
-
-Release 1 / Serial number 261218 / Inform 7 build 6M62 (I6/v6.33 lib 6/12N) S
-
-
+Release 1 / Serial number 261220 / Inform 7 build 6M62 (I6/v6.33 lib 6/12N) S
 
 Beach
-
 You stand on a cold, pebbly beach. A dark cave opens to the north, a path climbs to the east, rocky tidepools lie to the south, and the broken ribs of a shipwreck jut from the sand to the west.
-
-
 
 You can see the man with the instrument here.
 
-
-
 > Wreck
-
 ------------------------------------------------------------
 
-
-
 Wreck
-
 The hull of an old ship lies on its side, half-buried in sand. A rusted chest is wedged beneath the deck.
-
-
 
 You can see a rusted chest (closed) here.
 
-
-
 >You open the rusted chest, revealing a brass key.
-
-
 
 >Taken.
 
-
-
 > Beach
-
 ------------------------------------------------------------
 
-
-
 Beach
-
 You stand on a cold, pebbly beach. A dark cave opens to the north, a path climbs to the east, rocky tidepools lie to the south, and the broken ribs of a shipwreck jut from the sand to the west.
-
-
 
 You can see the man with the instrument here.
 
-
-
 > Cliff
-
 ------------------------------------------------------------
 
-
-
 Cliff
-
 Wind howls at the edge of the cliff. A crumbling lighthouse stands to the north, its iron door shut.
 
-
-
 You can see an iron door here.
-
-
 
 >You unlock the iron door.
 
-
-
 >You open the iron door.
 
-
-
 > Lighthouse
-
 ------------------------------------------------------------
 
-
-
 Lighthouse
-
 The keeper left in a hurry. A spiral staircase climbs into darkness, and a writing desk stands beneath the single window.
-
-
 
 A torn journal page lies on the desk.
 
-
-
 A pair of brass dividers lies in the dust beneath the window.
-
-
 
 You can also see an iron door and a writing desk (on which is a logbook) here.
 
-
-
 >Taken.
 
-
-
 > Cliff
-
 ------------------------------------------------------------
 
-
-
 Cliff
-
 Wind howls at the edge of the cliff. A crumbling lighthouse stands to the north, its iron door shut.
-
-
 
 You can see an iron door here.
 
-
-
 > Beach
-
 ------------------------------------------------------------
 
-
-
 Beach
-
 You stand on a cold, pebbly beach. A dark cave opens to the north, a path climbs to the east, rocky tidepools lie to the south, and the broken ribs of a shipwreck jut from the sand to the west.
-
-
 
 You can see the man with the instrument here.
 
-
-
 > Cave
-
 ------------------------------------------------------------
 
-
-
 Cave
-
 The cave smells of damp stone. Strange symbols cover the walls. A narrow passage leads further north.
 
-
-
 You can see the woman here.
-
-
 
 >Mira takes the dividers as if they might break. "I carried these across half the world," she whispers. "Where did you find these?" She laughs, and her eyes shine. "Thank you."
 
 
-
-
-
 Mira studies the brass dividers. "I remember learning to draw maps when I was very young," she says. "Someone showed me how to measure distances and draw coastlines. I can still remember the feeling of trying to make every line perfect." She pauses, then smiles faintly. "I wish I could remember more."
-
-
 
 >Amulet memory: locked. Sea-glass memory: locked. Dividers memory: unlocked. Songbook memory: locked.
 
-
-
 >Mira: affection 3, friendly, progress 0, romanced: no.
-
 Kael: affection 0, friendly, progress 0, romanced: no.
-
 Tablet no, logbook no, cove no, compass no, page no, collapse no.
-
-
 
 >

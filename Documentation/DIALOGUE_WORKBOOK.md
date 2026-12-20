@@ -50,6 +50,8 @@ Start here gives the same short instructions inside the spreadsheet.
 
 Dialogue Openings has one row per character and tier: opening speaker, opening tier, opening text, single choice tier.
 
+Since v1.7.0 (DLG-02) every opening row has `single choice tier` = `TRUE`: one chosen answer ends the tier and the rest are optional. Keep this column `TRUE` unless you intentionally reintroduce the older all-answers mode.
+
 Dialogue Choices has one row per numbered menu option, in the same column order as the Inform 7 table:
 
     dialogue person | tier number | choice number | choice text | reply text | affection change |

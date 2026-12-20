@@ -202,19 +202,25 @@ Section 3A - Dialogue data, choices and tracking
 
 A dialogue outcome is a kind of value. The dialogue outcomes are ordinary and compass-gift.
 
+[ DLG-02 v1.7.0: every opening row below is single-choice. One selected answer
+  ends the tier and moves on to the next open tier; the other answers are
+  optional, so a negative reply never has to be chosen. The older all-answers
+  path stays implemented for a row with single choice tier = false, but no
+  current row uses it. ]
+
 Table of Dialogue Openings
 opening speaker (a person)	opening tier (a number)	opening text (text)	single choice tier (a truth state)
-Mira	1	"Mira looks up. 'You're finally awake, [address of Mira].'"	false
-Mira	2	"Mira turns back to the wall and traces a symbol with one finger. 'Strange. I have not talked to anyone in a long while.'"	false
-Mira	3	"Mira looks up from the wall as you approach. 'You have been to the shrine, [address of Mira]. What did the tablet say?'"	false
-Mira	4	"Mira kneels and spreads a scrap of sailcloth across the floor. 'You found something in the lighthouse,' she says, studying you. 'I have been copying these symbols for weeks. Tell me about it.'"	false
-Mira	5	"Mira keeps her eyes on the sailcloth. 'You have been spending time with the musician on the beach.'"	false
+Mira	1	"Mira looks up. 'You're finally awake, [address of Mira].'"	true
+Mira	2	"Mira turns back to the wall and traces a symbol with one finger. 'Strange. I have not talked to anyone in a long while.'"	true
+Mira	3	"Mira looks up from the wall as you approach. 'You have been to the shrine, [address of Mira]. What did the tablet say?'"	true
+Mira	4	"Mira kneels and spreads a scrap of sailcloth across the floor. 'You found something in the lighthouse,' she says, studying you. 'I have been copying these symbols for weeks. Tell me about it.'"	true
+Mira	5	"Mira keeps her eyes on the sailcloth. 'You have been spending time with the musician on the beach.'"	true
 Mira	6	"Mira takes your hands in front of the wall. 'I remembered something this morning,' she says, breathless. 'My name. It is Mirabel.'"	true
-Kael	1	"The man plucks a string on his instrument. 'So, stranger. What brings you to my beach?'"	false
-Kael	2	"The man sits on a rock, tuning his instrument. 'You look like someone with questions.'"	false
-Kael	3	"Kael looks out at the sea. 'Sooner or later everyone wants off this island. Have you thought about leaving?'"	false
-Kael	4	"Kael stops playing. 'You have been to the tide channel,' he says slowly. 'Did you find a compass there? My father's?'"	false
-Kael	5	"Kael watches the cave entrance. 'You have been to see the woman in the cave,' he says, lightly. Too lightly."	false
+Kael	1	"The man plucks a string on his instrument. 'So, stranger. What brings you to my beach?'"	true
+Kael	2	"The man sits on a rock, tuning his instrument. 'You look like someone with questions.'"	true
+Kael	3	"Kael looks out at the sea. 'Sooner or later everyone wants off this island. Have you thought about leaving?'"	true
+Kael	4	"Kael stops playing. 'You have been to the tide channel,' he says slowly. 'Did you find a compass there? My father's?'"	true
+Kael	5	"Kael watches the cave entrance. 'You have been to see the woman in the cave,' he says, lightly. Too lightly."	true
 Kael	6	"Kael sits with you on the sand at dusk, his instrument across his knees. 'My father wrote me a song before he left,' he says. 'I never learned the ending. I want you to hear what I remember.'"	true
 
 Table of Dialogue Choices
@@ -387,7 +393,7 @@ To finish the dialogue step:
 	if the talk stage of the talk partner is greater than the progress of the talk partner:
 		now the progress of the talk partner is the talk stage of the talk partner;
 	update familiarity of the talk partner;
-	if the talk partner is unfulfilled and tier (talk stage of the talk partner) is a single-choice tier for the talk partner:
+	if the talk partner is unfulfilled and the talk stage of the talk partner is the last stage of the talk partner and tier (talk stage of the talk partner) is a single-choice tier for the talk partner:
 		now the progress of the talk partner is the talk stage of the talk partner minus 1;
 		now the talk stage of the talk partner is 0;
 		say "[paragraph break]";

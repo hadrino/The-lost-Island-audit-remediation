@@ -1,203 +1,66 @@
 
-
 Voxam Interpreter for Z-Machine and Glulx Stories
 
-
-
-Running v150.ulx: Glulx 3.1.2, checksum verified
-
-
+Running v170.ulx: Glulx 3.1.2, checksum verified
 
  Beach
-
 ------------------------------------------------------------
-
-
-
-
 
 
 
 You wake up on a beach with no memory of how you got here.
 
-
-
 The Lost Island
-
 An Interactive Fiction by Adri
-
-Release 1 / Serial number 261218 / Inform 7 build 6M62 (I6/v6.33 lib 6/12N) S
-
-
+Release 1 / Serial number 261220 / Inform 7 build 6M62 (I6/v6.33 lib 6/12N) S
 
 Beach
-
 You stand on a cold, pebbly beach. A dark cave opens to the north, a path climbs to the east, rocky tidepools lie to the south, and the broken ribs of a shipwreck jut from the sand to the west.
-
-
 
 You can see the man with the instrument here.
 
-
-
 >The man plucks a string on his instrument. "So, stranger. What brings you to my beach?"
 
-
-
 1. Admit you remember nothing.
-
 2. Praise his music.
-
 3. Who are you?
-
 4. Ask him to leave you alone.
 
 
-
-
-
-0/4 - Tier progress.
-
-
-
-Already discussed: none.
-
-
+Choose one option to conclude this conversation.
 
 >He shrugs and strums something low and mournful.
 
 
 
-
-
-
-
-The man plucks a string on his instrument. "So, stranger. What brings you to my beach?"
-
-
-
-1. Admit you remember nothing.
-
-2. Praise his music.
-
-3. Who are you?
-
-4. Ask him to leave you alone.
-
-
-
-
-
-1/4 - Tier progress.
-
-
-
-Already discussed: 4
-
->Mira: affection 0, friendly, progress 0, romanced: no.
-
-Kael: affection 0, friendly, progress 0, romanced: no.
-
-Tablet no, logbook no, cove no, compass no, page no, collapse no.
-
-
-
->"Kael," he replies with a friendly grin. "Just Kael."
-
-
-
-
-
-
-
-The man plucks a string on his instrument. "So, stranger. What brings you to my beach?"
-
-
-
-1. Admit you remember nothing.
-
-2. Praise his music.
-
-3. Who are you?
-
-4. Ask him to leave you alone.
-
-
-
-
-
-2/4 - Tier progress.
-
-
-
-Already discussed: 3, 4
-
->He laughs, surprised and pleased. "Most people just ask me to stop."
-
-
-
-
-
-
-
-The man plucks a string on his instrument. "So, stranger. What brings you to my beach?"
-
-
-
-1. Admit you remember nothing.
-
-2. Praise his music.
-
-3. Who are you?
-
-4. Ask him to leave you alone.
-
-
-
-
-
-3/4 - Tier progress.
-
-
-
-Already discussed: 2, 3, 4
-
->"Then we have something in common," he says, and the grin softens.
-
-
-
-
-
-
-
 The man sits on a rock, tuning his instrument. "You look like someone with questions."
 
-
-
 1. Ask him to teach you a song.
-
 2. Ask about his staff.
-
 3. Ask why he lives on the island.
 
 
-
-
-
-0/3 - Tier progress.
-
-
-
-Already discussed: none.
-
-
+Choose one option to conclude this conversation.
 
 >Mira: affection 0, friendly, progress 0, romanced: no.
-
-Kael: affection 3, friendly, progress 1, romanced: no.
-
+Kael: affection 0, friendly, progress 1, romanced: no.
 Tablet no, logbook no, cove no, compass no, page no, collapse no.
 
+>He places your fingers on the strings. "Slowly. Let the sound find you."
 
+
+
+Kael looks out at the sea. "Sooner or later everyone wants off this island. Have you thought about leaving?"
+
+1. Say you would leave with him.
+2. Say you are not ready to decide.
+3. Say you will go alone.
+
+
+Choose one option to conclude this conversation.
+
+>Mira: affection 0, friendly, progress 0, romanced: no.
+Kael: affection 2, friendly, progress 2, romanced: no.
+Tablet no, logbook no, cove no, compass no, page no, collapse no.
 
 >

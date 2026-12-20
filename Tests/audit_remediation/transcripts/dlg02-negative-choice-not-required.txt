@@ -1,155 +1,57 @@
 
-
 Voxam Interpreter for Z-Machine and Glulx Stories
 
-
-
-Running v150.ulx: Glulx 3.1.2, checksum verified
-
-
+Running v170.ulx: Glulx 3.1.2, checksum verified
 
  Beach
-
 ------------------------------------------------------------
-
-
-
-
 
 
 
 You wake up on a beach with no memory of how you got here.
 
-
-
 The Lost Island
-
 An Interactive Fiction by Adri
-
-Release 1 / Serial number 261218 / Inform 7 build 6M62 (I6/v6.33 lib 6/12N) S
-
-
+Release 1 / Serial number 261220 / Inform 7 build 6M62 (I6/v6.33 lib 6/12N) S
 
 Beach
-
 You stand on a cold, pebbly beach. A dark cave opens to the north, a path climbs to the east, rocky tidepools lie to the south, and the broken ribs of a shipwreck jut from the sand to the west.
-
-
 
 You can see the man with the instrument here.
 
-
-
 > Cave
-
 ------------------------------------------------------------
 
-
-
 Cave
-
 The cave smells of damp stone. Strange symbols cover the walls. A narrow passage leads further north.
-
-
 
 You can see the woman here.
 
-
-
 >Mira looks up. "You're finally awake, stranger."
 
-
-
 1. Ask about the island.
-
 2. Compliment her work.
-
 3. Who are you?
-
 4. Stay silent.
 
 
+Choose one option to conclude this conversation.
+
+>She shrugs and turns back to the wall.
 
 
 
-0/4 - Tier progress.
+Mira turns back to the wall and traces a symbol with one finger. "Strange. I have not talked to anyone in a long while."
+
+1. Offer to help her decipher the wall.
+2. Ask about her past.
+3. Tease her about the curse.
 
 
+Choose one option to conclude this conversation.
 
-Already discussed: none.
-
-
-
->"This island is cursed," she says quietly. "Everyone who stays forgets who they were."
-
-
-
-
-
-
-
-Mira looks up. "You're finally awake, stranger."
-
-
-
-1. Ask about the island.
-
-2. Compliment her work.
-
-3. Who are you?
-
-4. Stay silent.
-
-
-
-
-
-1/4 - Tier progress.
-
-
-
-Already discussed: 1
-
->She smiles, caught off guard. "Nobody ever notices."
-
-
-
-
-
-
-
-Mira looks up. "You're finally awake, stranger."
-
-
-
-1. Ask about the island.
-
-2. Compliment her work.
-
-3. Who are you?
-
-4. Stay silent.
-
-
-
-
-
-2/4 - Tier progress.
-
-
-
-Already discussed: 1, 2
-
->You can't just walk away mid-conversation. Type the number of your choice.
-
-
-
->Mira: affection 3, friendly, progress 0, romanced: no.
-
+>Mira: affection 0, friendly, progress 1, romanced: no.
 Kael: affection 0, friendly, progress 0, romanced: no.
-
 Tablet no, logbook no, cove no, compass no, page no, collapse no.
-
-
 
 >

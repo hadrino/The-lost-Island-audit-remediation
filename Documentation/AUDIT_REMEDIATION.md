@@ -5,6 +5,13 @@ findings in [TECHNICAL_AUDIT_B6D0DC7.md](TECHNICAL_AUDIT_B6D0DC7.md) and
 [ISSUE_WORK_PROMPTS.md](ISSUE_WORK_PROMPTS.md). It was produced on a separate
 branch of a separate working copy; `main` was not changed.
 
+> **v1.7.0 update — DLG-02 reversed.** After the first publication the author
+> decided that requiring every answer in an ordinary tier is wrong because it
+> forces negative replies. Since v1.7.0 all 12 dialogue openings are
+> single-choice: one chosen answer ends the tier and the other answers are
+> optional. Statements about DLG-02 in the v1.0.0–v1.6.3 part of this report
+> are kept as history and superseded by the v1.7.0 section below.
+
 ## Baseline and working copy
 
 - Audit baseline: `b6d0dc74830b3361b15a06a034b9fc784a540c93` (`main`).
@@ -43,7 +50,7 @@ decision. No dialogue text, option, outcome or gate was edited.
 | MUS-01 | A valid tune number must produce the bird reply and close the tune menu. No dialogue change. |
 | PAR-01 | Accept both `SAY SAEL RUUN VAREN` and `SAY SAEL RUUN VAREN TO STONE DOOR` (and `SPEAK`), after the same prerequisites. |
 | DLG-01 | Choosing “need a little more time” does not consume tier 6: the farewell is shown, the tier remains one step away, and a later `TALK TO` reopens it. Choice 1 or 2 then fulfils the speaker and finishes the tier normally. Choice 3 stays marked as discussed. |
-| DLG-02 | Keep the existing rule: every available answer in an ordinary tier must be chosen. This was an explicit historical decision; no code change. |
+| DLG-02 | v1.5.0 kept the historical all-answers rule. **Superseded by v1.7.0:** after author review every tier is single-choice, so one answer ends the tier and negative answers are optional. |
 | DLG-03 | Triangle collapse ends an active conversation immediately: both talk stages clear, the tune menu closes, the collapsing reply is followed by the hostile goodbye, and numbers are no longer accepted. |
 | REL-01 | Affection is clamped to 0–10. All negative changes go through one lower-bound phrase; raises keep their existing cap at 10. |
 
@@ -61,6 +68,7 @@ decision. No dialogue text, option, outcome or gate was edited.
 | `v1.6.1` | publication record | this commit | Records the branch/tag push and the public fork snapshot (`fork: false`) after the tests passed. No game change. |
 | `v1.6.2` | integration/documentation | this commit | Merges the concurrent `origin/main` validator commit `89fa144` into the branch; `story.ni` is byte-identical to `v1.5.0`, validator exits 0, and the publication record above is corrected. No gameplay change. |
 | `v1.6.3` | discoverability | this commit | Adds the top-level README pointer to this report and sets the public snapshot's default branch to the remediation branch. No gameplay change. |
+| `v1.7.0` | DLG-02 | this commit | All 12 `Table of Dialogue Openings` rows now have `single choice tier` set to `true` (10 flipped; tier 6 already had it). The DLG-01 waiting guard is limited to the last stage, because it would otherwise match every newly single-choice tier. Workbook and overview regenerated; docs updated. No text, reply, outcome or gate changed. |
 
 Each version is an annotated Git tag on the working branch. Every version's
 commit message also contains its version string. Up to `v1.6.1` the branch
@@ -81,14 +89,17 @@ is a merge of `origin/main` (`89fa144`) and only adds its validator files.
 [Tests/audit_remediation/README.md](../Tests/audit_remediation/README.md) explains
 how to rebuild the Glulx story and rerun the suite. The suite runs 26 scenarios in
 fresh Voxam processes and checks expected text, forbidden text and exact counts
-after whitespace normalisation. Five static source checks cover the single
+after whitespace normalisation. Eight static source checks cover the single
 conclusion phrase, the single lower-bound phrase, the removed unguarded
-decrement, the cleared command synonyms and the presence of the 22 historical
-`Test ... with` definitions.
+decrement, the cleared command synonyms, the presence of the 22 historical
+`Test ... with` definitions, all 12 openings marked single-choice, no opening
+left in the all-answers mode, and the last-stage waiting guard.
 
-Result on the `v1.5.0` build: **26/26 scenarios passed and 5/5 source checks
-passed**. Exact outputs are in `Tests/audit_remediation/transcripts/`; the
-machine-readable verdicts are in `Tests/audit_remediation/results.json`.
+Result on the `v1.7.0` build: **26/26 scenarios passed and 8/8 source checks
+passed**. The earlier `v1.5.0` suite also passed 26/26 (then 5 checks); its
+all-answers routes were replaced for v1.7.0. Exact outputs are in
+`Tests/audit_remediation/transcripts/`; the machine-readable verdicts are in
+`Tests/audit_remediation/results.json`.
 
 | Evidence | Scenario ids |
 |---|---|
@@ -99,8 +110,8 @@ machine-readable verdicts are in `Tests/audit_remediation/results.json`.
 | Tune replies and menu closure for ocarina, reed pipe and flute (correct and incorrect) | `mus-all-instruments`, `mus-tune-menu-closes` |
 | Unaddressed, addressed and SPEAK Vault forms; early and wrong-phrase gates; already-open reply | `par-unaddressed-say`, `par-addressed-say`, `par-speak`, `par-early-sealed`, `par-wrong-phrase` |
 | Need-more-time revisit for both characters, re-choosing 3, later fulfilling answer and its ending | `dlg01-mira-revisit`, `dlg01-kael-revisit` |
-| All-options rule retained: partial tier blocks movement; completing all four opens tier 2 | `dlg02-partial-tier-blocks`, `dlg02-all-options-complete-tier` |
-| Negative answer at 0 keeps 0, then later answers can raise it; the full route shows the expected rivalry drains as Mira 7 / Kael 9 | `rel01-mira-negative-at-zero`, `rel01-kael-negative-at-zero`, `mus-all-instruments` |
+| Single-choice tiers: one answer completes the tier and the negative answer is optional (v1.7.0) | `dlg02-one-answer-completes-tier`, `dlg02-negative-choice-not-required` |
+| Negative answer at 0 keeps 0, then later answers can raise it; the v1.7.0 full route shows the expected rivalry drains as Mira 9 / Kael 7 | `rel01-mira-negative-at-zero`, `rel01-kael-negative-at-zero`, `mus-all-instruments` |
 | Four memory gifts unlock their flags | `memory-amulet`, `memory-shard`, `memory-dividers`, `memory-songbook` |
 
 ### Reproduced on the fresh baseline before fixing
@@ -120,20 +131,73 @@ machine-readable verdicts are in `Tests/audit_remediation/results.json`.
 
 ### Historical `Test ... with` definitions
 
-The 22 scripts in Part C were replayed in fresh sessions before and after the
-changes. They were not edited and are not treated as passing assertions: most
-repeat an already-discussed choice or leave a conversation before its ordinary
-tier is complete, so they stop at the all-options rule (DLG-02), which was kept
-deliberately. Those are test-script assumptions, not gameplay regressions.
-`second-cycle-ends` is the one legacy sequence whose observed endpoint changes:
-it now reaches a terminal ending (also asserted by
-`end-second-cycle-ends-legacy-script`). The suite in `Tests/audit_remediation/` is
-the acceptance evidence for the fixes.
+The 22 scripts in Part C were not edited and are not treated as passing
+assertions. They were written around the old repeated-choice dialogue flow;
+enough of them repeat a discussed answer or leave a conversation early. They
+were replayed through v1.5.0, where the all-options rule (DLG-02) was still in
+place. After v1.7.0 their paths differ again, so they must not be used as
+pass/fail verdicts. `second-cycle-ends` remains asserted separately by
+`end-second-cycle-ends-legacy-script`. The suite in `Tests/audit_remediation/`
+is the acceptance evidence for the fixes.
+
+## v1.7.0 — DLG-02 reversed
+
+After the first publication the author reviewed DLG-02 and decided the
+all-answers requirement is wrong because it forces the player to choose a
+negative reply. The replacement rule is the existing single-choice tier
+behaviour, applied to every tier: choose one answer and the tier ends; the
+other answers are optional.
+
+### Implemented
+
+- All 12 rows of `Table of Dialogue Openings` now have `single choice tier` =
+  `true` (10 rows flipped; the two tier-6 rows already had it).
+- The DLG-01 waiting guard now also requires `the talk stage ... is the last
+  stage`. Without that restriction it would match every newly single-choice
+  tier and stop unfulfilled ordinary tiers from advancing.
+- `Dialogue/dialogue_workbook.xlsx` and `Dialogue/dialogue_overview.md` were
+  regenerated from the source with `Tools/dialogue_workbook.py export`.
+- `DIALOGUE_AUTHORING.md`, `DIALOGUE_WORKBOOK.md` and `CHARACTER_SYSTEMS.md`
+  now describe the single-choice rule; the earlier all-answers statements are
+  superseded.
+- No dialogue wording, reply, affection outcome, reveal, fulfilment flag, tier
+  gate or ending was changed.
+
+### Verified
+
+- `dlg02-one-answer-completes-tier`: one answer to Mira at tier 1 immediately
+  shows the tier-2 menu; `mood` is affection 2, progress 1.
+- `dlg02-negative-choice-not-required`: choosing only `4` (Stay silent, −1 → 0)
+  ends tier 1 and shows tier 2; the negative answer was not needed.
+- All older routes were re-authored for one answer per tier and pass again:
+  both romances (fulfilled/unfulfilled), collapse, solo NG+ once, knowledge
+  persistence, DLG-01 revisit, all three instruments, all Vault forms, both
+  memory checks and all four memory gifts.
+- Full single-choice route: all four skills reach level 3, counters are
+  Charted 8 / Read 5 / Translated 4, and the ending is still reachable; the
+  route's final affection is Mira 9 / Kael 7, not the old 7 / 9.
+- The acceptance suite is **26/26 scenarios and 8/8 source checks** on the
+  `v1.7.0` build. Transcripts and `results.json` were replaced by that run.
+
+### Consequences
+
+- A player can select the positive reply and move on without selecting any
+  negative reply. Menu text says “Choose one option to conclude this
+  conversation.” and the old `n/total` / “Already discussed” progress lines no
+  longer appear for current tiers.
+- Each tier grants at most the affection of the single chosen answer. The
+  maximum is still enough for both romances (Mira 2+2+2+3+3, Kael 2+2+2+3+3);
+  the detailed totals and drains differ from all-options play and the old
+  single-choice routes in the v1.5.0 tests no longer apply.
+- Answers not chosen are not revisited: the tier is complete after the first
+  answer. The dormant all-answers code path remains in the source for a row
+  with `single choice tier` = `false`, but no current row uses it.
 
 ## Publication
 
 - The private source repository now has branch `fix/audit-remediation-b6d0dc7`
-  and tags `v1.0.0` through `v1.6.2`. We did not commit to `main`; it advanced
+  and tags `v1.0.0` through `v1.7.0` (the v1.7.0 branch tip and tag were pushed
+  after the DLG-02 change). We did not commit to `main`; it advanced
   independently to `89fa144` (validator) and our branch merged that commit as
   `v1.6.2`.
 - GitHub does not allow a public fork of a private upstream: a fork would
@@ -149,11 +213,12 @@ the acceptance evidence for the fixes.
 - The public snapshot's default branch is `fix/audit-remediation-b6d0dc7`, so the
   published remediation state opens first; its `main` is the same `89fa144` as
   the private upstream's main.
-- Each fixed problem has its own version tag and release (the pair
-  `v1.3.0`/`v1.4.0` are the two DLG decisions with code changes; DLG-02 is a
-  documented no-change decision). Multiple separate GitHub fork networks were
-  not available for this private, personally owned upstream; the versions are
-  the requested per-problem forks of the code.
+- Each fixed problem has its own version tag and release: `v1.3.0` is DLG-01,
+  `v1.4.0` is DLG-03 and `v1.7.0` is the later DLG-02 decision (DLG-02 was a
+  documented no-change decision at v1.5.0 and was reversed after author
+  review). Multiple separate GitHub fork networks were not available for this
+  private, personally owned upstream; the versions are the requested
+  per-problem forks of the code.
 ## Consequences and limits
 
 - Collapse remains a dead end by design: because both characters are hostile,
@@ -171,5 +236,9 @@ the acceptance evidence for the fixes.
 - No save-file format was added or changed and no new state variables were
   introduced. Correctness was checked in Voxam only; the native IDE preview and
   a second interpreter were not exercised.
+- v1.7.0 removes the old all-answers requirement. Choosing one answer per
+  tier is now sufficient, which is what the author asked for after the first
+  publication. The trade-off is that a tier's other answers (including the
+  informative ones) cannot all be explored in the same tier on one playthrough.
 - The separate uncommitted documentation-validator work seen in the source
   snapshot was not part of this remediation and is not included in these tags.

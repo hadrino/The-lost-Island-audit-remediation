@@ -3,6 +3,8 @@
 Status: merged into `main` through pull request #1 on 18 December 2026. The current repository baseline for the documentation refresh is commit `34a115d58c4a73e505b7b64a4367f3768a756fdc`.  
 Scope: numbered dialogue choices for Mira and Kael in *The Lost Island*. The refactor moves existing dialogue text and outcomes only; it does not change the story, characters, affection values, gates, skills, or endings.
 
+> **v1.7.0 (DLG-02 update):** every dialogue tier is a single-choice tier. One selected option finishes the tier and moves on to the next open tier; the remaining answers are optional, so no negative reply has to be chosen. The old all-answers code path is still present for a `false` opening row, but no current row uses it.
+
 For the spreadsheet editor and round-trip workflow, see [DIALOGUE_WORKBOOK.md](DIALOGUE_WORKBOOK.md).
 
 ## In one minute
@@ -35,7 +37,7 @@ Table of Dialogue Choices   (speaker + tier + choice number)
 | `opening speaker` | A person: `Mira` or `Kael`. |
 | `opening tier` | Number of the dialogue tier (currently 1–6). |
 | `opening text` | The paragraph printed before the numbered options. Keep it in double quotes; I7 substitutions such as `[address of Mira]` still work. |
-| `single choice tier` | `true` means one selected option ends the tier (currently tier 6 for both characters). `false` means every available option must be chosen before the tier finishes (currently tiers 1–5). |
+| `single choice tier` | `true` means one selected option ends the tier. **All 12 opening rows are `true` since v1.7.0 (DLG-02).** `false` still implements the older all-answers mode (every available option must be chosen), but no current row uses it. |
 
 ### `Table of Dialogue Choices`
 
@@ -83,7 +85,7 @@ Example only (this row is not in the game):
 Kael	2	4	"Ask about the weather."	"Kael looks at the clouds and smiles."	1	false	false	ordinary	""	true	false
 ```
 
-The menu, progress counter (`n/total`), selection checks and progression all read the table, so no other edit is needed. The option is required to finish the tier unless `single choice tier` is `true` for that tier.
+The menu, selection checks and progression all read the table, so no other edit is needed. Since every tier is `single choice tier`, choosing any one available option ends the tier; the other options are optional. A tier switched back to `single choice tier` = `false` would again require all its available options.
 
 ### Remove an option
 
@@ -91,7 +93,7 @@ Delete its complete row. The menu and all counts recalculate from the remaining 
 
 ### Hide an option until later
 
-Set its `choice available` to `false`, then call `unlock dialogue choice N for P at tier T` from the rule that should reveal it. The option is hidden and excluded from the `n/total` count until unlocked; once unlocked it is treated as a normal available option and must be chosen (in an all-options tier) before that tier finishes. No current row starts hidden. The old unused `extra choice` column and `show extra dialogue choices` phrase were removed.
+Set its `choice available` to `false`, then call `unlock dialogue choice N for P at tier T` from the rule that should reveal it. The option is hidden and excluded from the menu until unlocked; once unlocked it is a normal selectable option (and counts toward completion only if that opening row is set to the dormant all-answers mode). No current row starts hidden. The old unused `extra choice` column and `show extra dialogue choices` phrase were removed.
 
 ### Add or remove a whole tier
 
@@ -114,14 +116,16 @@ This logic is the `special effect` branch of the generic `Carry out picking` rul
 
 ## Engine summary (for reviewers)
 
-- `next dialogue tier for P` returns the earliest tier up to `progress of P` that still has an unchosen available option; otherwise it returns `progress + 1`.
+- `next dialogue tier for P` returns the earliest tier up to `progress of P` that still has an unchosen available option; otherwise it returns `progress + 1`. With every opening marked single-choice, `has unfinished dialogue choices` is always false, so this is simply `progress + 1`.
 - `tier T is open for P` is unchanged: friendly attitude, not past `last stage`, plus the existing per-tier conditions.
 - Selecting an available, unchosen number calls the single `Carry out picking` rule, which reads its row, prints the reply and applies its outcome.
-- `Last carry out picking rule` marks the row `choice chosen`. A single-choice tier finishes immediately; otherwise it finishes when all available options in that tier are chosen. `finish the dialogue step` updates progress, familiarity and the next menu/farewell.
+- `Last carry out picking rule` marks the row `choice chosen`. All current tiers are single-choice, so one valid answer calls `finish the dialogue step`, which updates progress, familiarity and the next menu/farewell. The alternative all-available-complete branch is retained for a hypothetical `false` row but is unused by current content.
 - `reset relationships of P` still clears `choice chosen` for every row of that speaker. Because it is table-driven, new rows reset automatically.
 - The tune menu (`tune-menu-open`) is separate and unchanged. The old 1–4 boundary message for music is preserved; dialogue numbers above 4 are accepted only when the table contains a row with that number.
 
-## Verification performed for the dialogue refactor
+## Verification performed for the dialogue refactor (historical, before v1.7.0)
+
+These notes describe the dialogue-table refactor. Since v1.7.0 the tier-completion rule is single-choice for every tier; the acceptance evidence for that change is in `Tests/audit_remediation/` and [AUDIT_REMEDIATION.md](AUDIT_REMEDIATION.md).
 
 - Before merge, Inform 7 build 6M62 (`ni.exe`) and Inform 6.33N in Glulx mode (`inform6.exe -G`) compiled the refactored source and produced `output.ulx`. These branch-level checks are historical verification of the refactor, not a fresh compile of every later change on current `main`.
 - Baseline and refactored binaries produced identical transcripts (after removing the runner's `Running <file>` banner) for these cases:

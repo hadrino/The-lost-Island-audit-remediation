@@ -1,275 +1,136 @@
 
-
 Voxam Interpreter for Z-Machine and Glulx Stories
 
-
-
-Running v150.ulx: Glulx 3.1.2, checksum verified
-
-
+Running v170.ulx: Glulx 3.1.2, checksum verified
 
  Beach
-
 ------------------------------------------------------------
-
-
-
-
 
 
 
 You wake up on a beach with no memory of how you got here.
 
-
-
 The Lost Island
-
 An Interactive Fiction by Adri
-
-Release 1 / Serial number 261218 / Inform 7 build 6M62 (I6/v6.33 lib 6/12N) S
-
-
+Release 1 / Serial number 261220 / Inform 7 build 6M62 (I6/v6.33 lib 6/12N) S
 
 Beach
-
 You stand on a cold, pebbly beach. A dark cave opens to the north, a path climbs to the east, rocky tidepools lie to the south, and the broken ribs of a shipwreck jut from the sand to the west.
-
-
 
 You can see the man with the instrument here.
 
-
-
 > Tidepools
-
 ------------------------------------------------------------
 
-
-
 Tidepools
-
 Shallow pools glitter between black rocks. A narrow channel winds on to the south.
-
-
 
 A shard of green sea-glass catches the light.
 
-
-
 >Taken.
 
-
-
 > Beach
-
 ------------------------------------------------------------
 
-
-
 Beach
-
 You stand on a cold, pebbly beach. A dark cave opens to the north, a path climbs to the east, rocky tidepools lie to the south, and the broken ribs of a shipwreck jut from the sand to the west.
 
-
-
 You can see the man with the instrument here.
-
-
 
 >Kael takes the sea-glass shard and holds it up to the light. "The sea gives and takes," he says, smiling. "Thank you for this."
 
 
-
-
-
 Kael rolls the green shard between his fingers. His gaze drifts towards the sea. "I used to collect pieces like this with someone," he says. "There was a little girl who always chose the green ones. I can almost hear her laughing." He shakes his head. "Strange. I cannot remember her face."
-
-
 
 >Amulet memory: locked. Sea-glass memory: unlocked. Dividers memory: locked. Songbook memory: locked.
 
-
-
 > Cave
-
 ------------------------------------------------------------
 
-
-
 Cave
-
 The cave smells of damp stone. Strange symbols cover the walls. A narrow passage leads further north.
-
-
 
 You can see the woman here.
 
-
-
 > Shrine
-
 ------------------------------------------------------------
 
-
-
 Shrine
-
 Moss covers a ring of standing stones. A stone tablet leans against the largest one. Paths lead west into a grove and east toward broken walls.
-
-
 
 A silver amulet glints in the moss at the foot of the largest stone.
 
-
-
 A clay ocarina rests on a flat stone.
-
-
 
 You can also see a stone tablet here.
 
-
-
 >You brush off the moss. The symbols spell out a warning: those who stay on the island forget themselves, and those who leave carry its secret.
 
-
-
 > Cave
-
 ------------------------------------------------------------
 
-
-
 Cave
-
 The cave smells of damp stone. Strange symbols cover the walls. A narrow passage leads further north.
-
-
 
 You can see the woman here.
 
-
-
 >With the tablet's warning fresh in your mind, the spirals finally make sense. They wind inward toward the east, where a line of wave marks ends at the cliff. There must be a hidden path down to the sea.
 
-
-
 > Beach
-
 ------------------------------------------------------------
 
-
-
 Beach
-
 You stand on a cold, pebbly beach. A dark cave opens to the north, a path climbs to the east, rocky tidepools lie to the south, and the broken ribs of a shipwreck jut from the sand to the west.
-
-
 
 You can see the man with the instrument here.
 
-
-
 > Cliff
-
 ------------------------------------------------------------
 
-
-
 Cliff
-
 Wind howls at the edge of the cliff. A steep path leads down to a hidden cove. A crumbling lighthouse stands to the north, its iron door shut.
-
-
 
 You can see an iron door here.
 
-
-
 > Cove
-
 ------------------------------------------------------------
-
-
 
 Cove
-
 A small wooden boat rests on the sand, its oars neatly stowed. Whenever you are ready, you could SAIL AWAY.
 
-
-
 >This is it. Once you sail, you will not come back. Leave the island for good?  Beach
-
 ------------------------------------------------------------
 
-
-
 Beach
-
 You stand on a cold, pebbly beach. A dark cave opens to the north, a path climbs to the east, rocky tidepools lie to the south, and the broken ribs of a shipwreck jut from the sand to the west.
 
-
-
 You can see the man with the instrument here.
-
-
-
-
 
 
 
 The boat should have carried you home. Instead, the water folds back on itself, the horizon slips sideways, and the oars turn heavy in your hands. When the dizziness passes, you are lying on cold pebbles, with gulls wheeling overhead and the same grey tide at your feet.
 
-
-
 You remember everything. Every conversation, every gift, every lesson. But when you sit up and look along the beach, the man with the instrument glances at you the way one looks at a stranger, and from the cave comes the faint scratch of charcoal on stone. Neither of them knows your name. You will have to earn it again.
 
-
-
 Beach
-
 You stand on a cold, pebbly beach. A dark cave opens to the north, a path climbs to the east, rocky tidepools lie to the south, and the broken ribs of a shipwreck jut from the sand to the west.
-
-
 
 You can see the man with the instrument here.
 
-
-
 >Amulet memory: locked. Sea-glass memory: unlocked. Dividers memory: locked. Songbook memory: locked.
 
-
-
 >Mira: affection 0, friendly, progress 0, romanced: no.
-
 Kael: affection 0, friendly, progress 0, romanced: no.
-
 Tablet yes, logbook no, cove yes, compass no, page no, collapse no.
-
-
 
 >The man plucks a string on his instrument. "So, stranger. What brings you to my beach?"
 
-
-
 1. Admit you remember nothing.
-
 2. Praise his music.
-
 3. Who are you?
-
 4. Ask him to leave you alone.
 
 
-
-
-
-0/4 - Tier progress.
-
-
-
-Already discussed: none.
-
-
+Choose one option to conclude this conversation.
 
 >

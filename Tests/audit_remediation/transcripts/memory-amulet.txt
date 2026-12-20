@@ -1,125 +1,63 @@
 
-
 Voxam Interpreter for Z-Machine and Glulx Stories
 
-
-
-Running v150.ulx: Glulx 3.1.2, checksum verified
-
-
+Running v170.ulx: Glulx 3.1.2, checksum verified
 
  Beach
-
 ------------------------------------------------------------
-
-
-
-
 
 
 
 You wake up on a beach with no memory of how you got here.
 
-
-
 The Lost Island
-
 An Interactive Fiction by Adri
-
-Release 1 / Serial number 261218 / Inform 7 build 6M62 (I6/v6.33 lib 6/12N) S
-
-
+Release 1 / Serial number 261220 / Inform 7 build 6M62 (I6/v6.33 lib 6/12N) S
 
 Beach
-
 You stand on a cold, pebbly beach. A dark cave opens to the north, a path climbs to the east, rocky tidepools lie to the south, and the broken ribs of a shipwreck jut from the sand to the west.
-
-
 
 You can see the man with the instrument here.
 
-
-
 > Cave
-
 ------------------------------------------------------------
 
-
-
 Cave
-
 The cave smells of damp stone. Strange symbols cover the walls. A narrow passage leads further north.
-
-
 
 You can see the woman here.
 
-
-
 > Shrine
-
 ------------------------------------------------------------
 
-
-
 Shrine
-
 Moss covers a ring of standing stones. A stone tablet leans against the largest one. Paths lead west into a grove and east toward broken walls.
-
-
 
 A silver amulet glints in the moss at the foot of the largest stone.
 
-
-
 A clay ocarina rests on a flat stone.
-
-
 
 You can also see a stone tablet here.
 
-
-
 >Taken.
 
-
-
 > Cave
-
 ------------------------------------------------------------
 
-
-
 Cave
-
 The cave smells of damp stone. Strange symbols cover the walls. A narrow passage leads further north.
 
-
-
 You can see the woman here.
-
-
 
 >Mira takes the silver amulet, turning it over in careful hands. "I have not seen one of these in years," she says softly. "Thank you."
 
 
-
-
-
 Mira turns the silver amulet over in her fingers. For a moment, her expression changes. "Someone once fastened something like this around my neck," she says quietly. "I remember the warmth of their hands. Not the face, though. That part is gone."
-
-
 
 >Amulet memory: unlocked. Sea-glass memory: locked. Dividers memory: locked. Songbook memory: locked.
 
-
-
 >Mira: affection 2, friendly, progress 0, romanced: no.
-
 Kael: affection 0, friendly, progress 0, romanced: no.
-
 Tablet no, logbook no, cove no, compass no, page no, collapse no.
-
-
 
 >
