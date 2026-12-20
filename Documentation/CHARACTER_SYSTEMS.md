@@ -91,7 +91,7 @@ One row per speaker and tier. Its columns are:
 - `opening text`
 - `single choice tier`
 
-The last column controls whether one selected option completes the tier immediately. Since v1.7.0 (DLG-02) all 12 opening rows are `true`: one valid option completes any tier and the remaining answers are optional. The source still contains the older all-answers path for a `false` row, but no row uses it.
+The last column controls whether one selected option completes the tier immediately. In the current content, tiers 1–5 require all their required available answers and tier 6 is single-choice for each character. Since v1.8.0 an answer whose `affection change` is negative is optional and is not required for completion.
 
 ### `Table of Dialogue Choices`
 
@@ -124,9 +124,10 @@ The current special effect is `compass-gift` on Kael's tier 4, choice 1:
 - `choice available` determines whether an option is displayed and counted toward tier completion.
 - `choice chosen` records whether the player has selected that option.
 - The source includes `unlock dialogue choice N for P at tier T`, which can make a previously unavailable row available.
-- Every current tier is single-choice: it finishes after one valid option is selected and immediately offers the next open tier or its farewell.
-- The all-answers completion path remains implemented only for a row marked `single choice tier` = `false`; no opening row uses it.
-- Progression checks the next tier (`progress + 1`) and its gate conditions before showing the next menu.
+- For a tier marked `single choice tier` = `false` (tiers 1–5), the tier finishes when every required available answer is chosen. Optional (negative-affection) answers do not block completion.
+- A single-choice tier (tier 6) finishes after one valid option is selected.
+- Every dialogue menu offers `0. Leave the conversation.`. Leaving clears the talk stage but keeps chosen answers and progress; a later `TALK TO` resumes the same tier (and its gate still has to be open).
+- Progression checks the next tier and its gate conditions before showing the next menu.
 
 The availability mechanism supports hiding and later unlocking individual options. It does not by itself constitute a fully implemented branching dialogue graph.
 

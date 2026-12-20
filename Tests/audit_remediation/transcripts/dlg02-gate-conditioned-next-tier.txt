@@ -1,0 +1,161 @@
+
+Voxam Interpreter for Z-Machine and Glulx Stories
+
+Running v180.ulx: Glulx 3.1.2, checksum verified
+
+ Beach
+------------------------------------------------------------
+
+
+
+You wake up on a beach with no memory of how you got here.
+
+The Lost Island
+An Interactive Fiction by Adri
+Release 1 / Serial number 261220 / Inform 7 build 6M62 (I6/v6.33 lib 6/12N) S
+
+Beach
+You stand on a cold, pebbly beach. A dark cave opens to the north, a path climbs to the east, rocky tidepools lie to the south, and the broken ribs of a shipwreck jut from the sand to the west.
+
+You can see the man with the instrument here.
+
+> Cave
+------------------------------------------------------------
+
+Cave
+The cave smells of damp stone. Strange symbols cover the walls. A narrow passage leads further north.
+
+You can see the woman here.
+
+>Mira looks up. "You're finally awake, stranger."
+
+1. Ask about the island.
+2. Compliment her work.
+3. Who are you?
+4. Stay silent. (optional)
+0. Leave the conversation.
+
+
+0/3 - Tier progress.
+
+Already discussed: none.
+
+>"This island is cursed," she says quietly. "Everyone who stays forgets who they were."
+
+
+
+Mira looks up. "You're finally awake, stranger."
+
+1. Ask about the island.
+2. Compliment her work.
+3. Who are you?
+4. Stay silent. (optional)
+0. Leave the conversation.
+
+
+1/3 - Tier progress.
+
+Already discussed: 1
+>She smiles, caught off guard. "Nobody ever notices."
+
+
+
+Mira looks up. "You're finally awake, stranger."
+
+1. Ask about the island.
+2. Compliment her work.
+3. Who are you?
+4. Stay silent. (optional)
+0. Leave the conversation.
+
+
+2/3 - Tier progress.
+
+Already discussed: 1, 2
+>"Mira," she replies. "At least, that's what people call me. I cannot remember whether it was ever longer than that."
+
+
+
+Mira turns back to the wall and traces a symbol with one finger. "Strange. I have not talked to anyone in a long while."
+
+1. Offer to help her decipher the wall.
+2. Ask about her past.
+3. Tease her about the curse. (optional)
+0. Leave the conversation.
+
+
+0/2 - Tier progress.
+
+Already discussed: none.
+
+>"Really?" She hands you a piece of charcoal. "Start with the left column."
+
+
+
+Mira turns back to the wall and traces a symbol with one finger. "Strange. I have not talked to anyone in a long while."
+
+1. Offer to help her decipher the wall.
+2. Ask about her past.
+3. Tease her about the curse. (optional)
+0. Leave the conversation.
+
+
+1/2 - Tier progress.
+
+Already discussed: 1
+>"I was a cartographer," she says. "I think. It is hard to remember."
+
+
+
+From now on, the woman calls you wanderer.
+
+Mira turns back to the wall, tracing the symbols once more. The silence between you is comfortable.
+ "I wonder what is written on that tablet in the shrine," she murmurs.
+
+>Mira: affection 6, friendly, progress 2, romanced: no.
+Kael: affection 0, friendly, progress 0, romanced: no.
+Tablet no, logbook no, cove no, compass no, page no, collapse no.
+
+> Shrine
+------------------------------------------------------------
+
+Shrine
+Moss covers a ring of standing stones. A stone tablet leans against the largest one. Paths lead west into a grove and east toward broken walls.
+
+A silver amulet glints in the moss at the foot of the largest stone.
+
+A clay ocarina rests on a flat stone.
+
+You can also see a stone tablet here.
+
+>You brush off the moss. The symbols spell out a warning: those who stay on the island forget themselves, and those who leave carry its secret.
+
+> Cave
+------------------------------------------------------------
+
+Cave
+The cave smells of damp stone. Strange symbols cover the walls. A narrow passage leads further north.
+
+You can see the woman here.
+
+>Mira looks up from the wall as you approach. "You have been to the shrine, wanderer. What did the tablet say?"
+
+1. Tell her the whole warning.
+2. Say it was only moss and cracks. (optional)
+3. Suggest she read it herself.
+0. Leave the conversation.
+
+
+0/2 - Tier progress.
+
+Already discussed: none.
+
+>
+
+You leave the conversation for now. You can return to it with TALK TO the woman.
+
+>Mira: affection 6, friendly, progress 2, romanced: no.
+Kael: affection 0, friendly, progress 0, romanced: no.
+Tablet yes, logbook no, cove no, compass no, page no, collapse no.
+
+>

@@ -202,25 +202,26 @@ Section 3A - Dialogue data, choices and tracking
 
 A dialogue outcome is a kind of value. The dialogue outcomes are ordinary and compass-gift.
 
-[ DLG-02 v1.7.0: every opening row below is single-choice. One selected answer
-  ends the tier and moves on to the next open tier; the other answers are
-  optional, so a negative reply never has to be chosen. The older all-answers
-  path stays implemented for a row with single choice tier = false, but no
-  current row uses it. ]
+[ DLG-02 v1.8.0: tiers 1-5 are all-answers tiers again and tier 6 stays
+  single-choice. Inside a tier, an answer whose affection change is negative
+  is optional; every other available answer is still required. Once all
+  required answers are chosen the tier finishes even if no optional answer was
+  taken. Any dialogue menu also offers option 0, which leaves the conversation
+  without losing chosen answers or progress. ]
 
 Table of Dialogue Openings
 opening speaker (a person)	opening tier (a number)	opening text (text)	single choice tier (a truth state)
-Mira	1	"Mira looks up. 'You're finally awake, [address of Mira].'"	true
-Mira	2	"Mira turns back to the wall and traces a symbol with one finger. 'Strange. I have not talked to anyone in a long while.'"	true
-Mira	3	"Mira looks up from the wall as you approach. 'You have been to the shrine, [address of Mira]. What did the tablet say?'"	true
-Mira	4	"Mira kneels and spreads a scrap of sailcloth across the floor. 'You found something in the lighthouse,' she says, studying you. 'I have been copying these symbols for weeks. Tell me about it.'"	true
-Mira	5	"Mira keeps her eyes on the sailcloth. 'You have been spending time with the musician on the beach.'"	true
+Mira	1	"Mira looks up. 'You're finally awake, [address of Mira].'"	false
+Mira	2	"Mira turns back to the wall and traces a symbol with one finger. 'Strange. I have not talked to anyone in a long while.'"	false
+Mira	3	"Mira looks up from the wall as you approach. 'You have been to the shrine, [address of Mira]. What did the tablet say?'"	false
+Mira	4	"Mira kneels and spreads a scrap of sailcloth across the floor. 'You found something in the lighthouse,' she says, studying you. 'I have been copying these symbols for weeks. Tell me about it.'"	false
+Mira	5	"Mira keeps her eyes on the sailcloth. 'You have been spending time with the musician on the beach.'"	false
 Mira	6	"Mira takes your hands in front of the wall. 'I remembered something this morning,' she says, breathless. 'My name. It is Mirabel.'"	true
-Kael	1	"The man plucks a string on his instrument. 'So, stranger. What brings you to my beach?'"	true
-Kael	2	"The man sits on a rock, tuning his instrument. 'You look like someone with questions.'"	true
-Kael	3	"Kael looks out at the sea. 'Sooner or later everyone wants off this island. Have you thought about leaving?'"	true
-Kael	4	"Kael stops playing. 'You have been to the tide channel,' he says slowly. 'Did you find a compass there? My father's?'"	true
-Kael	5	"Kael watches the cave entrance. 'You have been to see the woman in the cave,' he says, lightly. Too lightly."	true
+Kael	1	"The man plucks a string on his instrument. 'So, stranger. What brings you to my beach?'"	false
+Kael	2	"The man sits on a rock, tuning his instrument. 'You look like someone with questions.'"	false
+Kael	3	"Kael looks out at the sea. 'Sooner or later everyone wants off this island. Have you thought about leaving?'"	false
+Kael	4	"Kael stops playing. 'You have been to the tide channel,' he says slowly. 'Did you find a compass there? My father's?'"	false
+Kael	5	"Kael watches the cave entrance. 'You have been to see the woman in the cave,' he says, lightly. Too lightly."	false
 Kael	6	"Kael sits with you on the sand at dusk, his instrument across his knees. 'My father wrote me a song before he left,' he says. 'I never learned the ending. I want you to hear what I remember.'"	true
 
 Table of Dialogue Choices
@@ -277,26 +278,26 @@ To mark dialogue choice (N - a number) as chosen for (P - a person) at tier (T -
 			now choice chosen entry is true.
 
 
-To decide what number is the number of available dialogue choices for (P - a person) at tier (T - a number):
+To decide what number is the number of required dialogue choices for (P - a person) at tier (T - a number):
 	let total be 0;
 	repeat through the Table of Dialogue Choices:
-		if dialogue person entry is P and tier number entry is T and choice available entry is true:
+		if dialogue person entry is P and tier number entry is T and choice available entry is true and affection change entry is at least 0:
 			increase total by 1;
 	decide on total.
 
 
-To decide what number is the number of chosen dialogue choices for (P - a person) at tier (T - a number):
+To decide what number is the number of chosen required dialogue choices for (P - a person) at tier (T - a number):
 	let total be 0;
 	repeat through the Table of Dialogue Choices:
-		if dialogue person entry is P and tier number entry is T and choice available entry is true and choice chosen entry is true:
+		if dialogue person entry is P and tier number entry is T and choice available entry is true and choice chosen entry is true and affection change entry is at least 0:
 			increase total by 1;
 	decide on total.
 
 
-To decide whether all available dialogue choices are complete for (P - a person) at tier (T - a number):
-	let available count be the number of available dialogue choices for P at tier T;
-	let chosen count be the number of chosen dialogue choices for P at tier T;
-	if available count is greater than 0 and chosen count is available count:
+To decide whether all required dialogue choices are complete for (P - a person) at tier (T - a number):
+	let required count be the number of required dialogue choices for P at tier T;
+	let chosen count be the number of chosen required dialogue choices for P at tier T;
+	if required count is greater than 0 and chosen count is required count:
 		decide yes;
 	decide no.
 
@@ -304,10 +305,9 @@ To decide whether (P - a person) has unfinished dialogue choices at tier (T - a 
 	if tier T is a single-choice tier for P:
 		decide no;
 	repeat through the Table of Dialogue Choices:
-		if dialogue person entry is P and tier number entry is T and choice available entry is true and choice chosen entry is false:
+		if dialogue person entry is P and tier number entry is T and choice available entry is true and choice chosen entry is false and affection change entry is at least 0:
 			decide yes;
 	decide no.
-
 
 To decide what number is the next dialogue tier for (P - a person):
 	let earlier tier be 0;
@@ -346,7 +346,7 @@ Check chatting when the noun is yourself:
 	say "You mutter something to yourself. It does not help." instead.
 
 Check chatting when the talk stage of the talk partner is not 0:
-	say "[The talk partner] is waiting for your answer. Type the number of your choice." instead.
+	say "[The talk partner] is waiting for your answer. Type the number of your choice, or 0 to leave the conversation." instead.
 
 [ A talk starts at the next unfinished tier if it is open. ]
 Carry out chatting:
@@ -364,12 +364,16 @@ Report chatting:
 		show the idle line for the noun.
 
 Before going when the talk stage of the talk partner is not 0:
-	say "You can't just walk away mid-conversation. Type the number of your choice." instead.
+	say "You can't just walk away mid-conversation. Type the number of your choice, or 0 to leave it for now." instead.
 
 Check picking when the talk stage of the talk partner is 0 and tune-menu-open is false:
 	say "There is nothing to choose right now." instead.
 
-Check picking when the number understood is less than 1:
+Check picking when the number understood is less than 0:
+	say "Choose a valid dialogue option." instead.
+
+[ 0 is the leave-the-conversation option in a dialogue menu, never a tune. ]
+Check picking when the number understood is 0 and tune-menu-open is true:
 	say "Choose a valid dialogue option." instead.
 
 [ Dialogue has no fixed four-option limit: every positive number is checked
@@ -415,7 +419,7 @@ To finish the dialogue step:
 	valid tune number was swallowed. Restricting the whole check to dialogue
 	lets tune picks reach their carry out rule, print feedback and reset the
 	menu flag in the last carry out picking rule. ]
-Check picking when tune-menu-open is false:
+Check picking when tune-menu-open is false and the number understood is greater than 0:
 	if the talk stage of the talk partner is 0:
 		say "You are not currently in a conversation." instead;
 	let current person be the talk partner;
@@ -456,6 +460,9 @@ Carry out picking when the talk stage of the talk partner is not 0 and tune-menu
 Last carry out picking rule:
 	if tune-menu-open is true:
 		now tune-menu-open is false;
+	otherwise if the number understood is 0:
+		now the talk stage of the talk partner is 0;
+		say "[paragraph break]You leave the conversation for now. You can return to it with TALK TO [the talk partner].";
 	otherwise if triangle-collapse is true:
 		say "[paragraph break]";
 		show the cold shoulder for the talk partner;
@@ -465,7 +472,7 @@ Last carry out picking rule:
 		mark dialogue choice number understood as chosen for P at tier T;
 		if tier T is a single-choice tier for P:
 			finish the dialogue step;
-		otherwise if all available dialogue choices are complete for P at tier T:
+		otherwise if all required dialogue choices are complete for P at tier T:
 			finish the dialogue step;
 		otherwise:
 			say "[paragraph break]";
@@ -666,16 +673,19 @@ To show the menu for (P - a person):
 			otherwise:
 				now option list started is true;
 			say "[choice number entry]. [choice text entry]";
+			if affection change entry is less than 0:
+				say " (optional)";
 	if option list started is true:
 		say "[line break]";
+	say "0. Leave the conversation.";
 	show dialogue progress for P at tier T.
 
 To show dialogue progress for (P - a person) at tier (T - a number):
 	if tier T is a single-choice tier for P:
 		say "[paragraph break]Choose one option to conclude this conversation.";
 	otherwise:
-		let total be the number of available dialogue choices for P at tier T;
-		let completed be the number of chosen dialogue choices for P at tier T;
+		let total be the number of required dialogue choices for P at tier T;
+		let completed be the number of chosen required dialogue choices for P at tier T;
 		say "[paragraph break][completed]/[total] - Tier progress.";
 		let discussion-list-started be false;
 		repeat through the Table of Dialogue Choices:

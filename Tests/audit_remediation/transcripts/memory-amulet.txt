@@ -1,7 +1,7 @@
 
 Voxam Interpreter for Z-Machine and Glulx Stories
 
-Running v170.ulx: Glulx 3.1.2, checksum verified
+Running v180.ulx: Glulx 3.1.2, checksum verified
 
  Beach
 ------------------------------------------------------------

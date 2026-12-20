@@ -5,12 +5,14 @@ findings in [TECHNICAL_AUDIT_B6D0DC7.md](TECHNICAL_AUDIT_B6D0DC7.md) and
 [ISSUE_WORK_PROMPTS.md](ISSUE_WORK_PROMPTS.md). It was produced on a separate
 branch of a separate working copy; `main` was not changed.
 
-> **v1.7.0 update — DLG-02 reversed.** After the first publication the author
-> decided that requiring every answer in an ordinary tier is wrong because it
-> forces negative replies. Since v1.7.0 all 12 dialogue openings are
-> single-choice: one chosen answer ends the tier and the other answers are
-> optional. Statements about DLG-02 in the v1.0.0–v1.6.3 part of this report
-> are kept as history and superseded by the v1.7.0 section below.
+> **v1.8.0 update — DLG-02 final design.** After the first publication the author
+> clarified that only some answers should be optional. v1.7.0 wrongly made
+> every tier single-choice and is withdrawn. v1.8.0 makes negative-affection
+> answers optional, keeps the other available answers required until they are
+> analysed, adds `0. Leave the conversation.` to every dialogue menu (the tier
+> can be resumed later), and advances to the next tier once all required answers
+> are chosen and its gate is open even if optional answers were skipped. The
+> v1.7.0 section below is kept as superseded history.
 
 ## Baseline and working copy
 
@@ -50,7 +52,7 @@ decision. No dialogue text, option, outcome or gate was edited.
 | MUS-01 | A valid tune number must produce the bird reply and close the tune menu. No dialogue change. |
 | PAR-01 | Accept both `SAY SAEL RUUN VAREN` and `SAY SAEL RUUN VAREN TO STONE DOOR` (and `SPEAK`), after the same prerequisites. |
 | DLG-01 | Choosing “need a little more time” does not consume tier 6: the farewell is shown, the tier remains one step away, and a later `TALK TO` reopens it. Choice 1 or 2 then fulfils the speaker and finishes the tier normally. Choice 3 stays marked as discussed. |
-| DLG-02 | v1.5.0 kept the historical all-answers rule. **Superseded by v1.7.0:** after author review every tier is single-choice, so one answer ends the tier and negative answers are optional. |
+| DLG-02 | v1.5.0 kept all-answers. v1.7.0 (withdrawn) made every tier single-choice. **v1.8.0:** available answers with a negative affection change are optional, all other available answers stay required; every dialogue menu offers 0 to leave and return; a tier completes after all required answers even if optional answers were not chosen. |
 | DLG-03 | Triangle collapse ends an active conversation immediately: both talk stages clear, the tune menu closes, the collapsing reply is followed by the hostile goodbye, and numbers are no longer accepted. |
 | REL-01 | Affection is clamped to 0–10. All negative changes go through one lower-bound phrase; raises keep their existing cap at 10. |
 
@@ -68,7 +70,8 @@ decision. No dialogue text, option, outcome or gate was edited.
 | `v1.6.1` | publication record | this commit | Records the branch/tag push and the public fork snapshot (`fork: false`) after the tests passed. No game change. |
 | `v1.6.2` | integration/documentation | this commit | Merges the concurrent `origin/main` validator commit `89fa144` into the branch; `story.ni` is byte-identical to `v1.5.0`, validator exits 0, and the publication record above is corrected. No gameplay change. |
 | `v1.6.3` | discoverability | this commit | Adds the top-level README pointer to this report and sets the public snapshot's default branch to the remediation branch. No gameplay change. |
-| `v1.7.0` | DLG-02 | this commit | All 12 `Table of Dialogue Openings` rows now have `single choice tier` set to `true` (10 flipped; tier 6 already had it). The DLG-01 waiting guard is limited to the last stage, because it would otherwise match every newly single-choice tier. Workbook and overview regenerated; docs updated. No text, reply, outcome or gate changed. |
+| `v1.7.0` | DLG-02 (withdrawn) | this commit | Made all 12 `Table of Dialogue Openings` rows single-choice. Superseded by v1.8.0 after the author clarified the intended scope. |
+| `v1.8.0` | DLG-02, final design | this commit | Restores all-answers tiers 1–5 and tier-6 single-choice. Negative-affection answers are optional (excluded from required counts, still selectable, marked `(optional)`); all other available answers stay required. Adds `0. Leave the conversation.` to every dialogue menu; leaving keeps chosen answers and progress, and `TALK TO` resumes the same tier. Workbook and overview regenerated; documentation updated. |
 
 Each version is an annotated Git tag on the working branch. Every version's
 commit message also contains its version string. Up to `v1.6.1` the branch
@@ -87,19 +90,21 @@ is a merge of `origin/main` (`89fa144`) and only adds its validator files.
 ### Acceptance suite
 
 [Tests/audit_remediation/README.md](../Tests/audit_remediation/README.md) explains
-how to rebuild the Glulx story and rerun the suite. The suite runs 26 scenarios in
+how to rebuild the Glulx story and rerun the suite. The suite runs 29 scenarios in
 fresh Voxam processes and checks expected text, forbidden text and exact counts
-after whitespace normalisation. Eight static source checks cover the single
-conclusion phrase, the single lower-bound phrase, the removed unguarded
-decrement, the cleared command synonyms, the presence of the 22 historical
-`Test ... with` definitions, all 12 openings marked single-choice, no opening
-left in the all-answers mode, and the last-stage waiting guard.
+after whitespace normalisation. Eleven static source checks cover the five
+earlier checks (conclusion phrase, lower-bound phrase, removed unguarded
+decrement, cleared command synonyms, 22 legacy test definitions), that only the
+two tier-6 openings are single-choice, that tiers 1–5 are not single-choice
+rows, that the required-answer counts exclude negative-affection answers, the
+`(optional)` menu label, the `0. Leave the conversation.` line and the dedicated
+leave branch.
 
-Result on the `v1.7.0` build: **26/26 scenarios passed and 8/8 source checks
-passed**. The earlier `v1.5.0` suite also passed 26/26 (then 5 checks); its
-all-answers routes were replaced for v1.7.0. Exact outputs are in
-`Tests/audit_remediation/transcripts/`; the machine-readable verdicts are in
-`Tests/audit_remediation/results.json`.
+Result on the `v1.8.0` build: **29/29 scenarios passed and 11/11 source checks
+passed**. The withdrawn v1.7.0 suite passed 26/26 (8 checks) but tested the
+wrong rule; its single-choice routes were re-authored for v1.8.0. Exact outputs
+are in `Tests/audit_remediation/transcripts/`; the machine-readable verdicts
+are in `Tests/audit_remediation/results.json`.
 
 | Evidence | Scenario ids |
 |---|---|
@@ -110,8 +115,10 @@ all-answers routes were replaced for v1.7.0. Exact outputs are in
 | Tune replies and menu closure for ocarina, reed pipe and flute (correct and incorrect) | `mus-all-instruments`, `mus-tune-menu-closes` |
 | Unaddressed, addressed and SPEAK Vault forms; early and wrong-phrase gates; already-open reply | `par-unaddressed-say`, `par-addressed-say`, `par-speak`, `par-early-sealed`, `par-wrong-phrase` |
 | Need-more-time revisit for both characters, re-choosing 3, later fulfilling answer and its ending | `dlg01-mira-revisit`, `dlg01-kael-revisit` |
-| Single-choice tiers: one answer completes the tier and the negative answer is optional (v1.7.0) | `dlg02-one-answer-completes-tier`, `dlg02-negative-choice-not-required` |
-| Negative answer at 0 keeps 0, then later answers can raise it; the v1.7.0 full route shows the expected rivalry drains as Mira 9 / Kael 7 | `rel01-mira-negative-at-zero`, `rel01-kael-negative-at-zero`, `mus-all-instruments` |
+| Negative answers are optional and can be skipped; all required answers still complete the tier; an optional negative answer stays selectable | `dlg02-negative-answer-optional`, `dlg02-negative-still-selectable` |
+| Every dialogue menu offers 0; leave and resume the same tier with its chosen answers; leaving before any answer works | `dlg02-leave-and-return`, `dlg02-leave-without-answer` |
+| Required-only completion respects the extra gate; tablet unlock reopens tier 3 | `dlg02-gate-conditioned-next-tier` |
+| Negative answer at 0 keeps 0, then later answers can raise it; the v1.8.0 full route (no negative answers chosen) reaches the expected state Mira 6 / Kael 9 | `rel01-mira-negative-at-zero`, `rel01-kael-negative-at-zero`, `mus-all-instruments` |
 | Four memory gifts unlock their flags | `memory-amulet`, `memory-shard`, `memory-dividers`, `memory-songbook` |
 
 ### Reproduced on the fresh baseline before fixing
@@ -140,7 +147,9 @@ pass/fail verdicts. `second-cycle-ends` remains asserted separately by
 `end-second-cycle-ends-legacy-script`. The suite in `Tests/audit_remediation/`
 is the acceptance evidence for the fixes.
 
-## v1.7.0 — DLG-02 reversed
+## v1.7.0 — DLG-02 single-choice experiment (withdrawn)
+
+This section records a withdrawn interpretation. v1.7.0 was replaced by v1.8.0.
 
 After the first publication the author reviewed DLG-02 and decided the
 all-answers requirement is wrong because it forces the player to choose a
@@ -193,11 +202,91 @@ other answers are optional.
   answer. The dormant all-answers code path remains in the source for a row
   with `single choice tier` = `false`, but no current row uses it.
 
+## v1.8.0 — DLG-02 final design: optional negatives and leaving dialogue
+
+After the revocation above the author clarified the rule: initially **only
+negative-affection answers are optional**; all other available answers remain
+required and will be classified later (critical versus skippable). Every
+dialogue gets an option to leave and come back. When all required answers are
+chosen and the extra gate is open, the game advances even if optional answers
+were skipped. Chapters for the story are a planned later addition and were not
+implemented in this version.
+
+### Implemented
+
+- Tiers 1–5 are all-answers tiers again and tier 6 remains single-choice.
+- A required answer is an available answer whose `affection change` is not
+  negative. An available answer with a negative change is optional: it stays
+  selectable, still lowers affection (floored at 0), is labelled `(optional)`
+  in the menu and is excluded from the required counts. It never keeps a tier
+  unfinished; choosing it after or before required answers just records it.
+- `has unfinished dialogue choices`, `all required dialogue choices are
+  complete`, the progress count and `next dialogue tier` all use the required
+  subset. After all required answers are chosen the tier finishes and the next
+  open tier is offered. If its gate is still closed, the normal farewell and
+  hint are shown; after satisfying the condition, `TALK TO` opens it.
+- Every dialogue menu ends with `0. Leave the conversation.`. `0` is accepted
+  only in a dialogue (never by the tune menu). Leaving clears the talk stage,
+  prints that `TALK TO` can resume it and keeps `choice chosen` and `progress`.
+  A later `TALK TO` reopens the same tier with its required progress and
+  already discussed answers intact.
+- The DLG-01 waiting guard still applies only to the last stage; with tiers
+  1–5 back on the all-answers path this remains necessary only for tier 6.
+- Dialogue workbook and overview were regenerated; DIALOGUE_AUTHORING.md,
+  DIALOGUE_WORKBOOK.md and CHARACTER_SYSTEMS.md were updated. No wording,
+  reply, affection outcome, gate or ending was changed.
+
+### Verified
+
+- `dlg02-negative-answer-optional`: choosing only 1, 2 and 3 at Mira tier 1
+  (not negative 4) completes the tier and shows tier 2; `mood` gives affection
+  3, progress 1. The menu shows `4. Stay silent. (optional)`, `0. Leave the
+  conversation.` and `0/2 - Tier progress.` for tier 2.
+- `dlg02-negative-still-selectable`: choosing 4 first at affection 0 clamps to
+  0 and leaves progress 0; then 1, 2, 3 complete the tier at affection 3,
+  progress 1. The menu lists `Already discussed: 4`.
+- `dlg02-leave-and-return`: choose 1, type 0, read the leave message, walk
+  south, return and `TALK TO`; the same tier shows 1/3 and `Already discussed:
+  1`. Choosing 2 and 3 completes it at affection 3, progress 1.
+- `dlg02-leave-without-answer`: 0 immediately leaves; `TALK TO` shows the
+  untouched tier again.
+- `dlg02-gate-conditioned-next-tier`: after required answers for tier 2 (1, 2,
+  not optional 3) the tablet gate still keeps tier 3 closed; after examining
+  the tablet, `TALK TO` shows the tier-3 menu with 0/2 required answers.
+- A full route without choosing any negative answer reaches all four skills
+  level 3, all three instruments, Vault and NG+; the state is Mira 6 / Kael 9,
+  collapse remains false. Both endings, both romances, collapse, DLG-01,
+  music, Vault forms, memory flags and NG+ are re-tested in 29 scenarios.
+- The acceptance suite is **29/29 scenarios and 11/11 source checks** on the
+  `v1.8.0` build; transcripts and `results.json` were replaced by that run.
+
+### Consequences and open analysis
+
+- Skipping every optional negative answer raises total affection a lot: in the
+  old all-options full route removing all negatives produced triangle collapse
+  before the later skills could be taught. The v1.8.0 full test route therefore
+  stops at Mira tier 2 and Kael tier 4 (leaves the next menu with 0) instead of
+  completing every tier; optional answers can still be selected when wanted.
+- Only negative-affection answers are optional in this version. All remaining
+  non-negative answers (including purely informational ones) stay required.
+  Identifying which of those are critical and which may be skipped is still a
+  pending analysis; an authority column or explicit optional flag is not yet
+  introduced.
+- Preliminary screening for that later analysis (no behaviour change): the
+  current rows with structural flags are cove reveals Mira 4.1, Mira 4.2 and
+  Kael 3.1; fulfilment Mira 6.1/6.2 and Kael 6.1/6.2; and the Kael 4.1
+  compass-gift. Those are the first candidates for “critical”. Every other
+  currently required answer only changes reply text or affection, so making any
+  of them optional must also re-check the threshold sums: affection 4 for
+  familiarity, 6 for lessons, 8 for confession, 10 for collapse, and the two
+  rivalry drain levels. That per-tier classification is still to be decided.
+- Story chapters are a future plan only; this version adds no chapters.
+
 ## Publication
 
 - The private source repository now has branch `fix/audit-remediation-b6d0dc7`
-  and tags `v1.0.0` through `v1.7.0` (the v1.7.0 branch tip and tag were pushed
-  after the DLG-02 change). We did not commit to `main`; it advanced
+  and tags `v1.0.0` through `v1.8.0` (the v1.8.0 branch tip and tag were pushed
+  after the final DLG-02 change). We did not commit to `main`; it advanced
   independently to `89fa144` (validator) and our branch merged that commit as
   `v1.6.2`.
 - GitHub does not allow a public fork of a private upstream: a fork would
@@ -214,9 +303,10 @@ other answers are optional.
   published remediation state opens first; its `main` is the same `89fa144` as
   the private upstream's main.
 - Each fixed problem has its own version tag and release: `v1.3.0` is DLG-01,
-  `v1.4.0` is DLG-03 and `v1.7.0` is the later DLG-02 decision (DLG-02 was a
-  documented no-change decision at v1.5.0 and was reversed after author
-  review). Multiple separate GitHub fork networks were not available for this
+  `v1.4.0` is DLG-03, `v1.7.0` was the withdrawn DLG-02 experiment and `v1.8.0`
+  is the final DLG-02 design (DLG-02 was a documented no-change decision at
+  v1.5.0 and was revised after author review). Multiple separate GitHub fork
+  networks were not available for this
   private, personally owned upstream; the versions are the requested
   per-problem forks of the code.
 ## Consequences and limits
@@ -236,9 +326,8 @@ other answers are optional.
 - No save-file format was added or changed and no new state variables were
   introduced. Correctness was checked in Voxam only; the native IDE preview and
   a second interpreter were not exercised.
-- v1.7.0 removes the old all-answers requirement. Choosing one answer per
-  tier is now sufficient, which is what the author asked for after the first
-  publication. The trade-off is that a tier's other answers (including the
-  informative ones) cannot all be explored in the same tier on one playthrough.
+- v1.8.0 replaces the withdrawn v1.7.0 rule: required non-negative answers must
+  still all be chosen, while negative-affection answers are optional. The 0
+  leave option allows pausing a tier; its chosen answers and progress survive.
 - The separate uncommitted documentation-validator work seen in the source
   snapshot was not part of this remediation and is not included in these tags.

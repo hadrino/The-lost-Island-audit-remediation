@@ -1,5 +1,5 @@
 {
-  "ulx": "v170.ulx",
+  "ulx": "v180.ulx",
   "scenarios": [
     {
       "id": "end-mira-fulfilled",
@@ -8,11 +8,11 @@
         "END-02",
         "END-03"
       ],
-      "version": "v1.7.0",
+      "version": "v1.8.0",
       "passed": true,
       "failures": [],
-      "chars": 10200,
-      "seconds": 9.9,
+      "chars": 14581,
+      "seconds": 20.8,
       "returncode": 0
     },
     {
@@ -20,11 +20,11 @@
       "issues": [
         "END-02"
       ],
-      "version": "v1.7.0",
+      "version": "v1.8.0",
       "passed": true,
       "failures": [],
-      "chars": 9604,
-      "seconds": 11.0,
+      "chars": 13594,
+      "seconds": 27.0,
       "returncode": 0
     },
     {
@@ -34,11 +34,11 @@
         "END-02",
         "END-03"
       ],
-      "version": "v1.7.0",
+      "version": "v1.8.0",
       "passed": true,
       "failures": [],
-      "chars": 6836,
-      "seconds": 6.3,
+      "chars": 10844,
+      "seconds": 19.1,
       "returncode": 0
     },
     {
@@ -46,11 +46,11 @@
       "issues": [
         "END-02"
       ],
-      "version": "v1.7.0",
+      "version": "v1.8.0",
       "passed": true,
       "failures": [],
-      "chars": 6175,
-      "seconds": 6.2,
+      "chars": 9786,
+      "seconds": 16.1,
       "returncode": 0
     },
     {
@@ -60,11 +60,11 @@
         "END-03",
         "DLG-03"
       ],
-      "version": "v1.7.0",
+      "version": "v1.8.0",
       "passed": true,
       "failures": [],
-      "chars": 11920,
-      "seconds": 13.1,
+      "chars": 17340,
+      "seconds": 30.1,
       "returncode": 0
     },
     {
@@ -72,11 +72,11 @@
       "issues": [
         "END-01"
       ],
-      "version": "v1.7.0",
+      "version": "v1.8.0",
       "passed": true,
       "failures": [],
-      "chars": 4497,
-      "seconds": 4.3,
+      "chars": 5953,
+      "seconds": 7.0,
       "returncode": 0
     },
     {
@@ -84,11 +84,11 @@
       "issues": [
         "END-01"
       ],
-      "version": "v1.7.0",
+      "version": "v1.8.0",
       "passed": true,
       "failures": [],
       "chars": 4425,
-      "seconds": 5.0,
+      "seconds": 6.2,
       "returncode": 0
     },
     {
@@ -97,11 +97,11 @@
         "END-01",
         "END-03"
       ],
-      "version": "v1.7.0",
+      "version": "v1.8.0",
       "passed": true,
       "failures": [],
-      "chars": 28384,
-      "seconds": 28.8,
+      "chars": 24483,
+      "seconds": 27.2,
       "returncode": 0
     },
     {
@@ -109,11 +109,11 @@
       "issues": [
         "MUS-01"
       ],
-      "version": "v1.7.0",
+      "version": "v1.8.0",
       "passed": true,
       "failures": [],
-      "chars": 24703,
-      "seconds": 25.4,
+      "chars": 24238,
+      "seconds": 30.2,
       "returncode": 0
     },
     {
@@ -121,11 +121,11 @@
       "issues": [
         "MUS-01"
       ],
-      "version": "v1.7.0",
+      "version": "v1.8.0",
       "passed": true,
       "failures": [],
-      "chars": 4753,
-      "seconds": 5.6,
+      "chars": 12985,
+      "seconds": 20.0,
       "returncode": 0
     },
     {
@@ -133,11 +133,11 @@
       "issues": [
         "PAR-01"
       ],
-      "version": "v1.7.0",
+      "version": "v1.8.0",
       "passed": true,
       "failures": [],
-      "chars": 23785,
-      "seconds": 24.5,
+      "chars": 23320,
+      "seconds": 31.6,
       "returncode": 0
     },
     {
@@ -145,11 +145,11 @@
       "issues": [
         "PAR-01"
       ],
-      "version": "v1.7.0",
+      "version": "v1.8.0",
       "passed": true,
       "failures": [],
-      "chars": 23440,
-      "seconds": 23.9,
+      "chars": 22975,
+      "seconds": 28.9,
       "returncode": 0
     },
     {
@@ -157,11 +157,11 @@
       "issues": [
         "PAR-01"
       ],
-      "version": "v1.7.0",
+      "version": "v1.8.0",
       "passed": true,
       "failures": [],
-      "chars": 23440,
-      "seconds": 24.2,
+      "chars": 22975,
+      "seconds": 32.9,
       "returncode": 0
     },
     {
@@ -169,11 +169,11 @@
       "issues": [
         "PAR-01"
       ],
-      "version": "v1.7.0",
+      "version": "v1.8.0",
       "passed": true,
       "failures": [],
       "chars": 2025,
-      "seconds": 2.8,
+      "seconds": 3.5,
       "returncode": 0
     },
     {
@@ -181,11 +181,11 @@
       "issues": [
         "PAR-01"
       ],
-      "version": "v1.7.0",
+      "version": "v1.8.0",
       "passed": true,
       "failures": [],
-      "chars": 23279,
-      "seconds": 23.9,
+      "chars": 22814,
+      "seconds": 30.7,
       "returncode": 0
     },
     {
@@ -193,11 +193,11 @@
       "issues": [
         "DLG-01"
       ],
-      "version": "v1.7.0",
+      "version": "v1.8.0",
       "passed": true,
       "failures": [],
-      "chars": 11625,
-      "seconds": 11.7,
+      "chars": 15669,
+      "seconds": 22.4,
       "returncode": 0
     },
     {
@@ -205,35 +205,11 @@
       "issues": [
         "DLG-01"
       ],
-      "version": "v1.7.0",
+      "version": "v1.8.0",
       "passed": true,
       "failures": [],
-      "chars": 8111,
-      "seconds": 7.0,
-      "returncode": 0
-    },
-    {
-      "id": "dlg02-one-answer-completes-tier",
-      "issues": [
-        "DLG-02"
-      ],
-      "version": "v1.7.0",
-      "passed": true,
-      "failures": [],
-      "chars": 1501,
-      "seconds": 1.9,
-      "returncode": 0
-    },
-    {
-      "id": "dlg02-negative-choice-not-required",
-      "issues": [
-        "DLG-02"
-      ],
-      "version": "v1.7.0",
-      "passed": true,
-      "failures": [],
-      "chars": 1487,
-      "seconds": 2.0,
+      "chars": 11776,
+      "seconds": 13.8,
       "returncode": 0
     },
     {
@@ -241,11 +217,11 @@
       "issues": [
         "REL-01"
       ],
-      "version": "v1.7.0",
+      "version": "v1.8.0",
       "passed": true,
       "failures": [],
-      "chars": 1876,
-      "seconds": 2.1,
+      "chars": 2657,
+      "seconds": 3.8,
       "returncode": 0
     },
     {
@@ -253,11 +229,11 @@
       "issues": [
         "REL-01"
       ],
-      "version": "v1.7.0",
+      "version": "v1.8.0",
       "passed": true,
       "failures": [],
-      "chars": 1824,
-      "seconds": 1.8,
+      "chars": 2586,
+      "seconds": 3.5,
       "returncode": 0
     },
     {
@@ -265,11 +241,11 @@
       "issues": [
         "regression"
       ],
-      "version": "v1.7.0",
+      "version": "v1.8.0",
       "passed": true,
       "failures": [],
       "chars": 2068,
-      "seconds": 2.6,
+      "seconds": 3.3,
       "returncode": 0
     },
     {
@@ -277,11 +253,11 @@
       "issues": [
         "regression"
       ],
-      "version": "v1.7.0",
+      "version": "v1.8.0",
       "passed": true,
       "failures": [],
       "chars": 1855,
-      "seconds": 2.2,
+      "seconds": 2.5,
       "returncode": 0
     },
     {
@@ -289,11 +265,11 @@
       "issues": [
         "regression"
       ],
-      "version": "v1.7.0",
+      "version": "v1.8.0",
       "passed": true,
       "failures": [],
       "chars": 3376,
-      "seconds": 4.8,
+      "seconds": 5.8,
       "returncode": 0
     },
     {
@@ -301,11 +277,11 @@
       "issues": [
         "regression"
       ],
-      "version": "v1.7.0",
+      "version": "v1.8.0",
       "passed": true,
       "failures": [],
       "chars": 3106,
-      "seconds": 3.7,
+      "seconds": 4.7,
       "returncode": 0
     },
     {
@@ -313,11 +289,71 @@
       "issues": [
         "regression"
       ],
-      "version": "v1.7.0",
+      "version": "v1.8.0",
       "passed": true,
       "failures": [],
-      "chars": 5328,
-      "seconds": 5.4,
+      "chars": 5364,
+      "seconds": 6.8,
+      "returncode": 0
+    },
+    {
+      "id": "dlg02-negative-answer-optional",
+      "issues": [
+        "DLG-02"
+      ],
+      "version": "v1.8.0",
+      "passed": true,
+      "failures": [],
+      "chars": 2216,
+      "seconds": 3.9,
+      "returncode": 0
+    },
+    {
+      "id": "dlg02-negative-still-selectable",
+      "issues": [
+        "DLG-02"
+      ],
+      "version": "v1.8.0",
+      "passed": true,
+      "failures": [],
+      "chars": 2657,
+      "seconds": 4.3,
+      "returncode": 0
+    },
+    {
+      "id": "dlg02-leave-and-return",
+      "issues": [
+        "DLG-02"
+      ],
+      "version": "v1.8.0",
+      "passed": true,
+      "failures": [],
+      "chars": 3218,
+      "seconds": 4.9,
+      "returncode": 0
+    },
+    {
+      "id": "dlg02-leave-without-answer",
+      "issues": [
+        "DLG-02"
+      ],
+      "version": "v1.8.0",
+      "passed": true,
+      "failures": [],
+      "chars": 2521,
+      "seconds": 3.5,
+      "returncode": 0
+    },
+    {
+      "id": "dlg02-gate-conditioned-next-tier",
+      "issues": [
+        "DLG-02"
+      ],
+      "version": "v1.8.0",
+      "passed": true,
+      "failures": [],
+      "chars": 4168,
+      "seconds": 5.1,
       "returncode": 0
     }
   ],
@@ -353,24 +389,42 @@
       "passed": true
     },
     {
-      "label": "all 12 dialogue openings are single-choice",
-      "expected": 12,
-      "actual": 12,
+      "label": "only the two tier-6 openings stay single-choice",
+      "expected": 2,
+      "actual": 2,
       "passed": true
     },
     {
-      "label": "no dialogue opening is left requiring all answers",
+      "label": "tiers 1-5 are not single-choice rows",
       "expected": 0,
       "actual": 0,
       "passed": true
     },
     {
-      "label": "the final-tier waiting guard checks the last stage",
+      "label": "negative-affection answers are excluded by the required-answer checks",
+      "expected": 3,
+      "actual": 3,
+      "passed": true
+    },
+    {
+      "label": "the menu marks optional answers",
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "label": "the menu offers option 0 to leave the conversation",
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "label": "option 0 has its own leave branch",
       "expected": 1,
       "actual": 1,
       "passed": true
     }
   ],
-  "passed": 26,
-  "total": 26
+  "passed": 29,
+  "total": 29
 }

@@ -102,4 +102,4 @@ For spreadsheet editing, open [Dialogue/dialogue_workbook.xlsx](Dialogue/dialogu
 
 ## Audit remediation
 
-See [Documentation/AUDIT_REMEDIATION.md](Documentation/AUDIT_REMEDIATION.md) for the plan, decisions, the v1.0.0–v1.7.0 version record, and the 26-scenario acceptance result for the findings in the technical audit. The remediation lives on `fix/audit-remediation-b6d0dc7` and has not been merged into `main`. The public fork snapshot is at <https://github.com/hadrino/The-lost-Island-audit-remediation>.
+See [Documentation/AUDIT_REMEDIATION.md](Documentation/AUDIT_REMEDIATION.md) for the plan, decisions, the v1.0.0–v1.8.0 version record, and the 29-scenario acceptance result for the findings in the technical audit. The remediation lives on `fix/audit-remediation-b6d0dc7` and has not been merged into `main`. The public fork snapshot is at <https://github.com/hadrino/The-lost-Island-audit-remediation>.

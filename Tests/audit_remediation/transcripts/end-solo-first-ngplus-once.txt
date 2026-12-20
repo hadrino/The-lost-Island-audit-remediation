@@ -1,7 +1,7 @@
 
 Voxam Interpreter for Z-Machine and Glulx Stories
 
-Running v170.ulx: Glulx 3.1.2, checksum verified
+Running v180.ulx: Glulx 3.1.2, checksum verified
 
  Beach
 ------------------------------------------------------------
@@ -24,12 +24,47 @@ You can see the man with the instrument here.
 1. Admit you remember nothing.
 2. Praise his music.
 3. Who are you?
-4. Ask him to leave you alone.
+4. Ask him to leave you alone. (optional)
+0. Leave the conversation.
 
 
-Choose one option to conclude this conversation.
+0/3 - Tier progress.
 
+Already discussed: none.
+
+>"Then we have something in common," he says, and the grin softens.
+
+
+
+The man plucks a string on his instrument. "So, stranger. What brings you to my beach?"
+
+1. Admit you remember nothing.
+2. Praise his music.
+3. Who are you?
+4. Ask him to leave you alone. (optional)
+0. Leave the conversation.
+
+
+1/3 - Tier progress.
+
+Already discussed: 1
 >He laughs, surprised and pleased. "Most people just ask me to stop."
+
+
+
+The man plucks a string on his instrument. "So, stranger. What brings you to my beach?"
+
+1. Admit you remember nothing.
+2. Praise his music.
+3. Who are you?
+4. Ask him to leave you alone. (optional)
+0. Leave the conversation.
+
+
+2/3 - Tier progress.
+
+Already discussed: 1, 2
+>"Kael," he replies with a friendly grin. "Just Kael."
 
 
 
@@ -37,12 +72,30 @@ The man sits on a rock, tuning his instrument. "You look like someone with quest
 
 1. Ask him to teach you a song.
 2. Ask about his staff.
-3. Ask why he lives on the island.
+3. Ask why he lives on the island. (optional)
+0. Leave the conversation.
 
 
-Choose one option to conclude this conversation.
+0/2 - Tier progress.
+
+Already discussed: none.
 
 >He places your fingers on the strings. "Slowly. Let the sound find you."
+
+
+
+The man sits on a rock, tuning his instrument. "You look like someone with questions."
+
+1. Ask him to teach you a song.
+2. Ask about his staff.
+3. Ask why he lives on the island. (optional)
+0. Leave the conversation.
+
+
+1/2 - Tier progress.
+
+Already discussed: 1
+>"It was my father's," he says. "It points to the sea when I am lost."
 
 
 
@@ -52,12 +105,30 @@ Kael looks out at the sea. "Sooner or later everyone wants off this island. Have
 
 1. Say you would leave with him.
 2. Say you are not ready to decide.
-3. Say you will go alone.
+3. Say you will go alone. (optional)
+0. Leave the conversation.
 
 
-Choose one option to conclude this conversation.
+0/2 - Tier progress.
+
+Already discussed: none.
 
 >He stops playing. "Then listen," he says in a low voice. "There is a boat hidden in a cove below the Cliff. The path starts behind the rocks at the edge. Not many people know."
+
+
+
+Kael looks out at the sea. "Sooner or later everyone wants off this island. Have you thought about leaving?"
+
+1. Say you would leave with him.
+2. Say you are not ready to decide.
+3. Say you will go alone. (optional)
+0. Leave the conversation.
+
+
+1/2 - Tier progress.
+
+Already discussed: 1
+>"Fair enough," he says. "The tide will wait."
 
 
 

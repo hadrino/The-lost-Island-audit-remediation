@@ -6,17 +6,17 @@ A read-only reading copy of the numbered dialogue. Edit Dialogue/dialogue_workbo
 
 | Speaker | Tier | Options | Finishes when |
 |---|---:|---:|---|
-| Mira | 1 | 4 | one answer is chosen |
-| Mira | 2 | 3 | one answer is chosen |
-| Mira | 3 | 3 | one answer is chosen |
-| Mira | 4 | 3 | one answer is chosen |
-| Mira | 5 | 3 | one answer is chosen |
+| Mira | 1 | 4 | every available answer is chosen |
+| Mira | 2 | 3 | every available answer is chosen |
+| Mira | 3 | 3 | every available answer is chosen |
+| Mira | 4 | 3 | every available answer is chosen |
+| Mira | 5 | 3 | every available answer is chosen |
 | Mira | 6 | 3 | one answer is chosen |
-| Kael | 1 | 4 | one answer is chosen |
-| Kael | 2 | 3 | one answer is chosen |
-| Kael | 3 | 3 | one answer is chosen |
-| Kael | 4 | 3 | one answer is chosen |
-| Kael | 5 | 3 | one answer is chosen |
+| Kael | 1 | 4 | every available answer is chosen |
+| Kael | 2 | 3 | every available answer is chosen |
+| Kael | 3 | 3 | every available answer is chosen |
+| Kael | 4 | 3 | every available answer is chosen |
+| Kael | 5 | 3 | every available answer is chosen |
 | Kael | 6 | 3 | one answer is chosen |
 
 ---
@@ -28,7 +28,7 @@ A read-only reading copy of the numbered dialogue. Edit Dialogue/dialogue_workbo
 > **Opening**
 > Mira looks up. 'You're finally awake, [address of Mira].'
 
-*Tier rule: one answer ends this tier.*
+*Tier rule: all available answers must be chosen to finish this tier.*
 
 #### 1. Ask about the island.
 
@@ -59,7 +59,7 @@ A read-only reading copy of the numbered dialogue. Edit Dialogue/dialogue_workbo
 > **Opening**
 > Mira turns back to the wall and traces a symbol with one finger. 'Strange. I have not talked to anyone in a long while.'
 
-*Tier rule: one answer ends this tier.*
+*Tier rule: all available answers must be chosen to finish this tier.*
 
 #### 1. Offer to help her decipher the wall.
 
@@ -84,7 +84,7 @@ A read-only reading copy of the numbered dialogue. Edit Dialogue/dialogue_workbo
 > **Opening**
 > Mira looks up from the wall as you approach. 'You have been to the shrine, [address of Mira]. What did the tablet say?'
 
-*Tier rule: one answer ends this tier.*
+*Tier rule: all available answers must be chosen to finish this tier.*
 
 #### 1. Tell her the whole warning.
 
@@ -109,7 +109,7 @@ A read-only reading copy of the numbered dialogue. Edit Dialogue/dialogue_workbo
 > **Opening**
 > Mira kneels and spreads a scrap of sailcloth across the floor. 'You found something in the lighthouse,' she says, studying you. 'I have been copying these symbols for weeks. Tell me about it.'
 
-*Tier rule: one answer ends this tier.*
+*Tier rule: all available answers must be chosen to finish this tier.*
 
 #### 1. Tell her about the lighthouse.
 
@@ -134,7 +134,7 @@ A read-only reading copy of the numbered dialogue. Edit Dialogue/dialogue_workbo
 > **Opening**
 > Mira keeps her eyes on the sailcloth. 'You have been spending time with the musician on the beach.'
 
-*Tier rule: one answer ends this tier.*
+*Tier rule: all available answers must be chosen to finish this tier.*
 
 #### 1. Say he is only a friend.
 
@@ -188,7 +188,7 @@ A read-only reading copy of the numbered dialogue. Edit Dialogue/dialogue_workbo
 > **Opening**
 > The man plucks a string on his instrument. 'So, stranger. What brings you to my beach?'
 
-*Tier rule: one answer ends this tier.*
+*Tier rule: all available answers must be chosen to finish this tier.*
 
 #### 1. Admit you remember nothing.
 
@@ -219,7 +219,7 @@ A read-only reading copy of the numbered dialogue. Edit Dialogue/dialogue_workbo
 > **Opening**
 > The man sits on a rock, tuning his instrument. 'You look like someone with questions.'
 
-*Tier rule: one answer ends this tier.*
+*Tier rule: all available answers must be chosen to finish this tier.*
 
 #### 1. Ask him to teach you a song.
 
@@ -244,7 +244,7 @@ A read-only reading copy of the numbered dialogue. Edit Dialogue/dialogue_workbo
 > **Opening**
 > Kael looks out at the sea. 'Sooner or later everyone wants off this island. Have you thought about leaving?'
 
-*Tier rule: one answer ends this tier.*
+*Tier rule: all available answers must be chosen to finish this tier.*
 
 #### 1. Say you would leave with him.
 
@@ -269,7 +269,7 @@ A read-only reading copy of the numbered dialogue. Edit Dialogue/dialogue_workbo
 > **Opening**
 > Kael stops playing. 'You have been to the tide channel,' he says slowly. 'Did you find a compass there? My father's?'
 
-*Tier rule: one answer ends this tier.*
+*Tier rule: all available answers must be chosen to finish this tier.*
 
 #### 1. Give him the compass.
 
@@ -299,7 +299,7 @@ A read-only reading copy of the numbered dialogue. Edit Dialogue/dialogue_workbo
 > **Opening**
 > Kael watches the cave entrance. 'You have been to see the woman in the cave,' he says, lightly. Too lightly.
 
-*Tier rule: one answer ends this tier.*
+*Tier rule: all available answers must be chosen to finish this tier.*
 
 #### 1. Say she is only a friend.
 

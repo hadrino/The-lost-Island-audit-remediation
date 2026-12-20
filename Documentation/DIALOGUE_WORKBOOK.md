@@ -50,7 +50,7 @@ Start here gives the same short instructions inside the spreadsheet.
 
 Dialogue Openings has one row per character and tier: opening speaker, opening tier, opening text, single choice tier.
 
-Since v1.7.0 (DLG-02) every opening row has `single choice tier` = `TRUE`: one chosen answer ends the tier and the rest are optional. Keep this column `TRUE` unless you intentionally reintroduce the older all-answers mode.
+Since v1.8.0 (DLG-02) an available answer with a negative `affection change` is optional: the menu marks it `(optional)`, it still changes affection if chosen, but it is excluded from the required count and never blocks the tier. All other available answers are required. Tier 6 stays a single-choice tier. Every dialogue menu also prints `0. Leave the conversation.`; this is not a workbook row, and a later `TALK TO` resumes the same tier.
 
 Dialogue Choices has one row per numbered menu option, in the same column order as the Inform 7 table:
 

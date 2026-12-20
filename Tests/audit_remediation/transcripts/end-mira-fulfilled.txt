@@ -1,7 +1,7 @@
 
 Voxam Interpreter for Z-Machine and Glulx Stories
 
-Running v170.ulx: Glulx 3.1.2, checksum verified
+Running v180.ulx: Glulx 3.1.2, checksum verified
 
  Beach
 ------------------------------------------------------------
@@ -18,6 +18,122 @@ Beach
 You stand on a cold, pebbly beach. A dark cave opens to the north, a path climbs to the east, rocky tidepools lie to the south, and the broken ribs of a shipwreck jut from the sand to the west.
 
 You can see the man with the instrument here.
+
+>The man plucks a string on his instrument. "So, stranger. What brings you to my beach?"
+
+1. Admit you remember nothing.
+2. Praise his music.
+3. Who are you?
+4. Ask him to leave you alone. (optional)
+0. Leave the conversation.
+
+
+0/3 - Tier progress.
+
+Already discussed: none.
+
+>"Then we have something in common," he says, and the grin softens.
+
+
+
+The man plucks a string on his instrument. "So, stranger. What brings you to my beach?"
+
+1. Admit you remember nothing.
+2. Praise his music.
+3. Who are you?
+4. Ask him to leave you alone. (optional)
+0. Leave the conversation.
+
+
+1/3 - Tier progress.
+
+Already discussed: 1
+>He laughs, surprised and pleased. "Most people just ask me to stop."
+
+
+
+The man plucks a string on his instrument. "So, stranger. What brings you to my beach?"
+
+1. Admit you remember nothing.
+2. Praise his music.
+3. Who are you?
+4. Ask him to leave you alone. (optional)
+0. Leave the conversation.
+
+
+2/3 - Tier progress.
+
+Already discussed: 1, 2
+>"Kael," he replies with a friendly grin. "Just Kael."
+
+
+
+The man sits on a rock, tuning his instrument. "You look like someone with questions."
+
+1. Ask him to teach you a song.
+2. Ask about his staff.
+3. Ask why he lives on the island. (optional)
+0. Leave the conversation.
+
+
+0/2 - Tier progress.
+
+Already discussed: none.
+
+>He places your fingers on the strings. "Slowly. Let the sound find you."
+
+
+
+The man sits on a rock, tuning his instrument. "You look like someone with questions."
+
+1. Ask him to teach you a song.
+2. Ask about his staff.
+3. Ask why he lives on the island. (optional)
+0. Leave the conversation.
+
+
+1/2 - Tier progress.
+
+Already discussed: 1
+>"It was my father's," he says. "It points to the sea when I am lost."
+
+
+
+From now on, the man with the instrument calls you little tide.
+
+Kael looks out at the sea. "Sooner or later everyone wants off this island. Have you thought about leaving?"
+
+1. Say you would leave with him.
+2. Say you are not ready to decide.
+3. Say you will go alone. (optional)
+0. Leave the conversation.
+
+
+0/2 - Tier progress.
+
+Already discussed: none.
+
+>He stops playing. "Then listen," he says in a low voice. "There is a boat hidden in a cove below the Cliff. The path starts behind the rocks at the edge. Not many people know."
+
+
+
+Kael looks out at the sea. "Sooner or later everyone wants off this island. Have you thought about leaving?"
+
+1. Say you would leave with him.
+2. Say you are not ready to decide.
+3. Say you will go alone. (optional)
+0. Leave the conversation.
+
+
+1/2 - Tier progress.
+
+Already discussed: 1
+>"Fair enough," he says. "The tide will wait."
+
+
+
+Kael returns to his instrument, and a soft melody drifts across the beach.
+ "I keep thinking about my father's compass," he says. "It was lost near the tide channel to the south."
 
 > Cave
 ------------------------------------------------------------
@@ -48,6 +164,143 @@ Cave
 The cave smells of damp stone. Strange symbols cover the walls. A narrow passage leads further north.
 
 You can see the woman here.
+
+>Mira looks up. "You're finally awake, stranger."
+
+1. Ask about the island.
+2. Compliment her work.
+3. Who are you?
+4. Stay silent. (optional)
+0. Leave the conversation.
+
+
+0/3 - Tier progress.
+
+Already discussed: none.
+
+>"This island is cursed," she says quietly. "Everyone who stays forgets who they were."
+
+
+
+Mira looks up. "You're finally awake, stranger."
+
+1. Ask about the island.
+2. Compliment her work.
+3. Who are you?
+4. Stay silent. (optional)
+0. Leave the conversation.
+
+
+1/3 - Tier progress.
+
+Already discussed: 1
+>She smiles, caught off guard. "Nobody ever notices."
+
+
+
+Mira looks up. "You're finally awake, stranger."
+
+1. Ask about the island.
+2. Compliment her work.
+3. Who are you?
+4. Stay silent. (optional)
+0. Leave the conversation.
+
+
+2/3 - Tier progress.
+
+Already discussed: 1, 2
+>"Mira," she replies. "At least, that's what people call me. I cannot remember whether it was ever longer than that."
+
+
+
+Mira turns back to the wall and traces a symbol with one finger. "Strange. I have not talked to anyone in a long while."
+
+1. Offer to help her decipher the wall.
+2. Ask about her past.
+3. Tease her about the curse. (optional)
+0. Leave the conversation.
+
+
+0/2 - Tier progress.
+
+Already discussed: none.
+
+>"Really?" She hands you a piece of charcoal. "Start with the left column."
+
+
+
+Mira turns back to the wall and traces a symbol with one finger. "Strange. I have not talked to anyone in a long while."
+
+1. Offer to help her decipher the wall.
+2. Ask about her past.
+3. Tease her about the curse. (optional)
+0. Leave the conversation.
+
+
+1/2 - Tier progress.
+
+Already discussed: 1
+>"I was a cartographer," she says. "I think. It is hard to remember."
+
+
+the man with the instrument glances your way and says nothing. Something between you has cooled a little.
+
+
+
+From now on, the woman calls you wanderer.
+
+Mira looks up from the wall as you approach. "You have been to the shrine, wanderer. What did the tablet say?"
+
+1. Tell her the whole warning.
+2. Say it was only moss and cracks. (optional)
+3. Suggest she read it herself.
+0. Leave the conversation.
+
+
+0/2 - Tier progress.
+
+Already discussed: none.
+
+>She listens without interrupting, then lets out a slow breath. "Those who stay forget themselves. So I am running out of time." She looks at you differently now.
+
+
+The air between Mira and Kael has changed. You cannot give your heart to both of them, and the longer you wait, the less either will believe you. If you mean to choose, now is the time.
+
+
+
+Mira looks up from the wall as you approach. "You have been to the shrine, wanderer. What did the tablet say?"
+
+1. Tell her the whole warning.
+2. Say it was only moss and cracks. (optional)
+3. Suggest she read it herself.
+0. Leave the conversation.
+
+
+1/2 - Tier progress.
+
+Already discussed: 1
+>She raises an eyebrow. "Cracks do not make a person go pale." You have lost a little of her trust.
+
+
+
+Mira looks up from the wall as you approach. "You have been to the shrine, wanderer. What did the tablet say?"
+
+1. Tell her the whole warning.
+2. Say it was only moss and cracks. (optional)
+3. Suggest she read it herself.
+0. Leave the conversation.
+
+
+1/2 - Tier progress.
+
+Already discussed: 1, 2
+>"I would rather hear it from you," she says, a little shyly. "I trust your eyes more than mine."
+
+
+
+Mira turns back to the wall, tracing the symbols once more. The silence between you is comfortable.
+ "There is a page missing from this record," she mutters. "Perhaps the old keeper took it up to the lighthouse."
 
 > Beach
 ------------------------------------------------------------
@@ -81,7 +334,7 @@ You can see the man with the instrument here.
 ------------------------------------------------------------
 
 Cliff
-Wind howls at the edge of the cliff. A crumbling lighthouse stands to the north, its iron door shut.
+Wind howls at the edge of the cliff. A steep path leads down to a hidden cove. A crumbling lighthouse stands to the north, its iron door shut.
 
 You can see an iron door here.
 
@@ -107,7 +360,7 @@ You can also see an iron door and a writing desk (on which is a logbook) here.
 ------------------------------------------------------------
 
 Cliff
-Wind howls at the edge of the cliff. A crumbling lighthouse stands to the north, its iron door shut.
+Wind howls at the edge of the cliff. A steep path leads down to a hidden cove. A crumbling lighthouse stands to the north, its iron door shut.
 
 You can see an iron door here.
 
@@ -127,45 +380,19 @@ The cave smells of damp stone. Strange symbols cover the walls. A narrow passage
 
 You can see the woman here.
 
->Mira looks up. "You're finally awake, stranger."
+>Mira kneels and spreads a scrap of sailcloth across the floor. "You found something in the lighthouse," she says, studying you. "I have been copying these symbols for weeks. Tell me about it."
 
-1. Ask about the island.
-2. Compliment her work.
-3. Who are you?
-4. Stay silent.
-
-
-Choose one option to conclude this conversation.
-
->She smiles, caught off guard. "Nobody ever notices."
+1. Tell her about the lighthouse.
+2. Ask her to read the page with you.
+3. Keep the page to yourself. (optional)
+0. Leave the conversation.
 
 
+0/2 - Tier progress.
 
-Mira turns back to the wall and traces a symbol with one finger. "Strange. I have not talked to anyone in a long while."
+Already discussed: none.
 
-1. Offer to help her decipher the wall.
-2. Ask about her past.
-3. Tease her about the curse.
-
-
-Choose one option to conclude this conversation.
-
->"Really?" She hands you a piece of charcoal. "Start with the left column."
-
-
-
-From now on, the woman calls you wanderer.
-
-Mira looks up from the wall as you approach. "You have been to the shrine, wanderer. What did the tablet say?"
-
-1. Tell her the whole warning.
-2. Say it was only moss and cracks.
-3. Suggest she read it herself.
-
-
-Choose one option to conclude this conversation.
-
->She listens without interrupting, then lets out a slow breath. "Those who stay forget themselves. So I am running out of time." She looks at you differently now.
+>"A lighthouse," she breathes. She presses the page against her sailcloth, and the missing line of the map snaps into place. "The spiral ends in a cove below the Cliff. A hidden path starts at the edge, where the wind goes quiet."
 
 
 
@@ -173,94 +400,44 @@ Mira kneels and spreads a scrap of sailcloth across the floor. "You found someth
 
 1. Tell her about the lighthouse.
 2. Ask her to read the page with you.
-3. Keep the page to yourself.
+3. Keep the page to yourself. (optional)
+0. Leave the conversation.
 
 
-Choose one option to conclude this conversation.
+1/2 - Tier progress.
 
->"A lighthouse," she breathes. She presses the page against her sailcloth, and the missing line of the map snaps into place. "The spiral ends in a cove below the Cliff. A hidden path starts at the edge, where the wind goes quiet."
-
-
-
-Mira turns back to the wall, tracing the symbols once more. The silence between you is comfortable.
- She glances toward the beach. "The musician plays beautifully. Have you spoken with him?"
-
-> Beach
-------------------------------------------------------------
-
-Beach
-You stand on a cold, pebbly beach. A dark cave opens to the north, a path climbs to the east, rocky tidepools lie to the south, and the broken ribs of a shipwreck jut from the sand to the west.
-
-You can see the man with the instrument here.
-
->The man plucks a string on his instrument. "So, stranger. What brings you to my beach?"
-
-1. Admit you remember nothing.
-2. Praise his music.
-3. Who are you?
-4. Ask him to leave you alone.
-
-
-Choose one option to conclude this conversation.
-
->He laughs, surprised and pleased. "Most people just ask me to stop."
+Already discussed: 1
+>"Read it with me," she says, and together you piece it out: the keeper hid a boat in a cove below the Cliff, reached by a path that starts where the wind goes quiet.
 
 
 
-The man sits on a rock, tuning his instrument. "You look like someone with questions."
-
-1. Ask him to teach you a song.
-2. Ask about his staff.
-3. Ask why he lives on the island.
-
-
-Choose one option to conclude this conversation.
-
->He places your fingers on the strings. "Slowly. Let the sound find you."
-
-
-
-From now on, the man with the instrument calls you little tide.
-
-Kael looks out at the sea. "Sooner or later everyone wants off this island. Have you thought about leaving?"
-
-1. Say you would leave with him.
-2. Say you are not ready to decide.
-3. Say you will go alone.
-
-
-Choose one option to conclude this conversation.
-
->He stops playing. "Then listen," he says in a low voice. "There is a boat hidden in a cove below the Cliff. The path starts behind the rocks at the edge. Not many people know."
-
-
-the woman glances your way and says nothing. Something between you has cooled a little.
-
-
-The air between Mira and Kael has changed. You cannot give your heart to both of them, and the longer you wait, the less either will believe you. If you mean to choose, now is the time.
-
-
-
-Kael returns to his instrument, and a soft melody drifts across the beach.
- "I keep thinking about my father's compass," he says. "It was lost near the tide channel to the south."
-
-> Cave
-------------------------------------------------------------
-
-Cave
-The cave smells of damp stone. Strange symbols cover the walls. A narrow passage leads further north.
-
-You can see the woman here.
-
->Mira keeps her eyes on the sailcloth. "You have been spending time with the musician on the beach."
+Mira keeps her eyes on the sailcloth. "You have been spending time with the musician on the beach."
 
 1. Say he is only a friend.
 2. Ask what she remembers of her past.
-3. Say it is none of her business.
+3. Say it is none of her business. (optional)
+0. Leave the conversation.
 
 
-Choose one option to conclude this conversation.
+0/2 - Tier progress.
 
+Already discussed: none.
+
+>"Only a friend," she repeats, and something in her shoulders eases. "Good. I did not like how that felt."
+
+
+
+Mira keeps her eyes on the sailcloth. "You have been spending time with the musician on the beach."
+
+1. Say he is only a friend.
+2. Ask what she remembers of her past.
+3. Say it is none of her business. (optional)
+0. Leave the conversation.
+
+
+1/2 - Tier progress.
+
+Already discussed: 1
 >She hesitates. "I was a cartographer. I mapped these coasts. I remember the ink, but not my own face." She smiles faintly. "It helps to say it out loud."
 
 
@@ -272,11 +449,16 @@ Mira turns back to the wall, tracing the symbols once more. The silence between 
 
 the man with the instrument hears of it before the day is out. When your eyes meet, the warmth drains from the man with the instrument and something cold and hurt takes its place.
 
+>Mira: affection 10, friendly, progress 5, romanced: yes.
+Kael: affection 7, hostile, progress 3, romanced: no.
+Tablet yes, logbook no, cove yes, compass no, page yes, collapse no.
+
 >Mira takes your hands in front of the wall. "I remembered something this morning," she says, breathless. "My name. It is Mirabel."
 
 1. Say her name back to her.
 2. Tell her you will go wherever the boat goes.
 3. Say you need a little more time.
+0. Leave the conversation.
 
 
 Choose one option to conclude this conversation.
@@ -286,6 +468,10 @@ Choose one option to conclude this conversation.
 
 
 Mira turns back to the wall, tracing the symbols once more. The silence between you is comfortable.
+
+>Mira: affection 10, friendly, progress 6, romanced: yes.
+Kael: affection 7, hostile, progress 3, romanced: no.
+Tablet yes, logbook no, cove yes, compass no, page yes, collapse no.
 
 > Beach
 ------------------------------------------------------------

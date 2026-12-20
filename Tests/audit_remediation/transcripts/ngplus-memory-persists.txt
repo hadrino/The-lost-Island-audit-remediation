@@ -1,7 +1,7 @@
 
 Voxam Interpreter for Z-Machine and Glulx Stories
 
-Running v170.ulx: Glulx 3.1.2, checksum verified
+Running v180.ulx: Glulx 3.1.2, checksum verified
 
  Beach
 ------------------------------------------------------------
@@ -128,9 +128,12 @@ Tablet yes, logbook no, cove yes, compass no, page no, collapse no.
 1. Admit you remember nothing.
 2. Praise his music.
 3. Who are you?
-4. Ask him to leave you alone.
+4. Ask him to leave you alone. (optional)
+0. Leave the conversation.
 
 
-Choose one option to conclude this conversation.
+0/3 - Tier progress.
+
+Already discussed: none.
 
 >
