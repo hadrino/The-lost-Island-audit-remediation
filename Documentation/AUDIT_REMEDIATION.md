@@ -72,6 +72,7 @@ decision. No dialogue text, option, outcome or gate was edited.
 | `v1.6.3` | discoverability | this commit | Adds the top-level README pointer to this report and sets the public snapshot's default branch to the remediation branch. No gameplay change. |
 | `v1.7.0` | DLG-02 (withdrawn) | this commit | Made all 12 `Table of Dialogue Openings` rows single-choice. Superseded by v1.8.0 after the author clarified the intended scope. |
 | `v1.8.0` | DLG-02, final design | this commit | Restores all-answers tiers 1–5 and tier-6 single-choice. Negative-affection answers are optional (excluded from required counts, still selectable, marked `(optional)`); all other available answers stay required. Adds `0. Leave the conversation.` to every dialogue menu; leaving keeps chosen answers and progress, and `TALK TO` resumes the same tier. Workbook and overview regenerated; documentation updated. |
+| `v1.8.1` | review follow-up | this commit | Generator/overview: required vs optional counts, optional labels in the overview, updated workbook Start-here text, regenerated overview and workbook, new overview generator unit tests, and a clarified report description of the single v1.8.0 test route. No gameplay change. |
 
 Each version is an annotated Git tag on the working branch. Every version's
 commit message also contains its version string. Up to `v1.6.1` the branch
@@ -118,7 +119,7 @@ are in `Tests/audit_remediation/results.json`.
 | Negative answers are optional and can be skipped; all required answers still complete the tier; an optional negative answer stays selectable | `dlg02-negative-answer-optional`, `dlg02-negative-still-selectable` |
 | Every dialogue menu offers 0; leave and resume the same tier with its chosen answers; leaving before any answer works | `dlg02-leave-and-return`, `dlg02-leave-without-answer` |
 | Required-only completion respects the extra gate; tablet unlock reopens tier 3 | `dlg02-gate-conditioned-next-tier` |
-| Negative answer at 0 keeps 0, then later answers can raise it; the v1.8.0 full route (no negative answers chosen) reaches the expected state Mira 6 / Kael 9 | `rel01-mira-negative-at-zero`, `rel01-kael-negative-at-zero`, `mus-all-instruments` |
+| Negative answer at 0 keeps 0, then later answers can raise it; the v1.8.0 `mus-all-instruments` route (no negative answers chosen) reaches the expected state Mira 6 / Kael 9 | `rel01-mira-negative-at-zero`, `rel01-kael-negative-at-zero`, `mus-all-instruments` |
 | Four memory gifts unlock their flags | `memory-amulet`, `memory-shard`, `memory-dividers`, `memory-songbook` |
 
 ### Reproduced on the fresh baseline before fixing
@@ -253,20 +254,28 @@ implemented in this version.
 - `dlg02-gate-conditioned-next-tier`: after required answers for tier 2 (1, 2,
   not optional 3) the tablet gate still keeps tier 3 closed; after examining
   the tablet, `TALK TO` shows the tier-3 menu with 0/2 required answers.
-- A full route without choosing any negative answer reaches all four skills
-  level 3, all three instruments, Vault and NG+; the state is Mira 6 / Kael 9,
-  collapse remains false. Both endings, both romances, collapse, DLG-01,
-  music, Vault forms, memory flags and NG+ are re-tested in 29 scenarios.
+- One continuous v1.8.0 test route (`mus-all-instruments`) chooses no negative
+  answer. It completes Kael tiers 1–4 and Mira tiers 1–2 (required answers
+  only), leaves the Mira tier-3 menu with `0`, and from that state reaches all
+  four skills at level 3 and all three instruments; its derived scenarios also
+  open the Vault and enter NG+. The state after the route is Mira 6 / Kael 9
+  (progress 2 and 4), collapse false. It is not a route through every dialogue
+  tier. Both endings, both romances, collapse, DLG-01, music, Vault forms,
+  memory flags and NG+ are re-tested in 29 scenarios.
 - The acceptance suite is **29/29 scenarios and 11/11 source checks** on the
   `v1.8.0` build; transcripts and `results.json` were replaced by that run.
 
 ### Consequences and open analysis
 
 - Skipping every optional negative answer raises total affection a lot: in the
-  old all-options full route removing all negatives produced triangle collapse
-  before the later skills could be taught. The v1.8.0 full test route therefore
-  stops at Mira tier 2 and Kael tier 4 (leaves the next menu with 0) instead of
-  completing every tier; optional answers can still be selected when wanted.
+  old all-options route removing all negatives produced triangle collapse
+  before the later skills could be taught. The v1.8.0 `mus-all-instruments`
+  route is the same route described in Verified above: it stops after Mira
+  tier 2 and Kael tier 4 (after Mira tier 2 it leaves the tier-3 menu with 0)
+  rather than completing every tier, and still reaches all skills, instruments,
+  Vault and NG+. This is not a second, contradictory route; the wording “full”
+  means that the run covers all skill and instrument checks, not all tiers.
+  Optional answers can be chosen when wanted.
 - Only negative-affection answers are optional in this version. All remaining
   non-negative answers (including purely informational ones) stay required.
   Identifying which of those are critical and which may be skipped is still a
@@ -281,6 +290,29 @@ implemented in this version.
   familiarity, 6 for lessons, 8 for confession, 10 for collapse, and the two
   rivalry drain levels. That per-tier classification is still to be decided.
 - Story chapters are a future plan only; this version adds no chapters.
+
+## v1.8.1 — review follow-up
+
+Two review findings were fixed; there is no gameplay change.
+
+- `Tools/dialogue_workbook.py::render_overview` now applies the same rule as
+  the game: an available answer with a negative affection change is optional.
+  The tier index and the per-tier rule show the required and optional counts
+  (for example `3 required, 1 optional`), optional answers get `(optional)` in
+  their heading, and the legend says that each menu offers option 0 to leave
+  the conversation. The workbook Start-here sheet no longer says that tiers
+  1-5 require every available option. The workbook and overview were
+  regenerated from source.
+- `Tools/test_dialogue_workbook_overview.py` guards the wording: the old
+  all-answers sentence is gone, every negative-affection choice is marked
+  optional (10 of them), and the committed overview equals generator output.
+- The report now names one v1.8.0 route explicitly. `mus-all-instruments`
+  completes Kael tiers 1–4 and Mira tiers 1–2 only, then leaves the Mira
+  tier-3 menu with 0. From that state it reaches all four skills at level 3
+  and all three instruments; the derived scenarios open the Vault and enter
+  NG+. Its state is Mira 6 / Kael 9 (progress 2 and 4), collapse false. It is
+  not a run through every dialogue tier. The two earlier statements are now
+  one consistent description.
 
 ## Publication
 

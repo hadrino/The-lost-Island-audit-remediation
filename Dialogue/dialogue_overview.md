@@ -2,21 +2,23 @@
 
 A read-only reading copy of the numbered dialogue. Edit Dialogue/dialogue_workbook.xlsx instead, then regenerate this file with python Tools/dialogue_workbook.py export.
 
+Answers with a negative affection change are optional: they are marked (optional), can still be chosen, but do not have to be chosen to finish the tier. Every dialogue menu in the game also offers 0. Leave the conversation.; a later TALK TO resumes the same tier. Tier 6 stays single-choice.
+
 ## Tier index
 
 | Speaker | Tier | Options | Finishes when |
 |---|---:|---:|---|
-| Mira | 1 | 4 | every available answer is chosen |
-| Mira | 2 | 3 | every available answer is chosen |
-| Mira | 3 | 3 | every available answer is chosen |
-| Mira | 4 | 3 | every available answer is chosen |
-| Mira | 5 | 3 | every available answer is chosen |
+| Mira | 1 | 4 | all required answers are chosen (3 required, 1 optional) |
+| Mira | 2 | 3 | all required answers are chosen (2 required, 1 optional) |
+| Mira | 3 | 3 | all required answers are chosen (2 required, 1 optional) |
+| Mira | 4 | 3 | all required answers are chosen (2 required, 1 optional) |
+| Mira | 5 | 3 | all required answers are chosen (2 required, 1 optional) |
 | Mira | 6 | 3 | one answer is chosen |
-| Kael | 1 | 4 | every available answer is chosen |
-| Kael | 2 | 3 | every available answer is chosen |
-| Kael | 3 | 3 | every available answer is chosen |
-| Kael | 4 | 3 | every available answer is chosen |
-| Kael | 5 | 3 | every available answer is chosen |
+| Kael | 1 | 4 | all required answers are chosen (3 required, 1 optional) |
+| Kael | 2 | 3 | all required answers are chosen (2 required, 1 optional) |
+| Kael | 3 | 3 | all required answers are chosen (2 required, 1 optional) |
+| Kael | 4 | 3 | all required answers are chosen (2 required, 1 optional) |
+| Kael | 5 | 3 | all required answers are chosen (2 required, 1 optional) |
 | Kael | 6 | 3 | one answer is chosen |
 
 ---
@@ -28,7 +30,7 @@ A read-only reading copy of the numbered dialogue. Edit Dialogue/dialogue_workbo
 > **Opening**
 > Mira looks up. 'You're finally awake, [address of Mira].'
 
-*Tier rule: all available answers must be chosen to finish this tier.*
+*Tier rule: all required answers must be chosen to finish this tier (3 required, 1 optional). Optional answers are marked (optional) and may be skipped.*
 
 #### 1. Ask about the island.
 
@@ -48,7 +50,7 @@ A read-only reading copy of the numbered dialogue. Edit Dialogue/dialogue_workbo
 
 *Outcome:* no state change.
 
-#### 4. Stay silent.
+#### 4. Stay silent. (optional)
 
 > She shrugs and turns back to the wall.
 
@@ -59,7 +61,7 @@ A read-only reading copy of the numbered dialogue. Edit Dialogue/dialogue_workbo
 > **Opening**
 > Mira turns back to the wall and traces a symbol with one finger. 'Strange. I have not talked to anyone in a long while.'
 
-*Tier rule: all available answers must be chosen to finish this tier.*
+*Tier rule: all required answers must be chosen to finish this tier (2 required, 1 optional). Optional answers are marked (optional) and may be skipped.*
 
 #### 1. Offer to help her decipher the wall.
 
@@ -73,7 +75,7 @@ A read-only reading copy of the numbered dialogue. Edit Dialogue/dialogue_workbo
 
 *Outcome:* Affection +1.
 
-#### 3. Tease her about the curse.
+#### 3. Tease her about the curse. (optional)
 
 > 'Funny,' she says flatly.
 
@@ -84,7 +86,7 @@ A read-only reading copy of the numbered dialogue. Edit Dialogue/dialogue_workbo
 > **Opening**
 > Mira looks up from the wall as you approach. 'You have been to the shrine, [address of Mira]. What did the tablet say?'
 
-*Tier rule: all available answers must be chosen to finish this tier.*
+*Tier rule: all required answers must be chosen to finish this tier (2 required, 1 optional). Optional answers are marked (optional) and may be skipped.*
 
 #### 1. Tell her the whole warning.
 
@@ -92,7 +94,7 @@ A read-only reading copy of the numbered dialogue. Edit Dialogue/dialogue_workbo
 
 *Outcome:* Affection +2.
 
-#### 2. Say it was only moss and cracks.
+#### 2. Say it was only moss and cracks. (optional)
 
 > She raises an eyebrow. 'Cracks do not make a person go pale.' You have lost a little of her trust.
 
@@ -109,7 +111,7 @@ A read-only reading copy of the numbered dialogue. Edit Dialogue/dialogue_workbo
 > **Opening**
 > Mira kneels and spreads a scrap of sailcloth across the floor. 'You found something in the lighthouse,' she says, studying you. 'I have been copying these symbols for weeks. Tell me about it.'
 
-*Tier rule: all available answers must be chosen to finish this tier.*
+*Tier rule: all required answers must be chosen to finish this tier (2 required, 1 optional). Optional answers are marked (optional) and may be skipped.*
 
 #### 1. Tell her about the lighthouse.
 
@@ -123,7 +125,7 @@ A read-only reading copy of the numbered dialogue. Edit Dialogue/dialogue_workbo
 
 *Outcome:* Affection +2; reveals the cove.
 
-#### 3. Keep the page to yourself.
+#### 3. Keep the page to yourself. (optional)
 
 > Her face closes like a door. 'Then keep your secrets.'
 
@@ -134,7 +136,7 @@ A read-only reading copy of the numbered dialogue. Edit Dialogue/dialogue_workbo
 > **Opening**
 > Mira keeps her eyes on the sailcloth. 'You have been spending time with the musician on the beach.'
 
-*Tier rule: all available answers must be chosen to finish this tier.*
+*Tier rule: all required answers must be chosen to finish this tier (2 required, 1 optional). Optional answers are marked (optional) and may be skipped.*
 
 #### 1. Say he is only a friend.
 
@@ -148,7 +150,7 @@ A read-only reading copy of the numbered dialogue. Edit Dialogue/dialogue_workbo
 
 *Outcome:* Affection +3.
 
-#### 3. Say it is none of her business.
+#### 3. Say it is none of her business. (optional)
 
 > 'Of course,' she says coldly. 'It is none of my business.'
 
@@ -188,7 +190,7 @@ A read-only reading copy of the numbered dialogue. Edit Dialogue/dialogue_workbo
 > **Opening**
 > The man plucks a string on his instrument. 'So, stranger. What brings you to my beach?'
 
-*Tier rule: all available answers must be chosen to finish this tier.*
+*Tier rule: all required answers must be chosen to finish this tier (3 required, 1 optional). Optional answers are marked (optional) and may be skipped.*
 
 #### 1. Admit you remember nothing.
 
@@ -208,7 +210,7 @@ A read-only reading copy of the numbered dialogue. Edit Dialogue/dialogue_workbo
 
 *Outcome:* no state change.
 
-#### 4. Ask him to leave you alone.
+#### 4. Ask him to leave you alone. (optional)
 
 > He shrugs and strums something low and mournful.
 
@@ -219,7 +221,7 @@ A read-only reading copy of the numbered dialogue. Edit Dialogue/dialogue_workbo
 > **Opening**
 > The man sits on a rock, tuning his instrument. 'You look like someone with questions.'
 
-*Tier rule: all available answers must be chosen to finish this tier.*
+*Tier rule: all required answers must be chosen to finish this tier (2 required, 1 optional). Optional answers are marked (optional) and may be skipped.*
 
 #### 1. Ask him to teach you a song.
 
@@ -233,7 +235,7 @@ A read-only reading copy of the numbered dialogue. Edit Dialogue/dialogue_workbo
 
 *Outcome:* Affection +1.
 
-#### 3. Ask why he lives on the island.
+#### 3. Ask why he lives on the island. (optional)
 
 > He shrugs. 'The island is home. That's reason enough.'
 
@@ -244,7 +246,7 @@ A read-only reading copy of the numbered dialogue. Edit Dialogue/dialogue_workbo
 > **Opening**
 > Kael looks out at the sea. 'Sooner or later everyone wants off this island. Have you thought about leaving?'
 
-*Tier rule: all available answers must be chosen to finish this tier.*
+*Tier rule: all required answers must be chosen to finish this tier (2 required, 1 optional). Optional answers are marked (optional) and may be skipped.*
 
 #### 1. Say you would leave with him.
 
@@ -258,7 +260,7 @@ A read-only reading copy of the numbered dialogue. Edit Dialogue/dialogue_workbo
 
 *Outcome:* Affection +1.
 
-#### 3. Say you will go alone.
+#### 3. Say you will go alone. (optional)
 
 > He nods slowly, hiding something behind the smile. 'Of course.'
 
@@ -269,7 +271,7 @@ A read-only reading copy of the numbered dialogue. Edit Dialogue/dialogue_workbo
 > **Opening**
 > Kael stops playing. 'You have been to the tide channel,' he says slowly. 'Did you find a compass there? My father's?'
 
-*Tier rule: all available answers must be chosen to finish this tier.*
+*Tier rule: all required answers must be chosen to finish this tier (2 required, 1 optional). Optional answers are marked (optional) and may be skipped.*
 
 #### 1. Give him the compass.
 
@@ -288,7 +290,7 @@ A read-only reading copy of the numbered dialogue. Edit Dialogue/dialogue_workbo
 
 *Outcome:* Affection +2.
 
-#### 3. Say you want to keep it for now.
+#### 3. Say you want to keep it for now. (optional)
 
 > His smile goes thin. 'Keep it, then,' he says, and plays a sharp, bitter chord.
 
@@ -299,7 +301,7 @@ A read-only reading copy of the numbered dialogue. Edit Dialogue/dialogue_workbo
 > **Opening**
 > Kael watches the cave entrance. 'You have been to see the woman in the cave,' he says, lightly. Too lightly.
 
-*Tier rule: all available answers must be chosen to finish this tier.*
+*Tier rule: all required answers must be chosen to finish this tier (2 required, 1 optional). Optional answers are marked (optional) and may be skipped.*
 
 #### 1. Say she is only a friend.
 
@@ -313,7 +315,7 @@ A read-only reading copy of the numbered dialogue. Edit Dialogue/dialogue_workbo
 
 *Outcome:* Affection +3.
 
-#### 3. Tell him he sounds jealous.
+#### 3. Tell him he sounds jealous. (optional)
 
 > His smile slips. 'Jealous? Of a woman who talks to walls?' But his playing falters, and you know you struck true.
 

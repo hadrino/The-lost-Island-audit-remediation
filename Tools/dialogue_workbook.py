@@ -554,7 +554,8 @@ def _add_readme_sheet(ws: Any) -> None:
         ("body", "You may type normal double quotes in a cell; the importer writes them as the Inform 7 [quotation mark] substitution."),
         ("body", "Boolean columns accept only TRUE or FALSE."),
         ("body", "special effect accepts ordinary or compass-gift. Leave special reply text blank unless it is used."),
-        ("body", "Tier 6 is a single-choice tier. Tiers 1-5 require every available option. Choice numbers must be unique and positive; contiguous numbering from 1 is recommended."),
+        ("body", "Tier 6 is a single-choice tier. In tiers 1-5 an available answer with a negative affection change is optional and every other available answer is required. Choice numbers must be unique and positive; contiguous numbering from 1 is recommended."),
+        ("body", "The game offers 0. Leave the conversation. in every dialogue menu; a later TALK TO resumes the same tier. This is not a workbook row."),
         ("body", "choice chosen is runtime state. Leave it FALSE for normal authoring; the game changes it while the player talks."),
         ("body", "To hide an option, set choice available to FALSE. It does not count towards finishing the tier until unlock dialogue choice ... is called."),
         ("body", "Copy a complete existing row when adding an option. Do not leave any required column empty."),
@@ -662,12 +663,19 @@ def _sorted_speakers(openings: Sequence[Opening]) -> list[str]:
     return result
 
 
+def _is_optional_choice(c: Choice) -> bool:
+    """An available answer with a negative affection change is optional (v1.8.0)."""
+    return c.affection < 0
+
+
 def render_overview(openings: Sequence[Opening], choices: Sequence[Choice]) -> str:
     speakers = _sorted_speakers(openings)
     out: list[str] = []
     out.append("# The Lost Island - Dialogue Overview")
     out.append("")
     out.append("A read-only reading copy of the numbered dialogue. Edit Dialogue/dialogue_workbook.xlsx instead, then regenerate this file with python Tools/dialogue_workbook.py export.")
+    out.append("")
+    out.append("Answers with a negative affection change are optional: they are marked (optional), can still be chosen, but do not have to be chosen to finish the tier. Every dialogue menu in the game also offers 0. Leave the conversation.; a later TALK TO resumes the same tier. Tier 6 stays single-choice.")
     out.append("")
     out.append("## Tier index")
     out.append("")
@@ -676,7 +684,12 @@ def render_overview(openings: Sequence[Opening], choices: Sequence[Choice]) -> s
     for sp in speakers:
         for o in sorted([x for x in openings if x.speaker == sp], key=lambda x: x.tier):
             group = sorted([c for c in choices if c.speaker == sp and c.tier == o.tier], key=lambda c: c.number)
-            ending = "one answer is chosen" if o.single_choice else "every available answer is chosen"
+            if o.single_choice:
+                ending = "one answer is chosen"
+            else:
+                required = [c for c in group if c.available and not _is_optional_choice(c)]
+                optional = [c for c in group if c.available and _is_optional_choice(c)]
+                ending = "all required answers are chosen (" + str(len(required)) + " required, " + str(len(optional)) + " optional)"
             out.append("| " + sp + " | " + str(o.tier) + " | " + str(len(group)) + " | " + ending + " |")
     out.append("")
 
@@ -695,10 +708,18 @@ def render_overview(openings: Sequence[Opening], choices: Sequence[Choice]) -> s
             if o.single_choice:
                 out.append("*Tier rule: one answer ends this tier.*")
             else:
-                out.append("*Tier rule: all available answers must be chosen to finish this tier.*")
+                required = [c for c in group if c.available and not _is_optional_choice(c)]
+                optional = [c for c in group if c.available and _is_optional_choice(c)]
+                rule = "*Tier rule: all required answers must be chosen to finish this tier (" + str(len(required)) + " required, " + str(len(optional)) + " optional)."
+                if optional:
+                    rule += " Optional answers are marked (optional) and may be skipped."
+                out.append(rule + "*")
             out.append("")
             for c in group:
-                out.append("#### " + str(c.number) + ". " + c.text)
+                heading = "#### " + str(c.number) + ". " + c.text
+                if _is_optional_choice(c):
+                    heading += " (optional)"
+                out.append(heading)
                 out.append("")
                 out.append("> " + c.reply)
                 out.append("")
